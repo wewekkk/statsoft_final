@@ -1,0 +1,4 @@
+"檢定項目","統計方法","統計量","p_value"
+"平均小節字數 (Human vs LLM)","Wilcoxon rank-sum test",0,0.0809
+"小節字數分佈形狀 (Human vs LLM)","Two-sample KS test",1,0.1
+"句長節奏變異度 (Human vs LLM)","Wilcoxon rank-sum test",6,0.6625
