@@ -1,0 +1,9 @@
+beautifulsoup4==4.15.0
+jieba==0.42.1
+joblib==1.5.3
+numpy==2.0.2
+scikit-learn==1.6.1
+scipy==1.13.1
+soupsieve==2.8.4
+threadpoolctl==3.7.0
+typing_extensions==4.16.0
