@@ -6,7 +6,11 @@ library(dplyr)
 library(tidyr)
 
 # 1. 讀取特徵矩陣
-df <- read.csv("output/features_matrix.csv", stringsAsFactors = FALSE)
+args <- commandArgs(trailingOnly = TRUE)
+input_path <- if (length(args) >= 1) args[[1]] else "output/features_matrix.csv"
+output_dir <- if (length(args) >= 2) args[[2]] else "output"
+dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
+df <- read.csv(input_path, stringsAsFactors = FALSE)
 df$source_type <- factor(df$source_type, levels = c("Human", "LLM"))
 
 # 2. 描述性統計摘要表（依 Human vs. LLM 分組）
@@ -24,7 +28,7 @@ summary_stats <- df %>%
 
 print("=== Human vs. LLM 描述性統計摘要 ===")
 print(summary_stats)
-write.csv(summary_stats, "output/week13_summary_stats.csv", row.names = FALSE)
+write.csv(summary_stats, file.path(output_dir, "week13_summary_stats.csv"), row.names = FALSE)
 
 # 3. 統計假設檢定（針對偏態文本特徵採用無母數檢定）
 if (length(unique(df$source_type)) == 2 && min(table(df$source_type)) >= 2) {
@@ -43,7 +47,7 @@ if (length(unique(df$source_type)) == 2 && min(table(df$source_type)) >= 2) {
   )
   print("=== 統計檢定結果 ===")
   print(test_results)
-  write.csv(test_results, "output/week13_stat_tests.csv", row.names = FALSE)
+  write.csv(test_results, file.path(output_dir, "week13_stat_tests.csv"), row.names = FALSE)
 }
 
 # 4. 繪製初版 ggplot2 分佈圖
@@ -66,7 +70,7 @@ p1 <- ggplot(df, aes(x = reorder(author_or_model, mean_clause_len, FUN = median)
   theme(legend.position = "top")
 
 print(p1)
-ggsave("output/fig1_clause_length_by_author.png", plot = p1, width = 8, height = 5, dpi = 300)
+ggsave(file.path(output_dir, "fig1_clause_length_by_author.png"), plot = p1, width = 8, height = 5, dpi = 300)
 
 # 圖 2：Human vs. LLM 的「句長節奏變異度 (Burstiness)」密度分佈圖
 p2 <- ggplot(df, aes(x = burstiness, fill = source_type, color = source_type)) +
@@ -86,4 +90,4 @@ p2 <- ggplot(df, aes(x = burstiness, fill = source_type, color = source_type)) +
   theme(legend.position = "top")
 
 print(p2)
-ggsave("output/fig2_burstiness_density.png", plot = p2, width = 8, height = 5, dpi = 300)
+ggsave(file.path(output_dir, "fig2_burstiness_density.png"), plot = p2, width = 8, height = 5, dpi = 300)

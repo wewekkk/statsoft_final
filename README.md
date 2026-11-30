@@ -42,6 +42,8 @@ python src/python/run.py data/human.jsonl data/chatgpt_pilot.jsonl
 
 人類／AI 的 CSV 分數來自 143 個人類與 3 個 AI 樣本，僅用來確認分類流程。三模型比較須等其他模型語料到位。此階段採用依作品分組的交叉驗證，正式 80/20 保留集、階層預測與 R 端分析留在後續專案階段。
 
-GitHub 遠端尚未建立，本機環境缺少已登入的 GitHub CLI 或 GitHub 連線工具。
+成果分支為 `week13-python`。
+
+`results/features_matrix_r.csv` 提供現有 R 腳本需要的欄位，含 `Human` / `LLM` 標籤及 `punct_per_100`。以 `Rscript src/R/week13_stats_and_plots.R results/features_matrix_r.csv results/r_pilot` 可把這批資料的 R 輸出寫到獨立目錄。
 
 本機 NumPy／scikit-learn 在矩陣運算時發出執行期警告。程式已檢查輸入特徵和輸出機率的有限性及機率總和，同一環境重跑的 CSV 內容一致。跨機器驗收仍待後續執行。

@@ -67,6 +67,13 @@ def prepare(paths, out):
                                 for i, s in enumerate(sizes, 1))
     write_csv(out / "features_matrix.csv", rows)
     write_csv(out / "section_lengths.csv", sections)
+    write_csv(out / "features_matrix_r.csv", [
+        {**row, "source_type": {"human": "Human", "ai": "LLM"}[row["source_type"]],
+         "author_or_model": row["label"], "mean_clause_len": row["mean_section_length"],
+         "sd_clause_len": row["section_sd"], "prop_len_4": row["section_ratio_4"],
+         "punct_per_100": sum(value for key, value in row.items() if key.startswith("punct_"))}
+        for row in rows
+    ])
     return rows
 
 
