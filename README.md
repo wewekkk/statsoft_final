@@ -47,3 +47,13 @@ python src/python/run.py data/human.jsonl data/chatgpt_pilot.jsonl
 `results/features_matrix_r.csv` 提供現有 R 腳本需要的欄位，含 `Human` / `LLM` 標籤及 `punct_per_100`。以 `Rscript src/R/week13_stats_and_plots.R results/features_matrix_r.csv results/r_pilot` 可把這批資料的 R 輸出寫到獨立目錄。
 
 本機 NumPy／scikit-learn 在矩陣運算時發出執行期警告。程式已檢查輸入特徵和輸出機率的有限性及機率總和，同一環境重跑的 CSV 內容一致。跨機器驗收仍待後續執行。
+
+## 2026-12-03 三模型試跑
+
+用相同的三個提示詞，在 Claude 和 Gemini 的網頁各開新對話取得樣本。記錄介面顯示的 Claude「Sonnet 5.5 Medium」與 Gemini「Hydrogen」模式。每個模型、每題取第一篇 300～500 有效字的已核對回覆。採用的正文存於 `data/claude_gemini_pilot.jsonl`，另外保留已擷取但超出字數範圍的回覆於 `data/claude_gemini_excluded.jsonl`，包含兩次只收到開頭的 Gemini 回覆。
+
+```sh
+python src/python/run.py data/human.jsonl data/chatgpt_pilot.jsonl data/claude_gemini_pilot.jsonl --out results/llm_pilot
+```
+
+三模型辨識共有 9 篇、3 個提示詞組。三折各留一題作測試，每折含三個模型的回答。結果僅供第 13 週流程驗證。
