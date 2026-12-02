@@ -1,0 +1,5 @@
+task,model,folds,samples,groups,accuracy,macro_f1
+human_authorship,baseline,5,240,33,0.4583333333333333,0.46489387800957926
+human_authorship,logistic,5,240,33,0.8875,0.8876196859659117
+human_authorship,naive_bayes,5,240,33,0.8,0.800577619445544
+human_authorship,random_forest,5,240,33,0.9083333333333333,0.9079353992921305

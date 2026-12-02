@@ -34,6 +34,17 @@ def chunks(text):
         yield text[start:].strip()
 
 
+def human_samples(doc):
+    samples = list(chunks(doc["text"]))
+    limit = doc.get("sample_limit", len(samples))
+    if type(limit) is not int or not 0 <= limit <= len(samples):
+        raise ValueError(f"Invalid sample_limit: {doc['doc_id']}")
+    if limit == len(samples):
+        return samples
+    # Take one passage from the middle of each equally sized interval.
+    return [samples[(2 * i + 1) * len(samples) // (2 * limit)] for i in range(limit)]
+
+
 def write_csv(path, rows):
     if rows:
         columns = list(dict.fromkeys(key for row in rows for key in row))
@@ -55,7 +66,7 @@ def prepare(paths, out):
                 raise ValueError(f"Duplicate doc_id: {doc['doc_id']}")
             seen.add(doc["doc_id"])
             group = "work/" + doc["doc_id"] if kind == "human" else "prompt/" + doc["prompt_id"]
-            samples = chunks(doc["text"]) if kind == "human" else [doc["text"]]
+            samples = human_samples(doc) if kind == "human" else [doc["text"]]
             for index, sample in enumerate(samples, 1):
                 if not 300 <= length(sample) <= 500:
                     raise ValueError(f"Sample outside 300–500 characters: {doc['doc_id']}")
