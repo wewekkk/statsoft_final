@@ -5,6 +5,7 @@ import csv
 from pathlib import Path
 
 import numpy as np
+from sklearn.compose import ColumnTransformer
 from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
@@ -19,11 +20,23 @@ from features import extract
 from run import SEED, select_folds, write_csv
 
 
+def make_models():
+    return {
+        # The intercept-only logistic maximum likelihood estimate is the
+        # empirical class prior. DummyClassifier computes it without a solver.
+        "intercept_only": DummyClassifier(strategy="prior"),
+        "logistic": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)),
+        "random_forest": RandomForestClassifier(n_estimators=300, random_state=SEED),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("feature_matrix", type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--task", choices=("authors", "llm", "human-ai"), default="authors")
+    parser.add_argument("--compare-baselines", action="store_true",
+                        help="Also evaluate average sentence length and a no-intercept model.")
     args = parser.parse_args()
     source_type = {"authors": "human", "llm": "ai"}.get(args.task)
     with args.feature_matrix.open(encoding="utf-8", newline="") as source:
@@ -48,13 +61,16 @@ def main():
     if sorted(np.concatenate([test for _, test in splits])) != list(range(len(rows))):
         raise ValueError("Each sample must be held out exactly once.")
 
-    models = {
-        # The intercept-only logistic maximum likelihood estimate is the
-        # empirical class prior. DummyClassifier computes it without a solver.
-        "intercept_only": DummyClassifier(strategy="prior"),
-        "logistic": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)),
-        "random_forest": RandomForestClassifier(n_estimators=300, random_state=SEED),
-    }
+    models = make_models()
+    if args.compare_baselines:
+        models["mean_sentence_length"] = make_pipeline(
+            ColumnTransformer([("length", "passthrough", [keys.index("mean_sentence_length")])]),
+            StandardScaler(),
+            LogisticRegression(max_iter=1000),
+        )
+        models["logistic_no_intercept"] = make_pipeline(
+            StandardScaler(), LogisticRegression(max_iter=1000, fit_intercept=False)
+        )
     scores, fold_scores, predictions, confusion = [], [], [], []
     auc_key = "roc_auc" if binary else "macro_roc_auc_ovr"
     for name, model in models.items():

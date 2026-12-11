@@ -17,7 +17,7 @@ save_plot <- function(plot, name) {
   ggsave(file.path(output_dir, name), plot, width = 9, height = 5, dpi = 200)
 }
 
-samples <- read_table("results/final_stylometry/features_matrix_r.csv")
+samples <- read_table("results/collated_stylometry/features_matrix_r.csv")
 rhythm <- c("mean_clause_len", "sd_clause_len", "prop_len_4",
             "burstiness", "punct_per_100")
 stopifnot(!anyDuplicated(samples$sample_id),
@@ -87,10 +87,13 @@ pca_plot <- ggplot(scores, aes(PC1, PC2, color = author_or_model, shape = source
   theme_minimal()
 save_plot(pca_plot, "pca.png")
 
-models <- c(authorship = "logistic", llm_attribution = "random_forest",
+models <- c(authorship = "random_forest", llm_attribution = "random_forest",
             human_ai = "random_forest")
+prediction_dirs <- c(authorship = "collated_authorship",
+                     llm_attribution = "final_llm_attribution",
+                     human_ai = "collated_human_ai")
 for (task in names(models)) {
-  path <- file.path("results", paste0("final_", task), "model_predictions.csv")
+  path <- file.path("results", prediction_dirs[[task]], "model_predictions.csv")
   predictions <- read_table(path)
   selected <- predictions[predictions$model == models[[task]], ]
   classes <- sort(unique(selected$actual))

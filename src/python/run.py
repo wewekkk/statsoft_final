@@ -54,7 +54,15 @@ def write_csv(path, rows):
             writer.writerows(rows)
 
 
-def prepare(paths, out):
+def prepare(paths, out, human_collation=None):
+    collated = {}
+    if human_collation is not None:
+        for line in human_collation.read_text(encoding="utf-8").splitlines():
+            record = json.loads(line)
+            sample_id = record["sample_id"]
+            if sample_id in collated:
+                raise ValueError(f"Duplicate collated sample: {sample_id}")
+            collated[sample_id] = record
     rows, sections, seen = [], [], set()
     for path in paths:
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -68,16 +76,24 @@ def prepare(paths, out):
             group = "work/" + doc["doc_id"] if kind == "human" else "prompt/" + doc["prompt_id"]
             samples = human_samples(doc) if kind == "human" else [doc["text"]]
             for index, sample in enumerate(samples, 1):
-                if not 300 <= length(sample) <= 500:
-                    raise ValueError(f"Sample outside 300–500 characters: {doc['doc_id']}")
-                sizes, features, _ = extract(sample)
                 sample_id = f"{doc['doc_id']}#{index}" if kind == "human" else doc.get(
                     "sample_id", f"{doc['doc_id']}#{index}")
+                if kind == "human" and human_collation is not None:
+                    record = collated.pop(sample_id, None)
+                    if (record is None or record["doc_id"] != doc["doc_id"]
+                            or record["author"] != doc["label"]):
+                        raise ValueError(f"Missing or mismatched collated sample: {sample_id}")
+                    sample = record["text"]
+                if not 300 <= length(sample) <= 500:
+                    raise ValueError(f"Sample outside 300–500 characters: {sample_id}")
+                sizes, features, _ = extract(sample)
                 meta = dict(sample_id=sample_id, doc_id=doc["doc_id"],
                             group_id=group, source_type=kind, label=doc["label"])
                 rows.append({**meta, **features})
                 sections.extend({**meta, "section_index": i, "section_length": s}
                                 for i, s in enumerate(sizes, 1))
+    if collated:
+        raise ValueError(f"Unmatched collated samples: {sorted(collated)}")
     write_csv(out / "features_matrix.csv", rows)
     write_csv(out / "section_lengths.csv", sections)
     write_csv(out / "features_matrix_r.csv", [
@@ -156,9 +172,11 @@ def main():
     parser.add_argument("--out", default=Path("results"), type=Path)
     parser.add_argument("--features-only", action="store_true",
                         help="Write feature tables without fitting classification models.")
+    parser.add_argument("--human-collation", type=Path,
+                        help="Replace human passages with publication-collated text by sample ID.")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    rows = prepare(args.inputs, args.out)
+    rows = prepare(args.inputs, args.out, args.human_collation)
     if not rows:
         parser.error("No samples")
     if args.features_only:

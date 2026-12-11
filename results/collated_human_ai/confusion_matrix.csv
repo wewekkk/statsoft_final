@@ -1,0 +1,13 @@
+model,actual,predicted,count
+intercept_only,ai,ai,30
+intercept_only,ai,human,60
+intercept_only,human,ai,41
+intercept_only,human,human,49
+logistic,ai,ai,88
+logistic,ai,human,2
+logistic,human,ai,7
+logistic,human,human,83
+random_forest,ai,ai,87
+random_forest,ai,human,3
+random_forest,human,ai,5
+random_forest,human,human,85

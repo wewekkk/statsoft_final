@@ -18,7 +18,7 @@ Rscript --vanilla -e 'library(ggplot2)'
 Rscript --vanilla src/R/final_stats_and_plots.R
 ```
 
-程式讀取[期末 R 特徵表](../results/final_stylometry/features_matrix_r.csv)及三個任務的 `model_predictions.csv`。預設輸出至 `results/final_r/`，也可在指令最後指定另一個輸出目錄。
+程式讀取[期末 R 特徵表](../results/collated_stylometry/features_matrix_r.csv)及三個任務的 `model_predictions.csv`。預設輸出至 `results/final_r/`，也可在指令最後指定另一個輸出目錄。
 
 | 輸出 | 內容 |
 | --- | --- |
@@ -36,3 +36,7 @@ Rscript --vanilla src/R/final_stats_and_plots.R
 3. 依原提案把核對過的期末圖表放進 `index.htm`、PPT 和解說影片。網站可連到 README、提示詞及逐段錯誤分析。與兩位組員確認公開素材及附錄 D 簽署情況，再統整成果 ZIP 與 GitHub 交件版本。
 
 提案時程為 12/17 完成獨立重跑驗收和成果草稿，12/18 23:59 標記 `final-v1.0` 並繳交。 [原始提案](AppendixA_Proposal.docx)
+
+### 報告的基準比較
+
+可選用僅截距與僅平均句長兩個基準，也可並列。僅截距衡量只知道訓練折類別比例時的表現。僅平均句長衡量一項簡單風格特徵的辨識能力。完整指標與可重跑的指令見 [README 的基準比較](../README.md#兩個基準與無截距對照)。

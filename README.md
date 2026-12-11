@@ -9,7 +9,23 @@
 - **人類語料。** 第 12 週先從維基文庫收錄 24 篇作品，切出 143 段，建立正文擷取與切段流程。之後一度試收張曼娟、廖玉蕙與駱以軍的散文，讓人類語料更接近當代中文。期末成果會公開，考量當代原文的重新散布授權未確認，最後沿用維基文庫的魯迅、朱自清、徐志摩。每位涵蓋 11 篇原作、取 30 段，共 33 篇原作、90 段。 [人類語料與取樣規則](#期末人類語料90-段)
 - **AI 語料。** 最初以 3 篇 ChatGPT 短文測試收樣，後續補齊三個模型的短文試跑。為了讓人機比較的文本形式接近，期末改為按人類選文題材設計 30 題，讓 ChatGPT、Claude 和 Gemini 各生成 30 篇散文，再用和人類端相同的規則切段。每篇 AI 原文取一段，共保留 90 篇完整原文及 90 筆分析樣本。 [AI 語料取得與驗收](#ai-長文語料的取得與驗收) · [30 條提示詞（純文字）](data/prompts_human_ai_essays.txt) · [題號與原作參照（JSON）](data/prompts_human_ai_essays.json)
 - **特徵與模型。** 第 13 週完成五大類計量風格特徵與手算核對。期末以 180 段產生 33 個數值特徵，並把原本的平均句長基準改成僅截距的邏輯斯迴歸。期末比較保留正則化邏輯斯迴歸及隨機森林，移除多項式樸素貝氏。作家辨識、AI 模型辨識及人類與 AI 二分類皆已完成五折分組交叉驗證。 [特徵工程結果](#特徵工程結果) · [三個研究問題的結果](#三個研究問題的分類結果總覽)
-- **外部資料。** 原提案規劃使用英文基準資料，後來改用 HC3-Chinese 的 psychology 子集做中文外部測試。原始檔已下載，外部測試尚未執行。 [第三份資料集](#第三份資料集)
+- **外部資料。** 原提案規劃使用英文基準資料，後來改用 HC3-Chinese 的 psychology 子集做中文外部測試。期末散文模型已對 167 道配對題目、334 段問答做外部測試，準確率為 54.2%。 [外部測試](#第三份資料集hc3-chinese-外部測試)
+
+## 單段中文預測（期末 MVP）
+
+從專案根目錄執行，將要分類的一段中文存成 UTF-8 純文字檔。也可以把正文透過標準輸入傳給程式。
+
+```sh
+python src/python/predict_text.py passage.txt
+```
+
+[預測程式](src/python/predict_text.py)用期末特徵表重新訓練。第一層用隨機森林預測人類或 AI，第二層依第一層結果在人類作家或 AI 模型之間分類，分別採用邏輯斯迴歸及隨機森林。輸出的 JSON 包含兩層預測與機率、按標點切出的小節字數，以及 33 項輸入特徵和兩類訓練語料的中位數。
+
+第二層機率以第一層選出的來源為條件。 人類作家結果附有 `scope_note`，提示讀者先確認原文是否出自魯迅、朱自清或徐志摩。作者未知或是其他人時，最高分只代表模型在三位候選中的選擇。輸入建議為 300～500 有效字，長度旗標會標示輸入是否落在訓練範圍。這個入口使用全部期末語料擬合，交叉驗證與外部測試須各自使用相應的留出資料。
+
+**人類語料校對以具名出版掃描本為準。** 每篇固定參照一個出版版本，保留掃描連結與頁碼。維基文庫擷取稿用於定位原有節錄及追蹤差異。90 段均已完成處理，其中 85 段依掃描校對，5 段直接從掃描轉錄。校對版已另存，保留原樣本編號。作家辨識與人類／AI 分類已用出版校對版重新擷取特徵及評估。
+
+[人類語料的出版底本查核](docs/HUMAN_CORPUS_EDITION_INVENTORY.md) · [入模節錄校對進度](docs/HUMAN_SCAN_COLLATION_PROGRESS.md)
 
 ## 初版試跑的重跑方式
 
@@ -141,22 +157,23 @@ python src/python/run.py \
   data/ai_chatgpt_essays_samples.jsonl \
   data/ai_claude_essays_samples.jsonl \
   data/ai_gemini_essays_samples.jsonl \
-  --features-only --out results/final_stylometry
+  --human-collation data/human_scan_collation_verified.jsonl \
+  --features-only --out results/collated_stylometry
 ```
 
-- [特徵矩陣](results/final_stylometry/features_matrix.csv) 每個樣本一列，供模型使用。
-- [R 用特徵矩陣](results/final_stylometry/features_matrix_r.csv) 提供 R 腳本使用的類別標籤與對應欄位。
-- [小節字數長表](results/final_stylometry/section_lengths.csv) 每個小節一列，共 7,460 列，供分佈圖使用。
+- [特徵矩陣](results/collated_stylometry/features_matrix.csv) 每個樣本一列，供模型使用。
+- [R 用特徵矩陣](results/collated_stylometry/features_matrix_r.csv) 提供 R 腳本使用的類別標籤與對應欄位。
+- [小節字數長表](results/collated_stylometry/section_lengths.csv) 每個小節一列，共 7,479 列，供分佈圖使用。
 
 #### 特徵工程結果
 
-特徵矩陣共有 **180 筆樣本與 33 個數值特徵**，另有 5 個樣本識別、分組與標籤欄位。小節字數長表共 **7,460 列**。本次納入的段落實際介於 **312～493 有效字**。
+特徵矩陣共有 **180 筆樣本與 33 個數值特徵**，另有 5 個樣本識別、分組與標籤欄位。小節字數長表共 **7,479 列**。本次納入的段落實際介於 **313～493 有效字**。
 
 | 來源 | 作家或模型 | 樣本數 | 段落有效字數範圍 | 小節數 |
 | --- | --- | ---: | ---: | ---: |
-| 人類 | 魯迅 | 30 | 325～401 | 1,417 |
-| 人類 | 朱自清 | 30 | 350～397 | 1,385 |
-| 人類 | 徐志摩 | 30 | 312～493 | 1,294 |
+| 人類 | 魯迅 | 30 | 323～483 | 1,434 |
+| 人類 | 朱自清 | 30 | 350～397 | 1,387 |
+| 人類 | 徐志摩 | 30 | 313～493 | 1,294 |
 | AI | ChatGPT | 30 | 350～397 | 1,156 |
 | AI | Claude | 30 | 350～387 | 1,334 |
 | AI | Gemini | 30 | 351～443 | 874 |
@@ -203,11 +220,13 @@ python src/python/run.py \
 
 | 研究問題 | F1 最高的模型 | Accuracy | F1 | Recall | Precision | ROC-AUC |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| [作家辨識](#作家辨識結果) | 正則化邏輯斯迴歸 | 84.4% | 0.845 | 0.844 | 0.849 | 0.966 |
+| [作家辨識](#作家辨識結果) | 隨機森林 | 85.6% | 0.852 | 0.856 | 0.860 | 0.974 |
 | [AI 模型辨識](#ai-模型辨識結果) | 隨機森林 | 96.7% | 0.966 | 0.967 | 0.967 | 0.996 |
-| [人類與 AI 辨識](#人類與-ai-二分類試跑) | 隨機森林 | 96.7% | 0.967 | 0.967 | 0.967 | 0.993 |
+| [人類與 AI 辨識](#人類與-ai-二分類試跑) | 隨機森林 | 95.6% | 0.956 | 0.967 | 0.946 | 0.994 |
 
-作家辨識中，正則化邏輯斯迴歸與隨機森林都答對 76／90 段。AI 模型辨識中，隨機森林答對 87／90 段，測試題目未出現在同折的訓練集。人類與 AI 二分類中，隨機森林答對 174／180 段，兩類各有 3 段被誤判。人機結果適用於這批散文節錄，年代與題材仍可能影響分類。
+作家辨識中，隨機森林答對 77／90 段。AI 模型辨識中，隨機森林答對 87／90 段，測試題目未出現在同折的訓練集。人類與 AI 二分類中，隨機森林答對 172／180 段，5 段人類與 3 段 AI 被誤判。人機結果適用於這批散文節錄，年代與題材仍可能影響分類。
+
+使用相同的樣本編號、分折和評估設定重跑後，作家辨識最高準確率由 84.4% 變為 85.6%，人類／AI 隨機森林由 96.7% 變為 95.6%，同批 HC3 外部測試由 51.5% 變為 54.2%。AI 特徵逐列比對一致，沿用原評估。
 
 ### 作家辨識結果
 
@@ -216,15 +235,15 @@ python src/python/run.py \
 | 模型 | Accuracy | Macro-F1 | Macro-Recall | Macro-Precision | Macro ROC-AUC |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 僅截距基準 | 17.8% | 0.172 | 0.178 | 0.176 | 0.500 |
-| 正則化邏輯斯迴歸 | 84.4% | 0.845 | 0.844 | 0.849 | 0.966 |
-| 隨機森林 | 84.4% | 0.842 | 0.844 | 0.845 | 0.967 |
+| 正則化邏輯斯迴歸 | 80.0% | 0.800 | 0.800 | 0.801 | 0.970 |
+| 隨機森林 | 85.6% | 0.852 | 0.856 | 0.860 | 0.974 |
 
 Accuracy、F1、Recall 和 Precision 使用 90 筆留出預測彙總，後三項取三位作家的宏平均。ROC-AUC 在每折以 one-vs-rest 宏平均計算，再平均五折。截距基準同一折的預測類別固定，類別比例隨分折而變。
 
-[評估程式](src/python/evaluate_authorship.py)、[整體指標](results/final_authorship/metrics.csv)、[逐折指標](results/final_authorship/fold_metrics.csv)、[留出預測](results/final_authorship/model_predictions.csv)、[混淆矩陣](results/final_authorship/confusion_matrix.csv)。
+[評估程式](src/python/evaluate_authorship.py)、[整體指標](results/collated_authorship/metrics.csv)、[逐折指標](results/collated_authorship/fold_metrics.csv)、[留出預測](results/collated_authorship/model_predictions.csv)、[混淆矩陣](results/collated_authorship/confusion_matrix.csv)。
 
 ```sh
-python src/python/evaluate_authorship.py results/final_stylometry/features_matrix.csv --out results/final_authorship
+python src/python/evaluate_authorship.py results/collated_stylometry/features_matrix.csv --out results/collated_authorship
 ```
 
 本機執行邏輯斯迴歸時有矩陣運算警告。各折預測機率皆為有限數值，重跑的四個輸出檔一致。
@@ -242,7 +261,7 @@ python src/python/evaluate_authorship.py results/final_stylometry/features_matri
 [評估程式](src/python/evaluate_authorship.py)、[整體指標](results/final_llm_attribution/metrics.csv)、[逐折指標](results/final_llm_attribution/fold_metrics.csv)、[留出預測](results/final_llm_attribution/model_predictions.csv)、[混淆矩陣](results/final_llm_attribution/confusion_matrix.csv)。
 
 ```sh
-python src/python/evaluate_authorship.py results/final_stylometry/features_matrix.csv --task llm --out results/final_llm_attribution
+python src/python/evaluate_authorship.py results/collated_stylometry/features_matrix.csv --task llm --out results/final_llm_attribution
 ```
 
 本機執行邏輯斯迴歸時有矩陣運算警告。各折預測機率皆為有限數值，重跑的四個輸出檔一致。
@@ -254,24 +273,46 @@ python src/python/evaluate_authorship.py results/final_stylometry/features_matri
 | 模型 | Accuracy | F1 | Recall | Precision | ROC-AUC |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 僅截距基準 | 43.9% | 0.373 | 0.333 | 0.423 | 0.500 |
-| 正則化邏輯斯迴歸 | 96.1% | 0.962 | 0.989 | 0.937 | 0.995 |
-| 隨機森林 | 96.7% | 0.967 | 0.967 | 0.967 | 0.993 |
+| 正則化邏輯斯迴歸 | 95.0% | 0.951 | 0.978 | 0.926 | 0.996 |
+| 隨機森林 | 95.6% | 0.956 | 0.967 | 0.946 | 0.994 |
 
-隨機森林各有 3 筆人類及 AI 段落判錯。邏輯斯迴歸把 6 筆人類段落判為 AI，把 1 筆 AI 段落判為人類。這個結果描述本研究語料的可分程度，作品年代及文本內容仍可能影響分類。本次評估使用內部交叉驗證。
+隨機森林把 5 段人類文本判為 AI，把 3 段 AI 文本判為人類。邏輯斯迴歸對應的錯誤數為 7 段與 2 段。這個結果描述本研究語料的可分程度，作品年代及文本內容仍可能影響分類。本次評估使用內部交叉驗證。
 
-[評估程式](src/python/evaluate_authorship.py)、[整體指標](results/final_human_ai/metrics.csv)、[逐折指標](results/final_human_ai/fold_metrics.csv)、[留出預測](results/final_human_ai/model_predictions.csv)、[混淆矩陣](results/final_human_ai/confusion_matrix.csv)。
+[評估程式](src/python/evaluate_authorship.py)、[整體指標](results/collated_human_ai/metrics.csv)、[逐折指標](results/collated_human_ai/fold_metrics.csv)、[留出預測](results/collated_human_ai/model_predictions.csv)、[混淆矩陣](results/collated_human_ai/confusion_matrix.csv)。
 
 ```sh
-python src/python/evaluate_authorship.py results/final_stylometry/features_matrix.csv --task human-ai --out results/final_human_ai
+python src/python/evaluate_authorship.py results/collated_stylometry/features_matrix.csv --task human-ai --out results/collated_human_ai
 ```
 
 本機執行邏輯斯迴歸時有矩陣運算警告。各折預測機率均為有限數值，本機重跑的四個輸出檔一致。
 
-### 人類／AI 逐段錯誤分析
+### 兩個基準與無截距對照
 
-原提案已列混淆矩陣。本專案額外完成逐段錯誤分析，逐一閱讀隨機森林判錯的六段正文，並對照五類風格特徵。核對確認三種分類器各保存 180 筆留出預測，每筆均有真實標籤和預測標籤，且每個節錄在每種分類器中恰好測試一次。
+本研究保留兩個基準，沿用各任務原有五折。僅截距基準使用訓練折的類別比例。僅平均句長基準使用平均句長一項特徵，採保留截距的正則化邏輯斯迴歸，標準化參數由各訓練折估計。下表也列出全特徵固定截距為零的補充實驗。組員可視報告想回答的問題選用基準，或並列兩者。
 
-隨機森林把 3 段人類文本判為 AI，也把 3 段 AI 文本判為人類。五折平均準確率為 96.7%。[混淆矩陣、判錯篇目、特徵對照與報告討論](docs/HUMAN_AI_ERROR_ANALYSIS.md)整理了六筆案例，也說明作品年代與題材對結果解讀的限制。
+| 任務 | 基準或補充模型 | Accuracy | F1 | Recall | Precision | ROC-AUC |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 作家辨識 | 僅截距 | 17.8% | 0.172 | 0.178 | 0.176 | 0.500 |
+| 作家辨識 | 僅平均句長 | 45.6% | 0.451 | 0.456 | 0.453 | 0.743 |
+| 作家辨識 | 全特徵無截距 | 80.0% | 0.800 | 0.800 | 0.799 | 0.967 |
+| AI 模型辨識 | 僅截距 | 33.3% | 0.167 | 0.333 | 0.111 | 0.500 |
+| AI 模型辨識 | 僅平均句長 | 87.8% | 0.879 | 0.878 | 0.882 | 0.975 |
+| AI 模型辨識 | 全特徵無截距 | 86.7% | 0.868 | 0.867 | 0.878 | 0.985 |
+| 人類／AI | 僅截距 | 43.9% | 0.373 | 0.333 | 0.423 | 0.500 |
+| 人類／AI | 僅平均句長 | 44.4% | 0.432 | 0.422 | 0.442 | 0.423 |
+| 人類／AI | 全特徵無截距 | 94.4% | 0.947 | 0.989 | 0.908 | 0.994 |
+
+僅截距基準反映訓練折的類別比例。只用平均句長能衡量一項易解釋的風格特徵帶來多少辨識能力。全特徵無截距的結果用來檢查移除截距的影響。各任務的指標定義沿用前述設定。
+
+[作家辨識](results/baseline_comparison/authors/metrics.csv) · [AI 模型辨識](results/baseline_comparison/llm/metrics.csv) · [人類／AI](results/baseline_comparison/human-ai/metrics.csv)
+
+重跑時在評估指令加上 `--compare-baselines`，並指定獨立輸出目錄。
+
+### 人類／AI 逐段錯誤分析（校對前）
+
+本節記錄校對前的錯誤分析。校對後的八筆錯誤可由[新版留出預測](results/collated_human_ai/model_predictions.csv)篩選。原提案已列混淆矩陣。本專案額外完成逐段錯誤分析，逐一閱讀隨機森林判錯的六段正文，並對照五類風格特徵。核對確認三種分類器各保存 180 筆留出預測，每筆均有真實標籤和預測標籤，且每個節錄在每種分類器中恰好測試一次。
+
+隨機森林把 3 段人類文本判為 AI，也把 3 段 AI 文本判為人類。留出預測彙總準確率為 96.7%。[混淆矩陣、判錯篇目、特徵對照與報告討論](docs/HUMAN_AI_ERROR_ANALYSIS.md)整理了六筆案例，也說明作品年代與題材對結果解讀的限制。
 
 ### 舊版試跑的人類節錄與 AI 短文
 
@@ -308,9 +349,27 @@ python src/python/run.py data/human_classic_90.jsonl results/rq2_matched/input.j
 
 三個模型共用同一套提示詞。人類和 AI 都從散文正文按相同規則切出節錄。題材相近仍有年代差異。AI 文本中的手機、便利商店或視訊等生活細節，可能透過用詞等特徵影響分類。人機分類結果應解讀為本研究中三位作家的散文節錄與三種 LLM 的同類題材散文節錄之間的可分程度。
 
-### 第三份資料集
+### 第三份資料集：HC3-Chinese 外部測試
 
-第三份資料選用 [HC3-Chinese 的 psychology 子集](https://huggingface.co/datasets/Hello-SimpleAI/HC3-Chinese/blob/09a687b/psychology.jsonl)。目前已下載上游版本的 `psychology.jsonl`，尚未抽樣、提取特徵或執行模型驗證。規劃用於中文外部測試。
+使用 [HC3-Chinese 的 psychology 子集](https://huggingface.co/datasets/Hello-SimpleAI/HC3-Chinese/blob/09a687b/psychology.jsonl)。本機原始檔含 1,099 筆題目紀錄，SHA-256 為 `c8cd18b06c419f04ea1a7116896f2066c2fc9d9bf4ef6f9fe73f490498200963`。
+
+依原始檔順序選樣。每題各取人類和 ChatGPT 端第一份能切出合格節錄的回答，再沿用期末散文的切段規則，取 300～500 有效字的中間一段。候選段數為偶數時取中間偏後的一段。兩端都合格才保留該題，重複題目只保留第一筆合格紀錄。題目文字用於配對，分類輸入為答案節錄。最終共 167 題、334 段，兩類各 167 段。
+
+隨機森林沿用期末設定，以 180 段期末散文及既有 33 項特徵訓練。HC3 全數作為外部測試，未用於訓練或調整模型。
+
+| 模型 | Accuracy | F1 | Recall | Precision | ROC-AUC |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 隨機森林 | 54.2% | 0.435 | 0.353 | 0.567 | 0.623 |
+
+F1、Recall、Precision 和 ROC-AUC 皆以 AI 為正類。122 段人類答案與 59 段 AI 答案判對，45 段人類答案判為 AI，108 段 AI 答案判為人類。外部準確率略高於這批平衡樣本的 50% 多數類基準，低於散文內部交叉驗證的 95.6%。這次測試同時更換了文體、資料來源及 AI 回答的生成條件，分數只反映所選的心理問答節錄。長度條件排除了較短的問答，結果也不代表 HC3 全資料集。
+
+下載上方連結的原始 JSONL 後，可在 repo 根目錄執行下列指令。輸出的逐段預測含原始行號、答案索引與段落索引，供回查。
+
+```sh
+python src/python/evaluate_hc3.py /path/to/psychology.jsonl
+```
+
+[評估程式](src/python/evaluate_hc3.py) · [五項指標](results/collated_external_hc3/metrics.csv) · [混淆矩陣](results/collated_external_hc3/confusion_matrix.csv) · [逐段預測](results/collated_external_hc3/model_predictions.csv)
 
 ### 人機比較用的 30 條 AI 長文提示詞
 
