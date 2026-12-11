@@ -71,7 +71,9 @@ def prepare(paths, out):
                 if not 300 <= length(sample) <= 500:
                     raise ValueError(f"Sample outside 300–500 characters: {doc['doc_id']}")
                 sizes, features, _ = extract(sample)
-                meta = dict(sample_id=f"{doc['doc_id']}#{index}", doc_id=doc["doc_id"],
+                sample_id = f"{doc['doc_id']}#{index}" if kind == "human" else doc.get(
+                    "sample_id", f"{doc['doc_id']}#{index}")
+                meta = dict(sample_id=sample_id, doc_id=doc["doc_id"],
                             group_id=group, source_type=kind, label=doc["label"])
                 rows.append({**meta, **features})
                 sections.extend({**meta, "section_index": i, "section_length": s}
@@ -152,11 +154,16 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("inputs", nargs="+", type=Path)
     parser.add_argument("--out", default=Path("results"), type=Path)
+    parser.add_argument("--features-only", action="store_true",
+                        help="Write feature tables without fitting classification models.")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     rows = prepare(args.inputs, args.out)
     if not rows:
         parser.error("No samples")
+    if args.features_only:
+        print(Counter((row["source_type"], row["label"]) for row in rows))
+        return
     tasks = {
         "human_authorship": [r for r in rows if r["source_type"] == "human"],
         "llm_attribution": [r for r in rows if r["source_type"] == "ai"],

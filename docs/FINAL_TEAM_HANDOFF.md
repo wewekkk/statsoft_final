@@ -1,0 +1,38 @@
+# 期末專題組員交接
+
+Python 的期末語料、33 項特徵、三個分類任務與人類／AI 逐段錯誤分析已整理完成。以下依原提案分工列出兩位組員要接手的工作。 [原始提案](AppendixA_Proposal.docx) · [專案 README](../README.md)
+
+## 潘奕豪｜R 統計、圖表與書面報告
+
+1. 在 repo 根目錄執行下方指令，用期末 180 段的特徵表重跑 R 分析。先確認三張混淆矩陣與 Python 結果一致，人類／AI 隨機森林應為兩類各判對 87 段、判錯 3 段。
+2. 用 `stat_tests.csv` 回答人類和 AI 的斷句節奏有哪些差異。報告請列出比較單位、兩組中位數及 Holm 校正後的 p 值。可先核對平均小節字數，人類作品平均值的中位數約 8.05 字，AI 題目平均值的中位數約 10.29 字，Wilcoxon 校正後 p 約為 2.25 × 10⁻⁷。
+3. 選用平均小節長度分佈圖、PCA 圖和三張混淆矩陣。引用 PCA 圖時標明前兩軸的解釋變異比例，PC1 為 21.5%，PC2 為 13.7%。將分類總覽與六筆錯誤案例整合到書面報告，交代年代、題材與本次語料的限制。 [逐段錯誤分析](HUMAN_AI_ERROR_ANALYSIS.md)
+4. 依提案審查 Python 程式與資料切分，核對原作及提示題號是否按組留出，並把發現交給李同學記錄。
+
+### 執行 R
+
+本機需有 R 與 `ggplot2`。以下指令使用已安裝的套件，並跳過本機尚未完成的 `renv` 啟動。
+
+```sh
+Rscript --vanilla -e 'library(ggplot2)'
+Rscript --vanilla src/R/final_stats_and_plots.R
+```
+
+程式讀取[期末 R 特徵表](../results/final_stylometry/features_matrix_r.csv)及三個任務的 `model_predictions.csv`。預設輸出至 `results/final_r/`，也可在指令最後指定另一個輸出目錄。
+
+| 輸出 | 內容 |
+| --- | --- |
+| `rhythm_group_means.csv`、`stat_tests.csv` | 分組後的五個節奏指標、檢定結果與 Holm 校正後 p 值 |
+| `clause_length_distribution.png` | 六個作家或模型的平均小節字數分佈，每點是一段節錄 |
+| `pca.png`、`pca_*.csv` | 標準化特徵的 PCA 圖、座標、負荷量及解釋變異比例 |
+| `confusion_*.png`、`confusion_*.csv` | 三個分類任務各自的混淆矩陣，以 README 總覽使用的模型為準 |
+
+人類／AI 比較先將人類端同一原作的節錄取平均，再將 AI 端同一題的三個模型取平均，以 33 篇原作與 30 個題號為分析單位，做 Wilcoxon 與 KS 檢定。人類作家間用作品層級的 Kruskal–Wallis 檢定。AI 模型間用以題號配對的 Friedman 檢定。同一比較中的多個檢定一起做 Holm 校正。人類與 AI 的題材設計有參照關係，組間檢定以探索性結果解讀。PCA 是全語料的描述性圖，分類分數仍以留出預測為準。
+
+## 李同學｜獨立驗收、附錄與成果包
+
+1. 在全新資料夾依 README 重跑期末 Python 流程，再用上方指令重跑 R。記錄環境、指令、結果與差異。確認三個任務的指標可重現，並核對 R 輸出的混淆矩陣。
+2. 檢查資料字典與每週會議紀錄是否涵蓋期末語料和欄位。整理約 50 字短文的手算驗證紀錄、附錄 B 除錯表，以及 `corpus-leakage-guard` 的正常切分與故意洩漏雙案例。依提案審查潘同學的統計假設與圖表。
+3. 依原提案把核對過的期末圖表放進 `index.htm`、PPT 和解說影片。網站可連到 README、提示詞及逐段錯誤分析。與兩位組員確認公開素材及附錄 D 簽署情況，再統整成果 ZIP 與 GitHub 交件版本。
+
+提案時程為 12/17 完成獨立重跑驗收和成果草稿，12/18 23:59 標記 `final-v1.0` 並繳交。 [原始提案](AppendixA_Proposal.docx)
