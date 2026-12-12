@@ -1,5 +1,12 @@
 # 字裡行間的指紋｜B 第 12–13 週成果
 
+## 組員操作手冊
+
+- [潘同學｜R 分析與書面報告](docs/GUIDE_A_R_REPORT.md)
+- [李同學｜獨立驗收、成果網站與交件](docs/GUIDE_C_VALIDATION_WEBSITE.md)
+
+期末語料、程式與正式結果可在 [python 分支](https://github.com/wewekkk/statsoft_final/tree/python) 查看。
+
 ## 目前進度
 
 - 第 12 週完成本機 Git repo、標點小節切分器和首批語料。人類語料收錄維基文庫 24 篇作品，切出 143 個樣本（魯迅 88、朱自清 26、徐志摩 29）。作品網址記在 `data/human.jsonl` 的 `source_url`。
