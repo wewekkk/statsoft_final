@@ -2,6 +2,8 @@
 
 Python 的期末語料、33 項特徵、三個分類任務與人類／AI 逐段錯誤分析已整理完成。以下依原提案分工列出兩位組員要接手的工作。 [原始提案](AppendixA_Proposal.docx) · [專案 README](../README.md)
 
+詳細操作可分別參考 [潘同學的 R 與報告手冊](GUIDE_A_R_REPORT.md) 和 [李同學的驗收與網站手冊](GUIDE_C_VALIDATION_WEBSITE.md)。
+
 ## 潘奕豪｜R 統計、圖表與書面報告
 
 1. 在 repo 根目錄執行下方指令，用期末 180 段的特徵表重跑 R 分析。先確認三張混淆矩陣與 Python 結果一致，人類／AI 隨機森林應為人類判對 85 段、判錯 5 段，AI 判對 87 段、判錯 3 段。
