@@ -1,0 +1,2 @@
+model,training_segments,questions,test_segments,accuracy,f1,recall,precision,roc_auc
+random_forest,180,69,138,0.5144927536231884,0.6731707317073171,1.0,0.5073529411764706,0.45967233774417143

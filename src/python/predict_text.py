@@ -58,6 +58,11 @@ def main():
         parser.error("Expected finite features for three human authors and three AI models.")
 
     binary = predict_source(training, vector, "source_type", "random_forest")
+    binary["scope_note"] = (
+        "本研究的人類訓練語料以魯迅、朱自清、徐志摩的較早期散文為主。"
+        "考量當代作品的授權與公開再利用，本次未納入當代作家作品。"
+        "模型用於當代文章或其他文體時，表現可能不同，預測僅供參考。"
+    )
     source = binary["prediction"]
     conditional = predict_source(by_source[source], vector, "label",
                                  "logistic" if source == "human" else "random_forest")

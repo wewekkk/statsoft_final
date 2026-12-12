@@ -1,0 +1,5 @@
+subset,samples,min_words,median_words,max_words,predicted_human,predicted_ai,human_recall,false_positive_rate
+all,300,4,24.0,113,63,237,0.21,0.79
+EAP,100,4,20.5,113,17,83,0.17,0.83
+HPL,100,5,25.0,73,17,83,0.17,0.83
+MWS,100,6,24.5,83,29,71,0.29,0.71
