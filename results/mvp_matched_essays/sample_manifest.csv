@@ -1,0 +1,7 @@
+pair_id,doc_id,title,label,actual,source_url,source_revision,effective_characters,full_effective_characters,selected_segment,eligible_segments,text_sha256
+M01,魯迅/從孩子的照相說起,從孩子的照相說起,魯迅,human,https://zh.wikisource.org/zh-hant/%E5%BE%9E%E5%AD%A9%E5%AD%90%E7%9A%84%E7%85%A7%E7%9B%B8%E8%AA%AA%E8%B5%B7,842727,358,1329,2,3,8d3fca771274ce9fd83754462faae4021fdf275f2f512dc47d577b44f24d6dd7
+M01,chatgpt/matched/M01,M01 題材配對散文,ChatGPT,ai,,,366,1263,2,3,d415f8bcc0452f3c5845d7c459aaf4d02b761a0650d35f89457d65314b00d236
+M02,朱自清/冬天,冬天,朱自清,human,https://zh.wikisource.org/zh-hant/%E5%86%AC%E5%A4%A9,2571794,370,975,2,2,ca7ba7183cf38fc8f8b8815d6eb82fad3b52e5e1c7f750cb7065fb9c6977617a
+M02,chatgpt/matched/M02,M02 題材配對散文,ChatGPT,ai,,,350,1299,2,3,0c2dc5d5428dc36c21d1f9f775e8e46430d5b51435ec4f2cdddd1cc5cb69ae04
+M03,徐志摩/迎上前去,迎上前去,徐志摩,human,https://zh.wikisource.org/zh-hant/%E8%BF%8E%E4%B8%8A%E5%89%8D%E5%8E%BB,830601,418,2973,4,7,cca59c75a488db4aa2eea2d2f52daff94bd3a3d1b3eed102a50f0e709c23c240
+M03,chatgpt/matched/M03,M03 題材配對散文,ChatGPT,ai,,,376,1248,2,3,5461ff923424dc400e9554c4863239e66c10e86f38b570ce9f8f8799c4210867

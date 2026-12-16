@@ -1,0 +1,5 @@
+experiment,label,n,minimum,q1,median,q3,maximum
+linked_full,human,90,313,358.0,370.0,386.0,493
+linked_full,ai,90,350,357.0,365.5,381.0,443
+linked_central,human,33,350,358.0,370.0,388.0,481
+linked_central,ai,90,350,357.0,365.5,381.0,443

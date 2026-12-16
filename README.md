@@ -4,6 +4,11 @@
 
 [期末組員交接與 R 執行方式](docs/FINAL_TEAM_HANDOFF.md) · [期末 R 分析程式](src/R/final_stats_and_plots.R)
 
+
+期末可用 `python src/python/verify_final_python.py` 重建並核對正式特徵與三個分類任務的五折結果。 [資料版本與 B 的查核](docs/B_FINAL_VERIFICATION.md) · [組員分工與交接](docs/FINAL_TEAM_HANDOFF.md)
+
+補充人機分類的替代分折與取段對照。原作與參照題一起留出時判對 170／180 段。每篇保留一段後，總準確率 92.7%，平衡準確率 87.3%。 [設計敏感度與重跑方式](docs/DESIGN_SENSITIVITY.md)
+
 ## 目前進度
 
 - **人類語料。** 第 12 週先從維基文庫收錄 24 篇作品，切出 143 段，建立正文擷取與切段流程。之後一度試收張曼娟、廖玉蕙與駱以軍的散文，讓人類語料更接近當代中文。期末成果會公開，考量當代原文的重新散布授權未確認，最後沿用維基文庫的魯迅、朱自清、徐志摩。每位涵蓋 11 篇原作、取 30 段，共 33 篇原作、90 段。 [人類語料與取樣規則](#期末人類語料90-段)
@@ -314,6 +319,18 @@ python src/python/evaluate_authorship.py results/collated_stylometry/features_ma
 
 使用正式留出預測與特徵表核對群組分折，並用一筆故意跨折的節錄驗證異常情形。 [技能文件](.agents/skills/corpus-leakage-guard/SKILL.md) · [實測紀錄與兩份輸出](docs/CORPUS_LEAKAGE_GUARD_CASES.md)
 
+### 統計效果量與評量證據
+
+[五項節奏指標的差異與秩二系列相關](results/statistical_quality/rhythm_effect_sizes.csv) · [書面補強與七項交件證據](docs/FINAL_REPORT_SCORING_EVIDENCE.md)
+
+### 補充模型診斷
+
+使用同一批留出資料，檢查標點特徵的影響，以及 MVP 兩層依序判斷的結果。兩層均判對 154／180 段（85.6%）。 [方法、逐段預測與重跑方式](docs/FINAL_MODEL_DIAGNOSTICS.md)
+
+### 作家與 AI 模型辨識的逐段錯誤分析
+
+[查閱兩項三分類的錯判清單、混淆矩陣與特徵比較](docs/SOURCE_ATTRIBUTION_ERROR_ANALYSIS.md)。
+
 ### 人類／AI 逐段錯誤分析
 
 本專案在原提案的混淆矩陣之外，額外逐段閱讀正式版隨機森林的 8 筆誤判，並對照五類風格特徵。已核對四個正式比較項目各有 180 筆留出預測，每筆都保存折次、真實標籤和預測標籤。
@@ -378,6 +395,8 @@ python src/python/evaluate_hc3.py /path/to/psychology.jsonl
 [評估程式](src/python/evaluate_hc3.py) · [五項指標](results/collated_external_hc3/metrics.csv) · [混淆矩陣](results/collated_external_hc3/confusion_matrix.csv) · [逐段預測](results/collated_external_hc3/model_predictions.csv)
 
 ### MVP 補充測試
+
+**子問題三的同文體外測試跑。** 三位正式訓練作家各取一篇未用過的散文，另按相近題材取得三篇本對話生成的 AI 散文。每篇固定取一個中央合格段。人機模型在 6 段均判對（人類 3／3、AI 3／3）。這批只有三組題材配對及單一 AI 來源，結果按小樣本試跑解讀。 [來源、取段及逐段結果](docs/MATCHED_ESSAY_EXTERNAL_PILOT.md)
 
 **同作者未見作品。** 從早期人類語料選取未納入正式訓練的 8 篇作品，按原切段規則取 35 段，逐段套用與 MVP 相同的隨機森林。魯迅的 5 篇（〈風箏〉、〈孔乙己〉、〈一件小事〉、〈藥〉、〈故鄉〉）共 32 段，朱自清的 3 篇（〈匆匆〉、〈春〉、〈歌聲〉）共 3 段。35 段都判為人類。這批測試只有人類端，涵蓋散文與小說，並曾收於早期試跑語料。結果說明這批未入正式訓練的節錄都被辨識為人類，無法估計雙類準確率或對新作家的表現。 [節錄資料集](results/mvp_unseen_works/samples.jsonl) · [逐段預測](results/mvp_unseen_works/predictions.csv) · [評估程式](src/python/evaluate_unseen_works.py)
 

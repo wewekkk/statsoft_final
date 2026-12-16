@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "task": "llm",
+  "model": "random_forest",
+  "samples": 90,
+  "groups": 30,
+  "folds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "split_groups": {},
+  "errors": []
+}
