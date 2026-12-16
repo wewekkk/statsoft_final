@@ -310,6 +310,10 @@ python src/python/evaluate_authorship.py results/collated_stylometry/features_ma
 
 重跑時在評估指令加上 `--compare-baselines`，並指定獨立輸出目錄。
 
+### 可重用防資料洩漏技能
+
+使用正式留出預測與特徵表核對群組分折，並用一筆故意跨折的節錄驗證異常情形。 [技能文件](.agents/skills/corpus-leakage-guard/SKILL.md) · [實測紀錄與兩份輸出](docs/CORPUS_LEAKAGE_GUARD_CASES.md)
+
 ### 人類／AI 逐段錯誤分析
 
 本專案在原提案的混淆矩陣之外，額外逐段閱讀正式版隨機森林的 8 筆誤判，並對照五類風格特徵。已核對四個正式比較項目各有 180 筆留出預測，每筆都保存折次、真實標籤和預測標籤。

@@ -1,0 +1,21 @@
+{
+  "passed": false,
+  "task": "human-ai",
+  "model": "random_forest",
+  "samples": 180,
+  "groups": 63,
+  "folds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "split_groups": {
+    "work/徐志摩/巴黎的麟爪": [
+      1,
+      2
+    ]
+  },
+  "errors": []
+}
