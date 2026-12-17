@@ -13,7 +13,7 @@ H06,朱自清/威尼斯,威尼斯,朱自清,human,https://zh.wikisource.org/zh-h
 H06,claude/matched-round2/H06,Claude 配對散文 H06,Claude,ai,,,369,1250,2,3,e0b2943c52f61bcaa82900e6a3f84a14fad1f60227451bc9589473194bb4b6f4
 H07,徐志摩/自剖,自剖,徐志摩,human,https://zh.wikisource.org/zh-hant/%E8%87%AA%E5%89%96?oldid=2588568,2588568,371,3731,5,9,6e53055e74d1a8e53557ed201344f29cb74535c2c7e881e4ed6da3925a6feb29
 H07,claude/matched-round2/H07,Claude 配對散文 H07,Claude,ai,,,374,1357,2,3,bc5c7fce37f19d2604fd1cf152a5584f6e93b3d53039a6e1ec07b571dc092256
-H08,徐志摩/吊劉叔和,吊劉叔和,徐志摩,human,https://www.xuoda.com/xdmj/xzm/zp/13.htm,sha256:e762707a95b5f55c9988ccc70c5b76484c64553d8d5f97e465ac13c2dceb3f8f,353,2050,3,5,5fe93c52520fbadc2e94d4868877eb7fc91b6ae9269a9fd97ce8be7b4afd529e
+H08,徐志摩/吊劉叔和,吊劉叔和,徐志摩,human,https://www.xuoda.com/xdmj/xzm/zp/13.htm,sha256:e762707a95b5f55c9988ccc70c5b76484c64553d8d5f97e465ac13c2dceb3f8f,353,2050,3,5,c89c86fe6cdbf7bba3d5fbb2e9ad09b3535bbc9839a6330a3712c4e57b3a3718
 H08,gemini/matched-round2/H08,Gemini 配對散文 H08,Gemini,ai,,,373,1522,3,4,aeb1948a60e3766af6797cd8ff6ab0c233313d44ce32003ec93cc5517b908bfd
-H09,徐志摩/契訶夫的墓園,契訶夫的墓園,徐志摩,human,https://www.xuoda.com/xdmj/xzm/zp/24.htm,sha256:7f0af63d009f711d20e605293605066d83610169ee1b1a643153dfc444055d01,388,2692,4,7,280c62065a808487646a9c2bfc046222853dfd01425355bd60c4d4dd2bc57603
+H09,徐志摩/契訶夫的墓園,契訶夫的墓園,徐志摩,human,https://www.xuoda.com/xdmj/xzm/zp/24.htm,sha256:7f0af63d009f711d20e605293605066d83610169ee1b1a643153dfc444055d01,410,2714,4,7,fc098537ce58198ee151eecdb188a5fe8d990e7a4e8e1517c5d6700e656d4295
 H09,chatgpt/matched-round2/H09,ChatGPT 配對散文 H09,ChatGPT,ai,,,350,1514,3,4,adbd97696884407b1be7aca7adfff6f917ba55d994a5c1dee53d37b758ed0a2a

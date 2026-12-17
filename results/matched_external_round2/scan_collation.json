@@ -1,0 +1,18 @@
+[
+  {
+    "pair_id": "H08",
+    "pdf_pages": "109–110",
+    "before_characters": 353,
+    "after_characters": 353,
+    "before_sha256": "5fe93c52520fbadc2e94d4868877eb7fc91b6ae9269a9fd97ce8be7b4afd529e",
+    "after_sha256": "c89c86fe6cdbf7bba3d5fbb2e9ad09b3535bbc9839a6330a3712c4e57b3a3718"
+  },
+  {
+    "pair_id": "H09",
+    "pdf_pages": "184–185",
+    "before_characters": 388,
+    "after_characters": 410,
+    "before_sha256": "280c62065a808487646a9c2bfc046222853dfd01425355bd60c4d4dd2bc57603",
+    "after_sha256": "fc098537ce58198ee151eecdb188a5fe8d990e7a4e8e1517c5d6700e656d4295"
+  }
+]

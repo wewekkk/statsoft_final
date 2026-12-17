@@ -1,10 +1,10 @@
 candidate_id,author,title,source_url,source_type,status,note
-H01,魯迅,看鏡有感,https://zh.wikisource.org/zh-hant/%E7%9C%8B%E9%8F%A1%E6%9C%89%E6%84%9F,電子正文,待固定版本與取段,議論雜文。
-H02,魯迅,春末閒談,https://zh.wikisource.org/zh-hant/%E6%98%A5%E6%9C%AB%E9%96%92%E8%AB%87,電子正文,待固定版本與取段,議論雜文。
-H03,魯迅,論睜了眼看,https://zh.wikisource.org/zh-hant/%E8%AB%96%E7%9D%9C%E4%BA%86%E7%9C%BC%E7%9C%8B,電子正文,待固定版本與取段,議論雜文。
-H04,朱自清,槳聲燈影裏的秦淮河,https://zh.wikisource.org/zh-hant/%E6%A7%B3%E8%81%B2%E7%87%88%E5%BD%B1%E8%A3%8F%E7%9A%84%E7%A7%A6%E6%B7%AE%E6%B2%B3,電子正文,待固定版本與取段,
-H05,朱自清,潭柘寺戒壇寺,https://zh.wikisource.org/zh-hant/%E6%BD%AD%E6%9F%98%E5%AF%BA%E6%88%92%E5%A3%87%E5%AF%BA,電子正文,待固定版本與取段,
-H06,朱自清,威尼斯,https://zh.wikisource.org/zh-hant/%E6%AD%90%E9%81%8A%E9%9B%9C%E8%A8%98/%E5%A8%81%E5%B0%BC%E6%96%AF,電子正文,待固定版本與取段,同集其他篇章已入正式訓練，此篇未入模。
-H07,徐志摩,自剖,https://zh.wikisource.org/zh-hant/%E8%87%AA%E5%89%96,電子正文,待固定版本與取段,
-H08,徐志摩,吊劉叔和,https://commons.wikimedia.org/wiki/File:NLC416-07jh014904-21502_%E8%87%AA%E5%89%96%E6%96%87%E9%9B%86.pdf,出版掃描,待固定版本與取段,新月書店《自剖文集》哀思輯。
-H09,徐志摩,契訶夫的墓園,https://commons.wikimedia.org/wiki/File:NLC416-07jh014904-21502_%E8%87%AA%E5%89%96%E6%96%87%E9%9B%86.pdf,出版掃描,待固定版本與取段,新月書店《自剖文集》遊俄輯第十一篇。
+H01,魯迅,看鏡有感,https://zh.wikisource.org/zh-hant/%E7%9C%8B%E9%8F%A1%E6%9C%89%E6%84%9F,電子正文,已固定版本、取段並完成外測,議論雜文。
+H02,魯迅,春末閒談,https://zh.wikisource.org/zh-hant/%E6%98%A5%E6%9C%AB%E9%96%92%E8%AB%87,電子正文,已固定版本、取段並完成外測,議論雜文。
+H03,魯迅,論睜了眼看,https://zh.wikisource.org/zh-hant/%E8%AB%96%E7%9D%9C%E4%BA%86%E7%9C%BC%E7%9C%8B,電子正文,已固定版本、取段並完成外測,議論雜文。
+H04,朱自清,槳聲燈影裏的秦淮河,https://zh.wikisource.org/zh-hant/%E6%A7%B3%E8%81%B2%E7%87%88%E5%BD%B1%E8%A3%8F%E7%9A%84%E7%A7%A6%E6%B7%AE%E6%B2%B3,電子正文,已固定版本、取段並完成外測,
+H05,朱自清,潭柘寺戒壇寺,https://zh.wikisource.org/zh-hant/%E6%BD%AD%E6%9F%98%E5%AF%BA%E6%88%92%E5%A3%87%E5%AF%BA,電子正文,已固定版本、取段並完成外測,
+H06,朱自清,威尼斯,https://zh.wikisource.org/zh-hant/%E6%AD%90%E9%81%8A%E9%9B%9C%E8%A8%98/%E5%A8%81%E5%B0%BC%E6%96%AF,電子正文,已固定版本、取段並完成外測,同集其他篇章已入正式訓練，此篇未入模。
+H07,徐志摩,自剖,https://zh.wikisource.org/zh-hant/%E8%87%AA%E5%89%96,電子正文,已固定版本、取段並完成外測,
+H08,徐志摩,吊劉叔和,https://commons.wikimedia.org/wiki/File:NLC416-07jh014904-21502_%E8%87%AA%E5%89%96%E6%96%87%E9%9B%86.pdf,出版掃描,已逐字校勘中央段並重跑,新月書店《自剖文集》哀思輯。 實測中央段核對掃描 PDF 第 109–110 頁。
+H09,徐志摩,契訶夫的墓園,https://commons.wikimedia.org/wiki/File:NLC416-07jh014904-21502_%E8%87%AA%E5%89%96%E6%96%87%E9%9B%86.pdf,出版掃描,已逐字校勘中央段並重跑,新月書店《自剖文集》遊俄輯第十一篇。 實測中央段核對掃描 PDF 第 184–185 頁。
