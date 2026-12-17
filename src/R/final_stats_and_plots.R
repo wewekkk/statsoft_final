@@ -35,6 +35,11 @@ ai <- samples[samples$source_type == "LLM", ]
 stopifnot(all(table(ai$group_id, ai$author_or_model) == 1L))
 write_table(units, "rhythm_group_means.csv")
 
+# Use the same work and prompt units as the author and AI comparisons.
+human_profiles <- aggregate(human_works[rhythm], human_works["author_or_model"], median)
+ai_profiles <- aggregate(ai[rhythm], ai["author_or_model"], median)
+write_table(rbind(human_profiles, ai_profiles), "source_rhythm_medians.csv")
+
 test_feature <- function(feature) {
   human <- units[units$source_type == "Human", feature]
   llm <- units[units$source_type == "LLM", feature]

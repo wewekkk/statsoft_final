@@ -1,0 +1,2 @@
+samples,human_correct,ai_correct,accuracy,f1,recall,precision
+18,9,9,1.0,1.0,1.0,1.0
