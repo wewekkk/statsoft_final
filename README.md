@@ -1,6 +1,10 @@
 # 字裡行間的指紋｜期末專題
 
-**使用期末版本。** 本分支 `python` 收錄期末語料、模型結果與 R 分析。[`week13-python`](https://github.com/wewekkk/statsoft_final/tree/week13-python) 保留第 13 週的試跑與開發紀錄，重跑期末結果時可略過。
+**老師回饋後的修訂版。** 本分支 `teacher-feedback-rq1` 是目前子題一設計與語料整理的入口。六位作家各 20 篇不同原作，每篇取 1 個 300～500 字的中央段，共 120 段候選。原三位作家各保留 11 篇，再各補 9 篇，並加入與既有作家文體相近的三位比較對象。120 段有 24 段沿用既有出版校對，96 段仍待覆核，尚未重跑六分類。
+
+[修訂理由、取樣流程與候選進度](docs/CORPUS_EXPANSION_STATUS.md) · [120 段逐篇來源與校對清單](data/rq1_human_120_manifest.csv) · [取段程式](src/python/prepare_human_120.py)
+
+下方的報告、模型和數值沿用回饋前的期末版本。查閱原三作家、AI 來源及人類／AI 的既有結果，請參考 [`python` 分支](https://github.com/wewekkk/statsoft_final/tree/python)。[`week13-python`](https://github.com/wewekkk/statsoft_final/tree/week13-python) 留作早期開發紀錄。
 
 [期末組員交接與 R 執行方式](docs/FINAL_TEAM_HANDOFF.md) · [期末 R 分析程式](src/R/final_stats_and_plots.R)
 
