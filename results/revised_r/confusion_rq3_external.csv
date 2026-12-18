@@ -1,0 +1,5 @@
+"actual","predicted","Freq"
+"human","ai",1
+"ai","ai",22
+"human","human",29
+"ai","human",8
