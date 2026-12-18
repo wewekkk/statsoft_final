@@ -1,10 +1,10 @@
-# 字裡行間的指紋｜期末專題
+# 字裡行間的指紋｜舊版 README
 
-**老師回饋後的修訂版。** 本分支 `teacher-feedback-rq1` 是目前子題一設計與語料整理的入口。六位作家各 20 篇不同原作，每篇取 1 個 300～500 字的中央段，共 120 段候選。原三位作家各保留 11 篇，再各補 9 篇，並加入與既有作家文體相近的三位比較對象。120 段有 24 段沿用既有出版校對，96 段仍待覆核，尚未重跑六分類。
+**這份文件保留老師回饋前的期末資料、報告、AI 分析、模型結果與 MVP，僅供參考。**
 
-[修訂理由、取樣流程與候選進度](docs/CORPUS_EXPANSION_STATUS.md) · [120 段逐篇來源與校對清單](data/rq1_human_120_manifest.csv) · [取段程式](src/python/prepare_human_120.py)
+[前往最新版 README](README_final.md)
 
-下方的報告、模型和數值沿用回饋前的期末版本。查閱原三作家、AI 來源及人類／AI 的既有結果，請參考 [`python` 分支](https://github.com/wewekkk/statsoft_final/tree/python)。[`week13-python`](https://github.com/wewekkk/statsoft_final/tree/week13-python) 留作早期開發紀錄。
+原三作家、AI 來源及人類／AI 的既有分析也可在 [python 分支](https://github.com/wewekkk/statsoft_final/tree/python) 查閱。[week13-python 分支](https://github.com/wewekkk/statsoft_final/tree/week13-python) 保存第 13 週的開發紀錄。
 
 [期末組員交接與 R 執行方式](docs/FINAL_TEAM_HANDOFF.md) · [期末 R 分析程式](src/R/final_stats_and_plots.R)
 
@@ -16,7 +16,7 @@
 - **期末書面報告。** [PDF](docs/FINAL_REPORT.pdf) · [Word](docs/FINAL_REPORT.docx)
 - **第二批同文體外測。** 人類與 AI 各 9／9 判對，通過各至少 7／9 的預設門檻。結果限於所選九對。 [來源、結果與重跑方式](docs/MATCHED_EXTERNAL_ROUND2_RESULTS.md)
 
-## 目前進度
+## 舊版進度紀錄
 
 - **人類語料。** 第 12 週先從維基文庫收錄 24 篇作品，切出 143 段，建立正文擷取與切段流程。之後一度試收張曼娟、廖玉蕙與駱以軍的散文，讓人類語料更接近當代中文。期末成果會公開，考量當代原文的重新散布授權未確認，最後沿用維基文庫的魯迅、朱自清、徐志摩。每位涵蓋 11 篇原作、取 30 段，共 33 篇原作、90 段。 [人類語料與取樣規則](#期末人類語料90-段)
 - **AI 語料。** 最初以 3 篇 ChatGPT 短文測試收樣，後續補齊三個模型的短文試跑。為了讓人機比較的文本形式接近，期末改為按人類選文題材設計 30 題，讓 ChatGPT、Claude 和 Gemini 各生成 30 篇散文，再用和人類端相同的規則切段。每篇 AI 原文取一段，共保留 90 篇完整原文及 90 筆分析樣本。 [AI 語料取得與驗收](#ai-長文語料的取得與驗收) · [30 條提示詞（純文字）](data/prompts_human_ai_essays.txt) · [題號與原作參照（JSON）](data/prompts_human_ai_essays.json)

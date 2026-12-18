@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 import csv
 import json
+from hashlib import sha256
 from pathlib import Path
 import re
 
@@ -47,6 +48,15 @@ def prepare(data):
             if correction:
                 old_passages[(row["doc_id"], passage)] = correction
 
+    review_path = local / "rq1_human_120_collation.jsonl"
+    reviews = {}
+    if review_path.exists():
+        for review in read_jsonl(review_path):
+            review_id = review["sample_id"]
+            if review_id in reviews:
+                raise ValueError(f"Duplicate central passage review: {review_id}")
+            reviews[review_id] = review
+
     output = []
     used = set()
     for author in AUTHORS:
@@ -64,10 +74,17 @@ def prepare(data):
             correction = old_passages.get((doc_id, passage))
             if correction:
                 passage = correction["text"]
+            sample_id = f"rq1-120/{doc_id}#central"
+            review = reviews.pop(sample_id, None)
+            if review:
+                if sha256(passage.encode()).hexdigest() != review["original_segment_sha256"]:
+                    raise ValueError(f"Original segment changed: {sample_id}")
+                passage = review["text"]
+                correction = {**review, "status": "已依出版掃描逐字校對"}
             if not 300 <= length(passage) <= 500:
                 raise ValueError(f"Central passage outside range for {doc_id}")
             output.append(dict(
-                sample_id=f"rq1-120/{doc_id}#central",
+                sample_id=sample_id,
                 doc_id=doc_id,
                 label=author,
                 source_type="human",
@@ -78,6 +95,8 @@ def prepare(data):
                 scan_url=(correction or {}).get("scan_url", row.get("source_scan_url", "")),
                 scan_pdf_pages=(correction or {}).get("pdf_pages", ""),
                 scan_printed_start_page=row.get("source_scan_printed_start_page", ""),
+                scan_printed_pages=(review or {}).get("printed_pages", ""),
+                review_notes=(review or {}).get("review_notes", ""),
                 central_index=index + 1,
                 eligible_segments=len(passages),
                 effective_characters=length(passage),
@@ -91,6 +110,8 @@ def prepare(data):
                 break
         if count != PER_AUTHOR:
             raise ValueError(f"{author} has only {count} eligible works")
+    if reviews:
+        raise ValueError(f"Unmatched central passage reviews: {sorted(reviews)}")
     if len({row["text"] for row in output}) != len(output):
         raise ValueError("Duplicate passage text")
     return output

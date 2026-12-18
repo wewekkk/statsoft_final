@@ -37,6 +37,9 @@ def main():
     parser.add_argument("--task", choices=("authors", "llm", "human-ai"), default="authors")
     parser.add_argument("--compare-baselines", action="store_true",
                         help="Also evaluate average sentence length and a no-intercept model.")
+    parser.add_argument("--author-count", type=int, default=3)
+    parser.add_argument("--sentence-length-baseline", action="store_true")
+    parser.add_argument("--save-coefficients", action="store_true")
     args = parser.parse_args()
     source_type = {"authors": "human", "llm": "ai"}.get(args.task)
     with args.feature_matrix.open(encoding="utf-8", newline="") as source:
@@ -52,7 +55,7 @@ def main():
     group_count_key = "works" if authorship else "groups"
     groups = np.array([row[group_column] for row in rows])
     labels = sorted(set(y))
-    valid_labels = labels == ["ai", "human"] if binary else len(labels) == 3
+    valid_labels = labels == ["ai", "human"] if binary else len(labels) == (args.author_count if authorship else 3)
     if not valid_labels or not np.isfinite(X).all():
         parser.error("Expected the task's labels and finite feature values.")
     splits = select_folds(X, y, groups, 5, set(labels))
@@ -62,16 +65,18 @@ def main():
         raise ValueError("Each sample must be held out exactly once.")
 
     models = make_models()
-    if args.compare_baselines:
+    if args.compare_baselines or args.sentence_length_baseline:
         models["mean_sentence_length"] = make_pipeline(
             ColumnTransformer([("length", "passthrough", [keys.index("mean_sentence_length")])]),
             StandardScaler(),
             LogisticRegression(max_iter=1000),
         )
+    if args.compare_baselines:
         models["logistic_no_intercept"] = make_pipeline(
             StandardScaler(), LogisticRegression(max_iter=1000, fit_intercept=False)
         )
     scores, fold_scores, predictions, confusion = [], [], [], []
+    coefficients = []
     auc_key = "roc_auc" if binary else "macro_roc_auc_ovr"
     for name, model in models.items():
         predicted = np.empty_like(y)
@@ -80,6 +85,15 @@ def main():
             if set(groups[train]) & set(groups[test]):
                 raise ValueError(f"Group overlap in fold {fold}.")
             model.fit(X[train], y[train])
+            if args.save_coefficients and name in {"mean_sentence_length", "logistic"}:
+                features = ["mean_sentence_length"] if name == "mean_sentence_length" else keys
+                logistic = model.named_steps["logisticregression"]
+                scaler = model.named_steps["standardscaler"]
+                for label, intercept, weights in zip(logistic.classes_, logistic.intercept_, logistic.coef_):
+                    for feature, weight, mean, scale in zip(features, weights, scaler.mean_, scaler.scale_):
+                        coefficients.append(dict(model=name, fold=fold, label=label, feature=feature,
+                                                 coefficient=weight, intercept=intercept,
+                                                 training_mean=mean, training_scale=scale))
             predicted[test] = model.predict(X[test])
             probability = model.predict_proba(X[test])
             if (list(model.classes_) != labels or not np.isfinite(probability).all()
@@ -110,6 +124,7 @@ def main():
 
     args.out.mkdir(parents=True, exist_ok=True)
     for filename, records in (
+        ("logistic_coefficients.csv", coefficients),
         ("metrics.csv", scores), ("fold_metrics.csv", fold_scores),
         ("model_predictions.csv", predictions), ("confusion_matrix.csv", confusion),
     ):
