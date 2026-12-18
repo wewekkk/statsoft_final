@@ -1,0 +1,3 @@
+variant,general_as_human,imitation_as_human,ai_to_human,human_to_ai,min_characters,max_characters
+fixed_300,7,10,6,3,300,300
+sentence_boundary,8,8,4,4,270,332

@@ -9,7 +9,9 @@
 | 環境 | Python 3.9.6，NumPy 2.0.2，SciPy 1.13.1，scikit-learn 1.6.1，Jieba 0.42.1 |
 | 驗收 | 重建 120 篇候選、90 篇開發作品與 253 段。分流 ID、段落 ID、特徵、預測、係數與結果表一致。分流清單初次比對有兩個舊頁碼，已同步為這次重建值 |
 | 正文 SHA-256 | `cc968cfc2c3468ee764f9b6165a9e8bb68473a07706fc1a6acffcd20f2c006ae`（`data/local_corpus_expansion/rq1_passages.jsonl`） |
-| 已觀察警告 | 邏輯斯迴歸的矩陣運算出現執行環境警告。所有模型機率通過有限值與合計檢查，重跑輸出一致 |
+| 已觀察警告 | scikit-learn 的矩陣乘法出現三種 `RuntimeWarning`，詳見下方。所有預測機率為有限值，六類機率合計為 1，重跑輸出一致 |
+
+保留的主分析與截取版執行紀錄出現 `divide by zero encountered in matmul`、`overflow encountered in matmul` 與 `invalid value encountered in matmul`，類型均為 `RuntimeWarning`。紀錄中沒有 `ConvergenceWarning`。目前未定位觸發警告的底層線性代數函式庫。
 
 以上是同一臺機器的隔離目錄重跑。其他組員的署名獨立重跑仍待交接。
 

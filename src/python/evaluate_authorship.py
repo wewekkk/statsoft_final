@@ -40,6 +40,7 @@ def main():
     parser.add_argument("--author-count", type=int, default=3)
     parser.add_argument("--sentence-length-baseline", action="store_true")
     parser.add_argument("--save-coefficients", action="store_true")
+    parser.add_argument("--fold-map", type=Path, help="CSV with one group_id,fold row per group.")
     args = parser.parse_args()
     source_type = {"authors": "human", "llm": "ai"}.get(args.task)
     with args.feature_matrix.open(encoding="utf-8", newline="") as source:
@@ -58,7 +59,20 @@ def main():
     valid_labels = labels == ["ai", "human"] if binary else len(labels) == (args.author_count if authorship else 3)
     if not valid_labels or not np.isfinite(X).all():
         parser.error("Expected the task's labels and finite feature values.")
-    splits = select_folds(X, y, groups, 5, set(labels))
+    if args.fold_map:
+        with args.fold_map.open(encoding="utf-8", newline="") as source:
+            assignments = list(csv.DictReader(source))
+        group_folds = {row["group_id"]: int(row["fold"]) for row in assignments}
+        if (len(group_folds) != len(assignments) or set(group_folds) != set(groups)
+                or set(group_folds.values()) != set(range(1, 6))):
+            parser.error("Fold map must cover all groups exactly once across folds 1–5.")
+        assigned = np.array([group_folds[group] for group in groups])
+        splits = [(np.flatnonzero(assigned != fold), np.flatnonzero(assigned == fold))
+                  for fold in range(1, 6)]
+        if any(set(y[train]) != set(labels) or set(y[test]) != set(labels) for train, test in splits):
+            parser.error("Each supplied fold must contain all labels in training and testing.")
+    else:
+        splits = select_folds(X, y, groups, 5, set(labels))
     if splits is None or len(splits) != 5:
         parser.error("Could not find five group-level folds containing every label.")
     if sorted(np.concatenate([test for _, test in splits])) != list(range(len(rows))):
@@ -89,7 +103,8 @@ def main():
                 features = ["mean_sentence_length"] if name == "mean_sentence_length" else keys
                 logistic = model.named_steps["logisticregression"]
                 scaler = model.named_steps["standardscaler"]
-                for label, intercept, weights in zip(logistic.classes_, logistic.intercept_, logistic.coef_):
+                coefficient_labels = logistic.classes_[1:] if binary else logistic.classes_
+                for label, intercept, weights in zip(coefficient_labels, logistic.intercept_, logistic.coef_):
                     for feature, weight, mean, scale in zip(features, weights, scaler.mean_, scaler.scale_):
                         coefficients.append(dict(model=name, fold=fold, label=label, feature=feature,
                                                  coefficient=weight, intercept=intercept,

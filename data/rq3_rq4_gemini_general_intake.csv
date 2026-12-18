@@ -1,0 +1,11 @@
+pair_id,source,condition,human_doc_id,received_at,title,original_effective_characters,above_target,eligible_segments,accepted,central_index,central_effective_characters,generation_date,model_version,prompt_compliance,body_sha256
+R34-03,Gemini,general,魯迅/論照相之類,2026-12-19T04:14:39+08:00,,1570,False,4,True,3,387,,,,6dbcd155db652cefb1818594cf587e08559ce6f04d29796b175043343cf0b3e1
+R34-07,Gemini,general,朱自清/一封信,2026-12-19T04:14:39+08:00,,1535,False,4,True,3,390,,,,7499ffeb6cfb9ac758b33d4d473feb424d9f84c9ac4ea8b4932315b4b55a91b9
+R34-10,Gemini,general,朱自清/我所見的葉聖陶,2026-12-19T04:14:39+08:00,,1565,False,4,True,3,372,,,,64869cc391c8fe01102515433c6092f23cefe477669d26e249e3c17ac4f10148
+R34-11,Gemini,general,徐志摩/猶太人的怖夢,2026-12-19T04:14:39+08:00,,1475,False,4,True,3,366,,,,b66cf938d87265c1f143424743432616d7e6c684fb3a8d786dc587d839eb6e6f
+R34-14,Gemini,general,徐志摩/拜倫,2026-12-19T04:14:39+08:00,,1544,False,4,True,3,372,,,,75f7769309620438d45356e3066f1e7ffcffe7fadc075867a32874d2be792e7f
+R34-18,Gemini,general,郁達夫/懷四十歲的志摩,2026-12-19T04:14:39+08:00,,1560,False,4,True,3,448,,,,a29c7bd73571d835aaf6899972785edf227da24be99268ee3697109f3972be86
+R34-22,Gemini,general,周作人/北京的茶食,2026-12-19T04:14:39+08:00,,1547,False,4,True,3,354,,,,8630701f06d51c813014f0b0737f21dd43038b6468553cd04bc750378dd5b9eb
+R34-25,Gemini,general,周作人/唁辭,2026-12-19T04:14:39+08:00,,1700,True,4,True,3,447,,,,dab9ba6703f2aa12c28efa4ed4fd7fda9cdb45294fc087d7af421fb874e2c278
+R34-26,Gemini,general,夏丏尊/光復雜憶,2026-12-19T04:14:39+08:00,,1498,False,4,True,3,370,,,,5985fdef6544b4fdd621a6f75ca4d124e5a74e7ab3397289efceeb0d56ab0358
+R34-29,Gemini,general,夏丏尊/兩個家,2026-12-19T04:14:39+08:00,,1745,True,4,True,3,365,,,,d28930f26db9c371483a35982d903bec9edb384245a979f11734871f9d980651

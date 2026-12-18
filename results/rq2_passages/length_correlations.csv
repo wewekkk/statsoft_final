@@ -1,0 +1,7 @@
+source,documents,measure,original_length_median,spearman_rho
+ChatGPT,30,central_mean_sentence_length,1402.0,0.10570825113281211
+ChatGPT,30,mean_of_segment_sentence_lengths,1402.0,0.35839822024471635
+Claude,30,central_mean_sentence_length,1363.0,0.3113732472735367
+Claude,30,mean_of_segment_sentence_lengths,1363.0,0.12305296254802092
+Gemini,30,central_mean_sentence_length,1314.5,-0.14017132137021085
+Gemini,30,mean_of_segment_sentence_lengths,1314.5,-0.2956618464961067

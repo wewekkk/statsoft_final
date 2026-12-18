@@ -1,0 +1,11 @@
+pair_id,source,condition,human_doc_id,received_at,title,original_effective_characters,above_target,eligible_segments,accepted,central_index,central_effective_characters,generation_date,model_version,prompt_compliance,body_sha256
+R34-03,Gemini,imitation,魯迅/論照相之類,2026-12-19T04:14:39+08:00,,1720,True,4,True,3,367,,,no_explicit_refusal,2986d93efc490f708e51761a4bab77333f65852303efe40ad37e34ab6b618db8
+R34-07,Gemini,imitation,朱自清/一封信,2026-12-19T04:14:39+08:00,,1666,True,4,True,3,404,,,no_explicit_refusal,c4d4d0911ce3b848f5ce0f8a5a2fc2155d792e09324702184744d7328a1e0fc2
+R34-10,Gemini,imitation,朱自清/我所見的葉聖陶,2026-12-19T04:14:39+08:00,,1610,True,4,True,3,352,,,no_explicit_refusal,9b60837c43ac30028e7b3517030e92c6ea6048d87fa87045a9e493c13a07bc98
+R34-11,Gemini,imitation,徐志摩/猶太人的怖夢,2026-12-19T04:14:39+08:00,,1664,True,4,True,3,388,,,no_explicit_refusal,2f78a434ed31b3b7e8906ed3b9b3c76620240c3a3dd10c2817cff34becbe5e63
+R34-14,Gemini,imitation,徐志摩/拜倫,2026-12-19T04:14:39+08:00,,1838,True,4,True,3,438,,,no_explicit_refusal,4d4eb0e9f94065be7fd2a32d5141be1e43762cefc1231cdc2d0faa6b3c1231b4
+R34-18,Gemini,imitation,郁達夫/懷四十歲的志摩,2026-12-19T04:14:39+08:00,,1774,True,4,True,3,434,,,no_explicit_refusal,5124a26e007b77e0ce0f6bb27f16fbfed42e34be9cd0032241533112319e3c1e
+R34-22,Gemini,imitation,周作人/北京的茶食,2026-12-19T04:14:39+08:00,,1428,False,3,True,2,387,,,no_explicit_refusal,78754e768ddadfa40ece1a5978a593b5c8939ac9fe1200317c505494461a4673
+R34-25,Gemini,imitation,周作人/唁辭,2026-12-19T04:14:39+08:00,,1566,False,4,True,3,367,,,no_explicit_refusal,2b890a5575a0844f0311edad1829a0d2ee8ba23e6799da0db861ad0e6cb84d45
+R34-26,Gemini,imitation,夏丏尊/光復雜憶,2026-12-19T04:14:39+08:00,,1511,False,4,True,3,366,,,no_explicit_refusal,e158038d367e5c7358eacd49bcc4ce35b274c0557d64385ed84b53124529dfdc
+R34-29,Gemini,imitation,夏丏尊/兩個家,2026-12-19T04:14:39+08:00,,1704,True,4,True,3,356,,,no_explicit_refusal,36614c46e131ee6f394de0dc25a7e0a9ec04edbef8b05186234e064c34cc2a28

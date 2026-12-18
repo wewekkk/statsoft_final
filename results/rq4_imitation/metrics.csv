@@ -1,0 +1,6 @@
+group,pairs,general_as_human,imitation_as_human,difference,both_as_ai,ai_to_human,human_to_ai,both_as_human,difference_ci_lower,difference_ci_upper,exact_mcnemar_p
+all,30,8,11,0.1,15,7,4,4,-0.13333333333333333,0.3,0.548828125
+without_style_substitution,29,8,11,0.10344827586206896,14,7,4,4,-0.10344827586206896,0.3103448275862069,0.548828125
+ChatGPT,10,2,2,0.0,7,1,1,1,,,
+Claude,10,6,7,0.1,0,4,3,3,,,
+Gemini,10,0,2,0.2,8,2,0,0,,,
