@@ -1,5 +1,7 @@
 # 期末專題組員交接
 
+**歷史紀錄。** 這份文件保存先前的分工與操作流程。現行分工與執行方式見 [新版交接](REVISED_A_C_HANDOFF.md)。
+
 Python 的期末語料、33 項特徵、三個分類任務與人類／AI 逐段錯誤分析已整理完成。以下依原提案分工列出兩位組員要接手的工作。 [原始提案](AppendixA_Proposal.docx) · [專案 README](../README.md)
 
 詳細操作可分別參考 [潘同學的 R 與報告手冊](GUIDE_A_R_REPORT.md) 和 [李同學的驗收與網站手冊](GUIDE_C_VALIDATION_WEBSITE.md)。
