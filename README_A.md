@@ -1,5 +1,7 @@
 # 中文文學作品與大型語言模型（LLM）之文體計量學（Stylometry）差異分析
 
+**歷史紀錄。** 此文件保存先前的分工與操作流程。現行分工與操作方式見 [新版交接](https://github.com/wewekkk/statsoft_final/blob/85745d166449a50b03e9efc224bad4d0becb005a/docs/REVISED_A_C_HANDOFF.md)。
+
 本專案旨在透過統計計量與視覺化方法，探討華語經典作家（公共領域文學作品）與大型語言模型（LLM）在句法節奏、小節長度分佈、四字短句比例及標點符號使用上的文體特徵差異。
 
 ---

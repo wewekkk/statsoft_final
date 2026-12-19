@@ -1,5 +1,7 @@
 # 潘同學｜R 分析與書面報告操作手冊
 
+**歷史紀錄。** 此文件保存先前的分工與操作流程。現行分工與操作方式見 [新版交接](https://github.com/wewekkk/statsoft_final/blob/85745d166449a50b03e9efc224bad4d0becb005a/docs/REVISED_A_C_HANDOFF.md)。
+
 你的交付物是 R 產出的統計表與圖、書面報告的結果與討論，以及對 Python 分組方式的審查紀錄。
 
 ## 1. 取得期末檔案
