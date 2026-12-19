@@ -16,3 +16,13 @@
 ## AI 協作紀錄
 
 組員提出要把分組防洩漏查核整理為課堂要求的可重用技能。Codex 使用 skill-creator 指引撰寫專案內的技能和檢查器，以正式預測驗證正常情形，再以人為注入的跨折測試驗證失敗情形。正式模型、語料與原始預測維持原樣。組員可把本人實際審查、採納或修正的理由補進附錄 B。
+
+## 新版子題三中央段
+
+用新版特徵表與留出預測重跑，正常案例涵蓋 180 段、88 組及五個測試折，結束碼為 0。將預測檔複製到暫存位置，只把隨機森林的 `rq1-120/魯迅/為了忘卻的記念#central` 從第 1 折改到第 2 折。檢查器回報 `prompt/P10` 跨第 1、2 折，結束碼為 1。 [正常輸出](../results/corpus_leakage_guard/revised_rq3_normal.json) · [跨折輸出](../results/corpus_leakage_guard/revised_rq3_split_group.json)
+
+```sh
+python .agents/skills/corpus-leakage-guard/scripts/check_folds.py \
+  results/rq3_internal/central/model_predictions.csv \
+  --manifest results/rq3_internal/central/features_matrix.csv --task human-ai
+```

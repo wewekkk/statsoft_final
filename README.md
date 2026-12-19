@@ -1,5 +1,7 @@
 # 字裡行間的指紋｜舊版 README
 
+[書面 PDF](output/pdf/字裡行間的指紋_新版期末書面報告.pdf) · [可編輯 Word](output/pdf/字裡行間的指紋_新版期末書面報告.docx) · [A 的交接 PDF](output/pdf/A同學_R複核與網站交接.pdf) · [C 的交接 PDF](output/pdf/C同學_獨立驗收與簡報影片交接.pdf)
+
 **這份文件保留老師回饋前的期末資料、報告、AI 分析、模型結果與 MVP，僅供參考。**
 
 [前往最新版 README](README_final.md) · [直接看新版 R 圖表](README_final.md#r-圖表)
