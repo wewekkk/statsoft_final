@@ -2,7 +2,7 @@
 
 **這份文件保留老師回饋前的期末資料、報告、AI 分析、模型結果與 MVP，僅供參考。**
 
-[前往最新版 README](README_final.md)
+[前往最新版 README](README_final.md) · [直接看新版 R 圖表](README_final.md#r-圖表)
 
 原三作家、AI 來源及人類／AI 的既有分析也可在 [python 分支](https://github.com/wewekkk/statsoft_final/tree/python) 查閱。[week13-python 分支](https://github.com/wewekkk/statsoft_final/tree/week13-python) 保存第 13 週的開發紀錄。
 

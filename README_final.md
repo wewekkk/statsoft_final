@@ -1,13 +1,13 @@
 # 字裡行間的指紋｜最新版 README
 
-這份文件整理老師回饋後的子題一設計、資料、模型與結果。 [查看舊版 README（含期末報告、AI 分析與 MVP）](README.md)
+這份文件整理教師回饋後的三個子題、番外篇、資料設計與 Python／R 結果。 [直接看 R 圖表](#r-圖表) · [研究沿革與 A／C 交接](docs/REVISED_A_C_HANDOFF.md) · [查看舊版 README（含期末報告、AI 分析與 MVP）](README.md)
 
 ## 老師回饋後的新版子題一｜六位作家辨識
 
 ### 資料怎麼取得與取樣
 
 1. **蒐集原作。** 保留魯迅、朱自清、徐志摩原先各 11 篇，再各補 9 篇，另收夏丏尊、郁達夫、周作人各 20 篇。從維基文庫等電子來源取得正文及定位篇章，以具名出版掃描本校對入選節錄的文字和標點。每篇記錄電子來源、掃描網址和頁碼。七篇候選因無法取得完整校對頁面，改用同作者作品。 [逐篇來源與校對清單](data/rq1_human_120_manifest.csv) · [替換紀錄](data/rq1_human_120_substitutions.csv)
-2. **先按作品分流。** 120 篇分成子題一 90 篇和子題三留出 30 篇，每位作家分別貢獻 15 篇及 5 篇。為了選出子題三的新外測作品，先從該用途的候選中排除曾用於子題三訓練、外測或已預留的篇目，再以種子 42 和作品 ID 排序，每位選 5 篇。其餘作品供子題一分析。子題三這 30 篇各已有一個校對中央段，AI 配對另行準備。 [完整分流清單](data/human_rq1_rq3_split.csv) · [分流程式](src/python/split_human_works.py)
+2. **先按作品分流。** 120 篇分成子題一 90 篇和子題三留出 30 篇，每位作家分別貢獻 15 篇及 5 篇。為了選出子題三的新外測作品，先從該用途的候選中排除曾用於子題三訓練、外測或已預留的篇目，再以種子 42 和作品 ID 排序，每位選 5 篇。其餘作品供子題一分析。子題三留出的 30 篇各有一個校對中央段，均已配對一篇同文體 AI 一般版散文。 [完整分流清單](data/human_rq1_rq3_split.csv) · [分流程式](src/python/split_human_works.py)
 3. **再從子題一的全文取段。** 依現行切段規則找出 300～500 有效字的合格節錄，每篇保留中央段，再以固定種子從中央段前後各抽一段，該側有合格段才抽。每篇最多三段，90 篇合計 **253 段**，已完成出版校對。15 篇是每位作家在這次分析的作品數，段數因合格節錄的分布而異。 [逐段清單與出版頁碼](data/rq1_passage_manifest.csv) · [中央段程式](src/python/prepare_human_120.py) · [抽段程式](src/python/prepare_rq1_passages.py)
 
 **為什麼設定 300～500 有效字？** 這是沿用前一版的取段設定。300 字的下限讓每段有一定的篇幅可觀察句長、標點和功能詞，降低少數用例對每百字頻率的影響。500 字的上限讓各段維持相近的篇幅，也保留在句末切段及從同篇取樣的彈性。校對後，實際入模的 253 段為 **301～493 有效字**，中位數 **370 字**。
@@ -505,6 +505,8 @@ Gemini 模仿版的 10 篇正文為 1,428～1,838 有效字，中央段為 352�
 
 ## Python 驗收交接
 
+[A／C 交件分工與簡報大綱](docs/REVISED_A_C_HANDOFF.md)
+
 本分支提供三個子題與番外篇的程式、特徵表、切分與收樣清單、逐篇預測及彙整結果。以 Python 3.9 和 `requirements.txt` 建立環境後，可在專案根目錄執行特徵單元測試。
 
 ```sh
@@ -540,3 +542,33 @@ Rscript --vanilla src/R/revised_stats_and_plots.R results/revised_r "Arial Unico
 標準化 PCA 使用子題三的 180 個開發中央段。PC1 與 PC2 分別解釋 19.6% 與 12.1% 的變異，這張圖用於描述資料分布。五張混淆矩陣逐格比對 Python 留出預測均一致，其中子題一按段計分，子題二按篇計分，子題三使用各評估資料的樣本單位。
 
 以舊版 R 腳本逐項核對，原有 5 張圖及 9 份 CSV 在新版均有對應。新版保留小節長度分布、PCA、三個子題的混淆矩陣、分組平均值、來源中位數及檢定表，另加入同文體外測與 HC3 混淆矩陣、模仿前後分類轉移圖、分類結果核對表與精確 McNemar 表。新版合計 **8 張圖、13 份 CSV**。以 R 4.6.1、ggplot2 4.0.3、ragg 1.5.2 從不同輸出目錄重跑，21 份檔案逐位元一致。這是本機重跑紀錄，組員署名的獨立驗收待補。 [R 腳本](src/R/revised_stats_and_plots.R) · [分組平均值](results/revised_r/rhythm_group_means.csv) · [檢定表](results/revised_r/stat_tests.csv) · [各來源中位數](results/revised_r/source_rhythm_medians.csv) · [PCA 圖](results/revised_r/pca.png) · [分類結果核對](results/revised_r/classification_check.csv)
+
+### R 圖表
+
+#### 平均小節長度分布與 PCA
+
+分布圖每個點代表一篇人類原作或一篇 AI 回覆的段落平均。PCA 每個點代表子題三的一個開發中央段。
+
+![圖 1　六位作家與三個 AI 來源的平均小節長度分布](results/revised_r/clause_length_distribution.png)
+
+![圖 2　子題三 180 個開發中央段的標準化 PCA](results/revised_r/pca.png)
+
+#### 三個正式子題的混淆矩陣
+
+子題一按段計分，子題二按三段版的逐篇結果計分。子題三的內測和同文體外測皆每篇取一個中央段。
+
+![圖 3　子題一六位作家的隨機森林逐段混淆矩陣](results/revised_r/confusion_rq1.png)
+
+![圖 4　子題二三個 AI 來源的隨機森林逐篇混淆矩陣](results/revised_r/confusion_rq2.png)
+
+![圖 5　子題三人類與 AI 內部五折交叉驗證的混淆矩陣](results/revised_r/confusion_rq3_internal.png)
+
+![圖 6　子題三 30 對同文體散文外測的混淆矩陣](results/revised_r/confusion_rq3_external.png)
+
+#### 番外篇的判定變化
+
+模仿指令圖以題對計數。HC3 心理問答圖以入模節錄計數。
+
+![圖 7　同題一般版與模仿版的判定轉移](results/revised_r/rq4_paired_transitions.png)
+
+![圖 8　HC3 中文心理問答跨文體外測的混淆矩陣](results/revised_r/confusion_rq3_hc3.png)
