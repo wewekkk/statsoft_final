@@ -1,0 +1,3 @@
+"group","pairs","general_as_human","imitation_as_human","ai_to_human","human_to_ai","difference","exact_p"
+"all",30,8,11,7,4,0.1,0.548828125
+"without_style_substitution",29,8,11,7,4,0.103448275862069,0.548828125

@@ -1,0 +1,10 @@
+"actual","predicted","Freq"
+"Gemini","ChatGPT",0
+"Claude","ChatGPT",0
+"ChatGPT","ChatGPT",29
+"Gemini","Claude",0
+"Claude","Claude",30
+"ChatGPT","Claude",1
+"Gemini","Gemini",30
+"Claude","Gemini",0
+"ChatGPT","Gemini",0

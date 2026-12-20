@@ -1,0 +1,13 @@
+model,source,segments,correct_segments,recall,documents,correct_documents
+intercept_only,ChatGPT,30,30,1.0,30,30
+intercept_only,Claude,30,0,0.0,30,0
+intercept_only,Gemini,30,0,0.0,30,0
+logistic,ChatGPT,30,28,0.9333333333333333,30,28
+logistic,Claude,30,29,0.9666666666666667,30,29
+logistic,Gemini,30,29,0.9666666666666667,30,29
+random_forest,ChatGPT,30,28,0.9333333333333333,30,28
+random_forest,Claude,30,29,0.9666666666666667,30,29
+random_forest,Gemini,30,30,1.0,30,30
+mean_sentence_length,ChatGPT,30,24,0.8,30,24
+mean_sentence_length,Claude,30,27,0.9,30,27
+mean_sentence_length,Gemini,30,28,0.9333333333333333,30,28

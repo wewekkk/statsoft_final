@@ -1,0 +1,17 @@
+model,actual,predicted,count
+intercept_only,ai,ai,270
+intercept_only,ai,human,0
+intercept_only,human,ai,253
+intercept_only,human,human,0
+logistic,ai,ai,259
+logistic,ai,human,11
+logistic,human,ai,12
+logistic,human,human,241
+random_forest,ai,ai,258
+random_forest,ai,human,12
+random_forest,human,ai,12
+random_forest,human,human,241
+mean_sentence_length,ai,ai,207
+mean_sentence_length,ai,human,63
+mean_sentence_length,human,ai,182
+mean_sentence_length,human,human,71

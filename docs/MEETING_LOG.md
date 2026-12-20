@@ -1,30 +1,12 @@
-# 每週會議紀錄與 AI 協作除錯表
-- **專案名稱**：字裡行間的指紋：人類作家與大型語言模型之計量風格辨識與統計分析
-- **團隊成員**：潘A、柯B、李C
+# 協作與決議紀錄
 
----
+下表按 Git 提交整理可核實的決議與實作。未核實的出席和審查結果由組員補登。[既有第 12 週會議與 C 的 AI 規劃紀錄](https://github.com/wewekkk/statsoft_final/blob/archive/legacy-analysis/docs/MEETING_LOG.md)
 
-## 一、 會議紀錄
+| 決議或進度 | 證據 | 後續狀態 |
+|---|---|---|
+| 依老師回饋擴充至六位作家並按原作留出 | [語料修訂](https://github.com/wewekkk/statsoft_final/commit/4ee60de)與[六作家分組驗證](https://github.com/wewekkk/statsoft_final/commit/a209e57) | 120 篇原作分成 90 篇開發、30 篇外測，已產出可查核結果。 |
+| 整合三個子題與兩項番外 | [Python 結果](https://github.com/wewekkk/statsoft_final/commit/eccb2bd)及[R 表圖](https://github.com/wewekkk/statsoft_final/commit/cc45455) | 對應現版書面及圖表。模仿和跨文體結果列為探索。 |
+| 對齊分工、紀錄與防洩漏測試 | [組員交接與驗收證據](https://github.com/wewekkk/statsoft_final/commit/7e1752e) | A 複核 R 並負責網站，B 負責 Python 及書面，C 負責獨立重跑、簡報與影片。 |
+| 修正精簡版的基準指標並補 AI 人工決策 | [精簡版修正](https://github.com/wewekkk/statsoft_final/commit/5afe9ee) | 子題二僅截距的 Macro-F1 已由原始輸出確認為 0.167。 |
 
-### 第 12 週檢核會議（2026-11-26 ～ 2026-12-03）
-- **檢核點目標**：提案定案與最小原型（MVP），下週四前完成驗收證據。
-- **任務分工與進度**：
-  - **潘A**：定稿附錄 A 提案表、建置 R 專案結構（`renv` 初始化）。
-  - **柯B**：建立 GitHub Repo、整理首批作家與 AI 樣本、撰寫第一版 Python 標點切分 MVP。
-  - **李C**：撰寫資料字典初稿（`DATA_DICTIONARY.md`）、建立每週會議紀錄表（`MEETING_LOG.md`）、準備 MVP 測試樣本。
-- **本週關鍵決策**：
-  1. 採用 `DATA_DICTIONARY.md` 規範之欄位名稱與 `doc_id` 防洩漏切分機制。
-  2. 邊界測試涵蓋空字串、無標點長字串、全英文與數字混合文本。
-- **待解決問題 / 風險（Blockers）**：
-  - [ ] 確認四位公共領域作家與 30 組 LLM Prompt 清單是否齊全。
-  - [ ] 確認 Python 與 R 讀取 `NA` 缺漏值時的相容性。
-
----
-
-## 二、 AI 協作六階段紀錄與除錯表（附錄 B）
-> 規範：所有由 AI 輔助產出之正規表達式切分規則與統計檢定語法，須經人工以短文範例手算核對後再併入主分支，並記錄於下表。
-
-| 日期 | 成員 | 階段（Define/Plan/Review/Code/Test/Reflect） | 使用工具 | 任務與 AI 產出摘要 | 人工驗算 / 除錯結果（附錄 B 紀錄） |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 2026-11-30 | 李C | Plan / Code | Gemini | 產出 `DATA_DICTIONARY.md` 初稿與 `MEETING_LOG.md` 模板 | 已核對提案書五大特徵與驗收矩陣項目，待 A、B 確認欄位命名 |
-| | | | | | |
+A 的署名複核、C 的獨立重跑和展示項目由實際執行者記錄日期、固定版本、差異及處理結果。AI 提示、採納與修正證據見[附錄 B](APPENDIX_B_AI_COLLABORATION.md)。

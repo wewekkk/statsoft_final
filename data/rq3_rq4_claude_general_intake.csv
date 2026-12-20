@@ -1,0 +1,11 @@
+pair_id,source,condition,human_doc_id,received_at,title,original_effective_characters,above_target,eligible_segments,accepted,central_index,central_effective_characters,generation_date,model_version,prompt_compliance,body_sha256
+R34-02,Claude,general,魯迅/論雷峰塔的倒掉,2026-12-19T03:55:28+08:00,牌樓,2286,True,6,True,4,362,,,,8f0e836160da8d01594a015d2b2d068360166e727a8435406582cdfd3c96f152
+R34-05,Claude,general,魯迅/導師,2026-12-19T03:55:28+08:00,兩張地圖,1955,True,5,True,3,372,,,,d411e305730ce1726cbc03786a4fbf3a1a8d38c63ae8ee4f6ba44c6284d39488
+R34-06,Claude,general,朱自清/阿河,2026-12-19T03:55:28+08:00,修傘人,1846,True,5,True,3,352,,,,b3fe08fe6e3bd2cf910316c7a3705d1338237774f7743e23683815a8b8f3e3c7
+R34-09,Claude,general,朱自清/說夢,2026-12-19T03:55:28+08:00,醒後的夢,1885,True,5,True,3,388,,,,228c52d011487ff7378fca707448a306b635fae1d9267f51cd559d8b3be37512
+R34-13,Claude,general,徐志摩/吸煙與文化,2026-12-19T03:55:28+08:00,兩城茶事,1790,True,4,True,3,410,,,,807cd38336fca81ba2d26fbb8d1b0cc247fa51b5a84beaac4da43f26995e8cc0
+R34-17,Claude,general,郁達夫/雪夜,2026-12-19T03:55:28+08:00,雪夜讀書,2031,True,5,True,3,360,,,,c828bf15443d23e106f5fa2044d60d5c74d6bad63440348d3253af13d55cea88
+R34-20,Claude,general,郁達夫/西溪的晴雨,2026-12-19T03:55:28+08:00,兩度過田,1919,True,5,True,3,357,,,,42902752ea07d2f1251969390a008c704c38e60ad4ec7e6816c5c9bb540292b9
+R34-21,Claude,general,周作人/苦雨,2026-12-19T03:55:28+08:00,連雨記,1988,True,5,True,3,350,,,,24a845a555d2ecca16fd4b86a3b4b562974b5ac30374ef74fe7b9709e5688da9
+R34-24,Claude,general,周作人/我們的敵人,2026-12-19T03:55:28+08:00,,1954,True,5,True,3,351,,,,63fab3955f533a043ee9ff8f4848f425da8e538ff5761baf0d701464fcc9229a
+R34-28,Claude,general,夏丏尊/一種默契,2026-12-19T03:55:28+08:00,,1788,True,5,True,3,374,,,,d335afe5acff7ba0f053befdac720b3af525a0e942edf6628ca1455840aa9e8d

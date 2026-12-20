@@ -1,66 +1,17 @@
-# 資料字典（Data Dictionary）
-- **專案主題**：字裡行間的指紋：人類作家與大型語言模型之計量風格辨識與統計分析
-- **負責成員**：李C
-- **最後更新**：2026-11-30（對齊 R 程式與第 12–13 週進度更新版）
+# 現行資料字典
 
-## 1. 通用規範
-- **編碼格式**：所有 `.csv` 與 `.txt` 檔案統一使用 `UTF-8`。
-- **缺失值規範**：文字或編號欄位無對應值時填 `NA`；數值欄位若因分母為 0 或樣本不足無法計算，統一填 `NA`，禁止直接拋出 `ZeroDivisionError` 或殘留 `NaN`/`Inf` 進入訓練或統計檢定。
-- **小數精度**：摘要報表與特徵欄位可依需要保留適當小數位數（目前 R 摘要表保留 3 位、統計檢定保留 4 位），模型訓練與檢定階段保留原始浮點數。
-- **防洩漏原則**：`doc_id` 為切分單位，`train` 與 `test` 的 `doc_id` 集合交集必須為空。
+所有結果都對應報告使用的分析版本。資料目錄保留來源資訊、固定輸入和收樣清單，結果目錄存放可核對的特徵、留出預測、統計表及圖。CSV 使用 UTF-8。
 
----
+| 檔案 | 一列的單位 | 重要欄位與用途 |
+|---|---|---|
+| [人類原作清單](../data/rq1_human_120_manifest.csv) | 一篇原作 | doc_id 對應作品，label 為作家，source_url 和 source_revision 記電子版本，scan_url、scan_pdf_pages、scan_printed_pages 記出版校對位置。 |
+| [人類作品分流](../data/human_rq1_rq3_split.csv) | 一篇原作 | assignment 區分 90 篇開發作品與 30 篇同文體外測作品，doc_id 用於檢查兩邊互斥。 |
+| [子題一節錄](../data/rq1_passage_manifest.csv) | 一段節錄 | sample_id 識別節錄，doc_id 對應原作。字數欄以 Unicode 字母及數字計有效字。 |
+| [AI 來源與時間](../data/ai_formal_intake_dates.csv) | 一篇 AI 回覆 | prompt_id 為共用題號，received_at 是收件時間，local_file_modified_at 是來源檔修改時間。approximate_generated_at 的推估依據見 generation_time_basis。空欄表示未查證或無該欄紀錄。 |
+| [外測及模仿題對](../data/rq3_rq4_paired_prompts.json) | 一個題對 | pair_id 對應人類原作、指定 AI、一般與模仿指令。[收樣 CSV 示例](../data/rq3_rq4_claude_general_intake.csv)記 condition、accepted、中央段有效字數及貼送時間。 |
+| [子題三中央段特徵](../results/rq3_internal/central/features_matrix.csv) | 一段節錄 | source_type 為 human 或 ai，label 為作家或 AI 來源。group_id 可把參照原作與提示一起分折。33 項特徵的計量見 [分析細節](../README_final.md)。 |
+| [子題三留出預測](../results/rq3_internal/central/model_predictions.csv) | 模型對一段的留出預測 | fold 為測試折，actual 與 predicted 為真實與預測標籤，prob_ai、prob_human 為 0 至 1 的模型分數。 |
+| [同文體逐對預測](../results/rq3_external/pair_predictions.csv) | 每個模型的一個題對 | human_predicted、ai_predicted 為兩端判定，correct 為題對中判對的篇數（0 至 2）。 |
+| [R 檢定](../results/revised_r/stat_tests.csv) | 一項特徵的一種檢定 | question 定義校正家族，n、other_n 記分析樣本數，p_value 和 p_holm 為原始及 Holm 校正後的 p 值。配對差以 AI 減人類表示。 |
 
-## 2. 原始語料元資料表（`data/raw_corpus_metadata.csv`）
-管理收集到的原始段落樣本，作為分組切分與特徵提取的來源表。
-
-| 欄位名稱 | 資料型態 | 必填 | 定義與填寫規範 | 範例 |
-| :--- | :--- | :--- | :--- | :--- |
-| `sample_id` | String | 是 | 唯一樣本編號（如 `S001` 或 `CN_Luxun_001`） | `S001` |
-| `doc_id` | String | 是 | 原始文章／作品編號；同一篇文章切出的段落須共用相同 `doc_id` | `D01` |
-| `source_type` | String | 是 | 大類別標籤，目前使用 `Human` 或 `LLM` | `Human` |
-| `author_or_model` | String | 是 | 細分類別標籤（作家名或模型名，如 `朱自清`、`魯迅`、`古龍`、`ChatGPT`、`Claude`、`Gemini`） | `朱自清` |
-| `source_dataset` | String | 否 | 資料集來源（`Dataset1_CN`、`Dataset2_LLM`、`Dataset3_Kaggle`） | `Dataset1_CN` |
-| `prompt_id` | String | 否 | `Dataset2_LLM` 填對應 Prompt 編號（如 `P01`～`P30`）；其餘填 `NA` | `NA` |
-| `char_count` | Integer | 否 | 該段落總字數（目標區間約 300～500 字） | `412` |
-| `raw_text` | String | 否 | 去除多餘空行與前後空白後的純文本 | `"我翻開歷史一查..."` |
-
----
-
-## 3. 特徵矩陣表（`output/features_matrix.csv`）
-由 Python 產出，供機器學習訓練與 R（`src/R/week13_stats_and_plots.R`）統計檢定、分佈比較與繪圖使用。
-
-### 3.1 目前 R 腳本已對接之核心欄位
-| 欄位名稱 | 資料型態 | 說明與計算定義 |
-| :--- | :--- | :--- |
-| `sample_id` | String | 樣本唯一編號 |
-| `doc_id` | String | 原始文章編號（防資料洩漏 Group Split 依據） |
-| `source_type` | String | 大類別標籤（`Human` / `LLM`） |
-| `author_or_model` | String | 細分類別（作家名稱或 LLM 模型名稱） |
-| `mean_clause_len` | Float | 依標點切分後，各小節有效字數之平均數 |
-| `sd_clause_len` | Float | 各小節有效字數之標準差 |
-| `burstiness` | Float | 相鄰兩小節有效字數差絕對值之平均 |
-| `prop_len_4` | Float | 有效字數等於 4 字的小節佔總小節數的比例 |
-| `punct_per_100` | Float | 每百字中標點符號出現次數 |
-
-### 3.2 後續擴充預留欄位（五大類計量風格特徵完整版）
-若後續 Python 特徵工程加入更細緻指標，建議依下列命名擴充：
-- **小節字數分佈**：`prop_len_1`、`prop_len_2`、`prop_len_3`、`prop_len_4`、`prop_len_5plus`、`mean_clause_len`
-- **句長節奏變異度**：`sd_clause_len`、`iqr_clause_len`、`skew_clause_len`、`burstiness`
-- **標點符號指紋**：`punct_per_100`（整體），以及各類標點每百字頻率（如 `punc_comma`、`punc_period`、`punc_exclam`、`punc_quest`、`punc_dash`、`punc_ellipsis`、`punc_colon`）
-- **高頻功能詞**：常見虛詞與轉折詞每百字頻率（如「的、了、著、然而、因此、此外、總而言之」）
-- **詞彙豐富度**：`ttr`（相異詞數 ÷ 總詞數）、`hapax_ratio`（僅出現一次的詞彙數 ÷ 總詞數）
-
----
-
-## 4. 統計輸出與模型預測表（`output/`）
-- **R 統計摘要與檢定輸出**：
-  - `output/week13_summary_stats.csv`：依 `source_type`（`Human` vs. `LLM`）彙整樣本數、平均小節字數、小節字數中位數、節奏變異度均值、四字短句比例均值、每百字標點數均值。
-  - `output/week13_stat_tests.csv`：記錄檢定項目、統計方法（如 Wilcoxon rank-sum test、Two-sample KS test）、統計量與 `p_value`。
-- **Python 模型預測輸出（`output/model_predictions.csv`，後續建模階段產出）**：
-  - 建議包含 `sample_id`、`doc_id`、`model_name`、`true_group`、`pred_group`、`prob_ai`、`true_detail`、`pred_detail`。
-
----
-
-## 5. MVP 手算驗收範例（供 50 字計算正確性測試）
-- 挑一段約 50 字（含逗號、句號、破折號等標點）的文本，由人工逐小節計算字數、`mean_clause_len`、`burstiness`、`prop_len_4` 與 `punct_per_100`，再與 Python 程式輸出比對，確認計算邏輯一致且無異常報錯。
+部分源文需由組內依權利提供。各分析的入口及額外輸入見 [重跑清單](../README_final.md#python-驗收交接)。[早期版本資料字典](https://github.com/wewekkk/statsoft_final/blob/archive/legacy-analysis/docs/DATA_DICTIONARY.md)保留於歷史分支。

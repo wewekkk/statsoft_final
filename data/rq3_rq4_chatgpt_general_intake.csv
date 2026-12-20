@@ -1,0 +1,11 @@
+pair_id,source,condition,human_doc_id,received_at,resubmitted_at,title,original_effective_characters,above_target,eligible_segments,accepted,central_index,central_effective_characters,generation_date,model_version,body_sha256
+R34-01,ChatGPT,general,魯迅/娜拉走後怎樣,2026-12-19T03:16:58+08:00,2026-12-19T03:22:03+08:00,選擇，從有地方住開始,2713,True,7,True,4,369,,,2e0abbeecb34f134a4bf41cb0928c9c6c95a1304cfa549cd355c3697ef522947
+R34-04,ChatGPT,general,魯迅/燈下漫筆,2026-12-19T03:16:58+08:00,2026-12-19T03:22:03+08:00,水停之後，我們還期待什麼,1839,True,5,True,3,361,,,120be4bf308cf2b25c572beed0db36202a5de2565ce3f4844ab1ff3445c2e665
+R34-08,ChatGPT,general,朱自清/旅行雜記,2026-12-19T03:16:58+08:00,2026-12-19T03:22:03+08:00,,2316,True,6,True,4,360,,,34570772541e628fbaea988d7add007e994e01b0b2a57ae37c7dc841e01360ab
+R34-12,ChatGPT,general,徐志摩/血,2026-12-19T03:16:58+08:00,2026-12-19T03:22:03+08:00,,2095,True,5,True,3,369,,,ae3d19e664d32e6ed46da94e83fdccd771bf3112c9a8754d51d33682d86e84ed
+R34-15,ChatGPT,general,徐志摩/羅曼羅蘭,2026-12-19T03:16:58+08:00,2026-12-19T03:22:03+08:00,在生活的縫隙裡，寫下不肯熄滅的光,2354,True,6,True,4,369,,,96d64678eeeec6b650d0ccf67dfb7454f4461d4446163e4e1b758ca59f715a60
+R34-16,ChatGPT,general,郁達夫/感傷的行旅,2026-12-19T03:16:58+08:00,2026-12-19T03:22:03+08:00,等候天明的小站,2138,True,6,True,4,356,,,38ae19500ac015797b1641623544a426511d81450aec011e70796e01f286b71c
+R34-19,ChatGPT,general,郁達夫/打聽詩人的消息,2026-12-19T03:16:58+08:00,2026-12-19T03:22:03+08:00,沒有人聽見的樂章,2121,True,6,True,4,357,,,e61fa2197dc477c4aa6df9bf86218bc2d788a96872e3050e014a40657dbfdf1e
+R34-23,ChatGPT,general,周作人/生活之藝術,2026-12-19T03:16:58+08:00,2026-12-19T03:22:03+08:00,候車室裡的禮貌,1968,True,5,True,3,357,,,42ede52ab37114294abf3bab3a312693e2dd41efde7b7a8371f5eefbe2366026
+R34-27,ChatGPT,general,夏丏尊/送殯的歸途,2026-12-19T03:16:58+08:00,2026-12-19T03:22:03+08:00,,2166,True,6,True,4,360,,,e427305e31ac2ab8994b4521356203a424b20391034cc77b3d3d720fe41ff276
+R34-30,ChatGPT,general,夏丏尊/聞歌有感,2026-12-19T03:16:58+08:00,2026-12-19T03:22:03+08:00,,1854,True,5,True,3,351,,,f8bc9d8241f37d3d5de1fbf16cd69010f93d04edf8bfa6302b377d5be411f512

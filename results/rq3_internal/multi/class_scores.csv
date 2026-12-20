@@ -1,0 +1,17 @@
+model,unit,label,total,correct,recall
+intercept_only,segment,ai,270,270,1.0
+intercept_only,segment,human,253,0,0.0
+intercept_only,document,ai,90,90,1.0
+intercept_only,document,human,90,0,0.0
+logistic,segment,ai,270,263,0.9740740740740741
+logistic,segment,human,253,240,0.9486166007905138
+logistic,document,ai,90,90,1.0
+logistic,document,human,90,90,1.0
+random_forest,segment,ai,270,261,0.9666666666666667
+random_forest,segment,human,253,242,0.9565217391304348
+random_forest,document,ai,90,90,1.0
+random_forest,document,human,90,89,0.9888888888888889
+mean_sentence_length,segment,ai,270,209,0.774074074074074
+mean_sentence_length,segment,human,253,67,0.2648221343873518
+mean_sentence_length,document,ai,90,69,0.7666666666666667
+mean_sentence_length,document,human,90,22,0.24444444444444444

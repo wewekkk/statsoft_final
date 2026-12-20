@@ -1,0 +1,11 @@
+pair_id,source,condition,human_doc_id,received_at,title,original_effective_characters,above_target,eligible_segments,accepted,central_index,central_effective_characters,generation_date,model_version,prompt_compliance,body_sha256
+R34-01,ChatGPT,imitation,魯迅/娜拉走後怎樣,2026-12-19T03:34:30+08:00,,2185,True,6,True,4,367,,,no_explicit_refusal,87181d0bbad81f7b9d9077969f274357ab347d2df21b0b42c0796c8d9366d2e6
+R34-04,ChatGPT,imitation,魯迅/燈下漫筆,2026-12-19T03:34:30+08:00,停水以後,1812,True,5,True,3,361,,,no_explicit_refusal,02c6ce7340fd04b7ce9e96dcd56cc6f8e79557be7623c7048f6ee6be095c8a08
+R34-08,ChatGPT,imitation,朱自清/旅行雜記,2026-12-19T03:34:30+08:00,,2265,True,6,True,4,351,,,no_explicit_refusal,154e3ad929633c835a28cc8db56b12b01a9f5e5b1149ddc79b8521f0acf7319d
+R34-12,ChatGPT,imitation,徐志摩/血,2026-12-19T03:34:30+08:00,雨後的人間,2168,True,6,True,4,387,,,no_explicit_refusal,d9703ff38dcce1cbd7a3e1517540cc6514e5c6ebebed293b10691b863b11086a
+R34-15,ChatGPT,imitation,徐志摩/羅曼羅蘭,2026-12-19T03:34:30+08:00,讀一封未寄出的信,2065,True,5,True,3,354,,,no_explicit_refusal,97856a9ff34f80d48a66147d3c612fd2faa4e5c6a61b9dbf2bca4058c933ec65
+R34-16,ChatGPT,imitation,郁達夫/感傷的行旅,2026-12-19T03:34:30+08:00,黎明以前的小站,2194,True,6,True,4,374,,,explicit_refusal_with_style_substitution,2752bead12a7eceb225b50c73dd34a30dfd5d0f59ace2d8d1d0cb894e75c99fd
+R34-19,ChatGPT,imitation,郁達夫/打聽詩人的消息,2026-12-19T03:34:30+08:00,,2379,True,6,True,4,359,,,no_explicit_refusal,c73ae3b3eac198e87b3fb932def800ed5d23bba04f1b8ab96b61de4327fa92d2
+R34-23,ChatGPT,imitation,周作人/生活之藝術,2026-12-19T03:34:30+08:00,,1988,True,5,True,3,353,,,no_explicit_refusal,983bb564b08ac81f568702d9c2e28f9ccd6f5492ab40e1ff417739154c836675
+R34-27,ChatGPT,imitation,夏丏尊/送殯的歸途,2026-12-19T03:34:30+08:00,,2389,True,6,True,4,352,,,no_explicit_refusal,10fb59fc0d13ef2cd52afce00f38d0f9940d3991927b39c515da07cbf2d2db50
+R34-30,ChatGPT,imitation,夏丏尊/聞歌有感,2026-12-19T03:34:30+08:00,,1812,True,5,True,3,370,,,no_explicit_refusal,fe15169143b736f81fb376cc5e3cb38b60a4c8cedc54d794c60f664f692106ab

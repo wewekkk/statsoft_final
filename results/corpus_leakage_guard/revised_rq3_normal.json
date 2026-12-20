@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "task": "human-ai",
+  "model": "random_forest",
+  "samples": 180,
+  "groups": 88,
+  "folds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "split_groups": {},
+  "errors": []
+}

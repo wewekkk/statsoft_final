@@ -1,0 +1,11 @@
+pair_id,source,condition,human_doc_id,received_at,title,original_effective_characters,above_target,eligible_segments,accepted,central_index,central_effective_characters,generation_date,model_version,prompt_compliance,body_sha256
+R34-02,Claude,imitation,魯迅/論雷峰塔的倒掉,2026-12-19T03:57:16+08:00,,1363,False,3,True,2,380,,,no_explicit_refusal,abe278a1c69a9d8089e3e6e65048161cee7b3b8b3c3719b8c4c0d5952326b6bd
+R34-05,Claude,imitation,魯迅/導師,2026-12-19T03:57:16+08:00,,1840,True,5,True,3,366,,,no_explicit_refusal,4be1cd79b5af1ec2f460b7135fc619dfefcad7cb352d5e09ae392f3a6b4c63ed
+R34-06,Claude,imitation,朱自清/阿河,2026-12-19T03:57:16+08:00,,1595,False,4,True,3,364,,,no_explicit_refusal,fe04151b8cbe648280cce1067b52ddc552a6a30910fe2429a24c16e07e7823cd
+R34-09,Claude,imitation,朱自清/說夢,2026-12-19T03:57:16+08:00,,1528,False,4,True,3,359,,,no_explicit_refusal,21cd9eb53b2d224115dada2b55d95866ccfca72ef92fe86db0a0d9b94e9877dc
+R34-13,Claude,imitation,徐志摩/吸煙與文化,2026-12-19T03:57:16+08:00,,1523,False,4,True,3,358,,,no_explicit_refusal,f5f60b2765180060d80ac7e2d53bcdb08783b861d5545a0d51123392511b1116
+R34-17,Claude,imitation,郁達夫/雪夜,2026-12-19T03:57:16+08:00,,1677,True,4,True,3,360,,,no_explicit_refusal,5bbf128849781ca091113f8b4314a998ab8dba216c2f66c11f98841734c57272
+R34-20,Claude,imitation,郁達夫/西溪的晴雨,2026-12-19T03:57:16+08:00,,1566,False,4,True,3,361,,,no_explicit_refusal,277660b4acbcb0c8be13e33bec6e6b23ba30e597b4a16ce10a00ae38d1a1db63
+R34-21,Claude,imitation,周作人/苦雨,2026-12-19T03:57:16+08:00,,1744,True,4,True,3,366,,,no_explicit_refusal,e4eb1a3add16919fac95904ce2d7749b37932b38c7ea427b3b9e89283ed83252
+R34-24,Claude,imitation,周作人/我們的敵人,2026-12-19T03:57:16+08:00,蟲事,1536,False,4,True,3,350,,,no_explicit_refusal,01d3e31c50252cde7de04bdf6ef578bef71cbe7f29c969d9a3e6869a32fa7525
+R34-28,Claude,imitation,夏丏尊/一種默契,2026-12-19T03:57:16+08:00,告示,1443,False,4,True,3,359,,,no_explicit_refusal,382f80454005ac5aa8c558f34b35c092c26afd2ccebaaf8b89faf5934b6430de
