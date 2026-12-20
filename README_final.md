@@ -1,6 +1,6 @@
 # 分析細節與重跑
 
-[精簡版 PDF（14 頁）](output/pdf/%E5%AD%97%E8%A3%A1%E8%A1%8C%E9%96%93%E7%9A%84%E6%8C%87%E7%B4%8B_%E6%9C%9F%E6%9C%AB%E6%9B%B8%E9%9D%A2%E5%A0%B1%E5%91%8A_%E7%B2%BE%E7%B0%A1%E7%89%88.pdf) · [精簡版 Word](output/pdf/%E5%AD%97%E8%A3%A1%E8%A1%8C%E9%96%93%E7%9A%84%E6%8C%87%E7%B4%8B_%E6%9C%9F%E6%9C%AB%E6%9B%B8%E9%9D%A2%E5%A0%B1%E5%91%8A_%E7%B2%BE%E7%B0%A1%E7%89%88.docx) · [完整版 PDF（43 頁）](output/pdf/%E5%AD%97%E8%A3%A1%E8%A1%8C%E9%96%93%E7%9A%84%E6%8C%87%E7%B4%8B_%E6%96%B0%E7%89%88%E6%9C%9F%E6%9C%AB%E6%9B%B8%E9%9D%A2%E5%A0%B1%E5%91%8A.pdf) · [完整版 Word](output/pdf/%E5%AD%97%E8%A3%A1%E8%A1%8C%E9%96%93%E7%9A%84%E6%8C%87%E7%B4%8B_%E6%96%B0%E7%89%88%E6%9C%9F%E6%9C%AB%E6%9B%B8%E9%9D%A2%E5%A0%B1%E5%91%8A.docx) · [A 的交接 PDF](output/pdf/A同學_R複核與網站交接.pdf) · [C 的交接 PDF](output/pdf/C同學_獨立驗收與簡報影片交接.pdf)
+[書面報告 PDF（18 頁，正文 12 頁）](output/pdf/%E5%AD%97%E8%A3%A1%E8%A1%8C%E9%96%93%E7%9A%84%E6%8C%87%E7%B4%8B_%E6%9C%9F%E6%9C%AB%E6%9B%B8%E9%9D%A2%E5%A0%B1%E5%91%8A_%E6%96%B9%E6%B3%95%E8%88%87%E7%B5%90%E6%9E%9C.pdf)、[可編輯 Word](output/pdf/%E5%AD%97%E8%A3%A1%E8%A1%8C%E9%96%93%E7%9A%84%E6%8C%87%E7%B4%8B_%E6%9C%9F%E6%9C%AB%E6%9B%B8%E9%9D%A2%E5%A0%B1%E5%91%8A_%E6%96%B9%E6%B3%95%E8%88%87%E7%B5%90%E6%9E%9C.docx)、[A 的交接 PDF](output/pdf/A同學_R複核與網站交接.pdf) · [C 的交接 PDF](output/pdf/C同學_獨立驗收與簡報影片交接.pdf)
 
 這份文件整理教師回饋後的三個子題、番外篇、資料設計與 Python／R 結果。 [直接看 R 圖表](#r-圖表) · [研究沿革與 A／C 交接](docs/REVISED_A_C_HANDOFF.md) · [舊版報告與原型紀錄](https://github.com/wewekkk/statsoft_final/blob/archive/legacy-analysis/README.md#歷史分析與原型)
 
@@ -531,8 +531,13 @@ PYTHONPATH=src/python python -m unittest discover -s tests
 R 讀取新版 Python 的特徵表和留出預測，重新計算無母數檢定、PCA 與混淆矩陣。從專案根目錄執行，下方的第二個引數指定圖表字型，可換成安裝於本機的繁中字型。
 
 ```sh
-Rscript --vanilla src/R/revised_stats_and_plots.R results/revised_r "Arial Unicode MS"
+Rscript -e 'renv::restore(prompt = FALSE)'
+Rscript src/R/revised_stats_and_plots.R results/review_r "Arial Unicode MS"
 ```
+
+鎖檔使用 R 4.6.1，含 ggplot2、ragg 及相依套件。首次還原需要套件來源，若平台無對應二進位套件，安裝時可能需可用的編譯環境。畫圖可指定本機的繁中字型。重跑使用獨立輸出目錄以便比對已交付結果。[隔離環境還原與版本紀錄](docs/FINAL_REVISION_AND_R_RESTORE.md)
+
+同文體外測另提供各特徵的配對中位數差及百分位 bootstrap 區間，按題對重抽 10,000 次。由專案根目錄執行 `Rscript --vanilla src/R/external_effect_estimates.R` 可重算 [差異估計表](results/revised_r_external_effects.csv)。
 
 | 分析 | 分析單位與本次結果 |
 |---|---|

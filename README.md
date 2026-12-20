@@ -2,7 +2,7 @@
 
 本專題以 33 項文字特徵分析中文散文的作者與 AI 來源，並檢查模型換一批資料後的表現。人類語料涵蓋六位作家各 20 篇原作。AI 開發語料來自 ChatGPT、Claude、Gemini 對 30 道共用提示的 90 篇回覆。
 
-[精簡版 PDF](output/pdf/%E5%AD%97%E8%A3%A1%E8%A1%8C%E9%96%93%E7%9A%84%E6%8C%87%E7%B4%8B_%E6%9C%9F%E6%9C%AB%E6%9B%B8%E9%9D%A2%E5%A0%B1%E5%91%8A_%E7%B2%BE%E7%B0%A1%E7%89%88.pdf) · [精簡版 Word](output/pdf/%E5%AD%97%E8%A3%A1%E8%A1%8C%E9%96%93%E7%9A%84%E6%8C%87%E7%B4%8B_%E6%9C%9F%E6%9C%AB%E6%9B%B8%E9%9D%A2%E5%A0%B1%E5%91%8A_%E7%B2%BE%E7%B0%A1%E7%89%88.docx) · [完整版 PDF](output/pdf/%E5%AD%97%E8%A3%A1%E8%A1%8C%E9%96%93%E7%9A%84%E6%8C%87%E7%B4%8B_%E6%96%B0%E7%89%88%E6%9C%9F%E6%9C%AB%E6%9B%B8%E9%9D%A2%E5%A0%B1%E5%91%8A.pdf) · [完整版 Word](output/pdf/%E5%AD%97%E8%A3%A1%E8%A1%8C%E9%96%93%E7%9A%84%E6%8C%87%E7%B4%8B_%E6%96%B0%E7%89%88%E6%9C%9F%E6%9C%AB%E6%9B%B8%E9%9D%A2%E5%A0%B1%E5%91%8A.docx)
+[書面報告 PDF（18 頁，正文 12 頁）](output/pdf/%E5%AD%97%E8%A3%A1%E8%A1%8C%E9%96%93%E7%9A%84%E6%8C%87%E7%B4%8B_%E6%9C%9F%E6%9C%AB%E6%9B%B8%E9%9D%A2%E5%A0%B1%E5%91%8A_%E6%96%B9%E6%B3%95%E8%88%87%E7%B5%90%E6%9E%9C.pdf)、[可編輯 Word](output/pdf/%E5%AD%97%E8%A3%A1%E8%A1%8C%E9%96%93%E7%9A%84%E6%8C%87%E7%B4%8B_%E6%9C%9F%E6%9C%AB%E6%9B%B8%E9%9D%A2%E5%A0%B1%E5%91%8A_%E6%96%B9%E6%B3%95%E8%88%87%E7%B5%90%E6%9E%9C.docx)
 
 ## 主要結果
 
@@ -13,7 +13,7 @@
 | 在同文體散文中能否區分人類與 AI？ | 中央段內測 172／180（95.6%）。30 對同文體外測 51／60（85.0%），人類 29／30，AI 22／30。 |
 | 番外：模仿與跨文體 | 模仿指令的結果對取段方式敏感。HC3 問答外測為 166／334（49.7%），其中 AI 13／167。 |
 
-[分析與結果細節](README_final.md) · [R 圖表](README_final.md#r-圖表) · [同文體逐段預測](results/rq3_external/model_predictions.csv)
+[分析與結果細節](README_final.md) · [R 圖表](README_final.md#r-圖表) · [同文體逐段預測](results/rq3_external/model_predictions.csv) · [配對差與區間](results/revised_r_external_effects.csv)
 
 ## 查核入口
 
@@ -24,7 +24,7 @@
 | AI 協作與防洩漏 | [附錄 B](docs/APPENDIX_B_AI_COLLABORATION.md)、[可重用技能](.agents/skills/corpus-leakage-guard/SKILL.md)、[正常與失敗案例](docs/CORPUS_LEAKAGE_GUARD_CASES.md) |
 | 組員交付 | [現行分工與交接](docs/REVISED_A_C_HANDOFF.md)、[決議與查核紀錄](docs/MEETING_LOG.md) |
 
-本機驗收使用 Python 3.9 與 requirements.txt。R 的驗收環境為 R 4.6.1、ggplot2 4.0.3、ragg 1.5.2，renv.lock 尚未完整鎖定新版 R 依賴。公開特徵和預測可用於重跑 R 或核對結果。從正文重建另需具備取得權限的本機材料。
+本機驗收使用 Python 3.9 與 requirements.txt。R 的驗收環境為 R 4.6.1、ggplot2 4.0.3、ragg 1.5.2，renv.lock 已鎖定 24 個套件，隔離環境還原後通過 R 重跑。公開特徵和預測可用於重跑 R 或核對結果。從正文重建另需具備取得權限的本機材料。[還原與重跑紀錄](docs/FINAL_REVISION_AND_R_RESTORE.md)
 
 ## 分工與版本
 
