@@ -4,6 +4,8 @@
 
 這份文件整理教師回饋後的三個子題、番外篇、資料設計與 Python／R 結果。 [直接看 R 圖表](#r-圖表) · [研究沿革與 A／C 交接](docs/REVISED_A_C_HANDOFF.md) · [舊版報告與原型紀錄](https://github.com/wewekkk/statsoft_final/blob/archive/legacy-analysis/README.md#歷史分析與原型)
 
+2026 年 12 月 20 日的署名查核與簡報見 [A 的 R 複核](docs/verification/a_r.md)、[C 的 CSV 獨立驗收](docs/verification/verify_log_c.md)及[C 的簡報查核版](output/pdf/%E5%AD%97%E8%A3%A1%E8%A1%8C%E9%96%93%E7%9A%84%E6%8C%87%E7%B4%8B_%E6%9C%9F%E6%9C%AB%E7%B0%A1%E5%A0%B1_C.pdf)。
+
 ## 老師回饋後的新版子題一｜六位作家辨識
 
 ### 資料怎麼取得與取樣

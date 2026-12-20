@@ -32,6 +32,8 @@
 - B 負責 Python 分析、資料與書面報告。
 - C 負責 Python／R 獨立驗收、簡報與影片。
 
-本機驗收證據已公開。A、C 的署名驗收及展示成品依實際交付補登。分析及本機驗收的固定提交為 [029ca35](https://github.com/wewekkk/statsoft_final/tree/029ca3551b32c736d6520aceaddf766fe4d72866) 與 [7e1752e](https://github.com/wewekkk/statsoft_final/tree/7e1752e4ed81103f328772f2deece4d95c1e5d3c)。
+2026 年 12 月 20 日，A 已在 Windows 重跑新版 R 腳本，複核 8 張圖和 13 份 CSV。C 已完成公開 CSV 層級的獨立驗算並提供簡報查核版。C 的紀錄以公開結果表為起點，未包含從正文重訓或本機 Python 單元測試。網站權限、簡報定稿和影片待確認。 [A 的 R 複核](docs/verification/a_r.md) · [C 的獨立驗收](docs/verification/verify_log_c.md) · [C 的簡報查核版](output/pdf/%E5%AD%97%E8%A3%A1%E8%A1%8C%E9%96%93%E7%9A%84%E6%8C%87%E7%B4%8B_%E6%9C%9F%E6%9C%AB%E7%B0%A1%E5%A0%B1_C.pdf)
+
+分析及本機驗收的固定提交為 [029ca35](https://github.com/wewekkk/statsoft_final/tree/029ca3551b32c736d6520aceaddf766fe4d72866) 與 [7e1752e](https://github.com/wewekkk/statsoft_final/tree/7e1752e4ed81103f328772f2deece4d95c1e5d3c)。
 
 [歷史分析及原型](https://github.com/wewekkk/statsoft_final/tree/archive/legacy-analysis) · [整理前的主分支](https://github.com/wewekkk/statsoft_final/tree/archive/legacy-main) · [第 13 週試跑](https://github.com/wewekkk/statsoft_final/tree/week13-python)
