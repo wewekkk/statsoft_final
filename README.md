@@ -32,7 +32,9 @@
 - B 負責 Python 分析、資料與書面報告。
 - C 負責 Python／R 獨立驗收、簡報與影片。
 
-2026 年 12 月 20 日，A 已在 Windows 重跑新版 R 腳本，複核 8 張圖和 13 份 CSV。C 已完成公開 CSV 層級的獨立驗算並提供簡報查核版。C 的紀錄以公開結果表為起點，未包含從正文重訓或本機 Python 單元測試。網站權限、簡報定稿和影片待確認。 [A 的 R 複核](docs/verification/a_r.md) · [C 的獨立驗收](docs/verification/verify_log_c.md) · [C 的簡報查核版](output/pdf/%E5%AD%97%E8%A3%A1%E8%A1%8C%E9%96%93%E7%9A%84%E6%8C%87%E7%B4%8B_%E6%9C%9F%E6%9C%AB%E7%B0%A1%E5%A0%B1_C.pdf)
+2026 年 12 月 20 日，A 在 Windows 重跑新版 R 腳本，複核 8 張圖及 13 份 CSV。C 先驗算公開結果表，12 月 23 日另交從留存正文重跑的 Windows 指標。人機內測 172／180、同文體外測 51／60 與固定快照一致，兩組多分類逐段的判對數各差 2 筆。[A 的 R 複核](docs/verification/a_r.md) · [C 的 CSV 驗收](docs/verification/verify_log_c.md) · [C 的正文重跑及六份指標](docs/verification/c_python_replay.md)
+
+[成果網站](https://gemini.google.com/share/b0607d8bb761b6724e1ed7de243ae514?skid=7466335d-a232-4276-b9b6-ca18114ef71e) · [詳細版簡報](output/pdf/字裡行間的指紋_期末簡報_C.pdf) · [簡略版簡報](https://docs.google.com/presentation/d/126gcbS3qSVyBiglPPHSNwhW3Nkzwa3_U/edit)
 
 分析及本機驗收的固定提交為 [029ca35](https://github.com/wewekkk/statsoft_final/tree/029ca3551b32c736d6520aceaddf766fe4d72866) 與 [7e1752e](https://github.com/wewekkk/statsoft_final/tree/7e1752e4ed81103f328772f2deece4d95c1e5d3c)。
 

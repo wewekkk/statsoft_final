@@ -293,7 +293,7 @@
 
 另保存兩個邏輯斯模型的五折係數。三段原長版中，平均句長基準的三個來源係數在五折內都維持同一正負方向。全特徵模型的 99 組來源與特徵配對中，有 21 組跨折出現正負變動。這是係數穩定度的描述性檢查。子題二是 21／99（21.2%），子題一是 75／198（37.9%）。兩題的資料與任務不同，不能用這兩個比例判定哪一題的特徵較穩定。 [原長三段版係數](results/rq2_passages/up_to_three/logistic_coefficients.csv)
 
-從複製到新暫存目錄的現有語料重跑 `python src/python/evaluate_rq2_passages.py`，再比對中央段、三段、固定 300 字和句界版的全部 36 個 CSV，檔案逐位元一致。這是同一臺機器的隔離目錄查核，組員獨立重跑和新批外測仍待完成。
+從複製到新暫存目錄的現有語料重跑 `python src/python/evaluate_rq2_passages.py`，再比對中央段、三段、固定 300 字和句界版的全部 36 個 CSV，檔案逐位元一致。這是當時的本機隔離目錄查核。後續的組員跨平台重跑見[驗收紀錄](docs/verification/c_python_replay.md)。子題二的新批外測仍待完成。
 
 #### 生成方式與原文字數稽核
 
@@ -410,7 +410,7 @@
 
 **出版底本跨折。** 依掃描檔名合併檔案頁與直接下載網址後，這次子題三的 21 個可辨識底本中有 13 個出現在多折。分組單位是人類原作及其關聯題組。不同作品若共用文集或掃描版本，可能保有共同的編輯標點。在這批資料裡，人類作品與 AI 回覆的年代、編輯方式和生成流程也不同，仍無法拆出這些因素各自的影響。
 
-**重跑紀錄。** 將語料、程式及上游矩陣複製到暫存目錄，以原環境執行 `python src/python/evaluate_rq3_internal.py`，四版重建的 36 個 CSV 逐位元一致。新增段長對照後，中央段與多段原長的逐段預測也和原始結果一致。本輪出現矩陣乘法的 `RuntimeWarning`，輸出機率通過有限值與加總檢查。這是本機的隔離重跑，仍待另一位組員獨立複核。句界版和固定字數版的重建需要本機人類校對正文，以及子題二同名兩版的特徵矩陣。
+**重跑紀錄。** 將語料、程式及上游矩陣複製到暫存目錄，以原環境執行 `python src/python/evaluate_rq3_internal.py`，四版重建的 36 個 CSV 逐位元一致。新增段長對照後，中央段與多段原長的逐段預測也和原始結果一致。本輪出現矩陣乘法的 `RuntimeWarning`，輸出機率通過有限值與加總檢查。這是當時的本機隔離重跑，後續組員的跨平台重跑見[驗收紀錄](docs/verification/c_python_replay.md)。句界版和固定字數版的重建需要本機人類校對正文，以及子題二同名兩版的特徵矩陣。
 
 ### 子題三新版｜同文體外測收樣
 
@@ -525,6 +525,8 @@ PYTHONPATH=src/python python -m unittest discover -s tests
 | 跨文體番外的 HC3 外測 | 上文指定版本的 `psychology.jsonl`，以該檔路徑執行 `python src/python/evaluate_hc3.py /path/to/psychology.jsonl --features results/rq3_internal/central/features_matrix.csv --out results/rq3_external_hc3` |
 
 從已提交的逐篇預測可核對混淆矩陣、樣本數及配對轉向。獨立驗收另記執行人、日期、提交版本、指令與重跑差異。
+
+2026 年 12 月 23 日，李育丞回報以 Windows 10 及 Python 3.9.25 從留存正文跑完四支主要分析腳本。[執行環境、六份指標表與差異](docs/verification/c_python_replay.md)另列於查核紀錄。
 
 ## 新版 R 統計與圖表
 

@@ -164,8 +164,8 @@ classification <- lapply(names(prediction_files), function(task) {
   write_table(counts, paste0("confusion_", task, ".csv"))
   save_plot(
     ggplot(counts, aes(predicted, actual, fill = Freq)) +
-      geom_tile(colour = "white") + geom_text(aes(label = Freq), family = plot_font) +
-      scale_fill_gradient(low = "white", high = "#6098C0") + coord_equal() +
+      geom_tile(colour = "#64748B", linewidth = 0.45) + geom_text(aes(label = Freq), family = plot_font) +
+      scale_fill_gradient(low = "#F0F5FA", high = "#6098C0") + coord_equal() +
       labs(title = plot_titles[[task]], x = "Predicted label", y = "Actual label", fill = "Count"),
     paste0("confusion_", task, ".png")
   )
@@ -199,8 +199,8 @@ switches <- as.data.frame(table(
 ))
 save_plot(
   ggplot(switches, aes(imitation, general, fill = Freq)) +
-    geom_tile(colour = "white") + geom_text(aes(label = Freq), family = plot_font) +
-    scale_fill_gradient(low = "white", high = "#6098C0") + coord_equal() +
+    geom_tile(colour = "#64748B", linewidth = 0.45) + geom_text(aes(label = Freq), family = plot_font) +
+    scale_fill_gradient(low = "#F0F5FA", high = "#6098C0") + coord_equal() +
     labs(x = "Imitation prompt", y = "General prompt", fill = "Pairs"),
   "rq4_paired_transitions.png"
 )
