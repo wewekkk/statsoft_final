@@ -190,9 +190,9 @@
             <div class="text-[11px] text-m-soft mt-0.5">McNemar p = 0.549</div>
           </a>
           <a href="#bonus-section" onclick="selectBonus('hc3')" class="group bg-m-bg/85 hover:bg-m-claySoft/70 border border-m-line rounded-2xl p-3.5 transition-all">
-            <div class="text-[11px] font-medium text-m-muted">番外二｜HC3／當代</div>
+            <div class="text-[11px] font-medium text-m-muted">番外二｜HC3 心理問答</div>
             <div class="text-lg sm:text-xl font-bold text-m-clayDark tab-nums mt-1">166 / 334</div>
-            <div class="text-[11px] text-m-soft mt-0.5">當代誤報 17 / 90</div>
+            <div class="text-[11px] text-m-soft mt-0.5">AI 召回 13 / 167</div>
           </a>
         </div>
       </div>
@@ -1262,7 +1262,7 @@
             番外一｜模仿指令
           </button>
           <button type="button" data-bonus="hc3" onclick="selectBonus('hc3')" class="bonus-tab px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border cursor-pointer bg-m-card text-m-muted border-m-line hover:bg-m-bgAlt">
-            番外二｜HC3 與當代文本
+            番外二｜HC3 心理問答
           </button>
         </div>
       </div>
@@ -1539,7 +1539,7 @@
         <strong class="text-m-ink">字裡行間的指紋</strong>｜程式設計與統計軟體｜第 35 組成果網站 · <a href="https://github.com/wewekkk/statsoft_final/tree/main" target="_blank" rel="noopener" class="underline hover:text-m-ink">main</a> · 證據提交 <code class="font-mono">7736f4e</code>
       </div>
       <div>
-        Python 3.9 與 R 4.6.1｜早期散文、生成散文、HC3 問答及當代散文試測
+        Python 3.9 與 R 4.6.1｜早期散文、生成散文、HC3 問答
       </div>
     </div>
   </footer>
@@ -1657,7 +1657,7 @@
         title: '關聯分組五折交叉驗證 ＋ 外測與番外檢驗',
         short: 'RQ1 同篇同折、RQ2 同題同折、RQ3 內測 88 組',
         color: 'bg-m-slate',
-        detail: '使用固定隨機種子 42 執行五折交叉驗證，比較基準模型與隨機森林；最後接續 30 對同文體留出散文外測、模仿指令轉移分析，以及 HC3 心理問答與當代人類散文試測。',
+        detail: '使用固定隨機種子 42 執行五折交叉驗證，比較基準模型與隨機森林；最後接續 30 對同文體留出散文外測、模仿指令轉移分析，以及 HC3 心理問答外測。',
         metricLabel: '複核一致度',
         metricVal: '8 張 PNG ／ 13 份 CSV 通過',
         note: 'R 4.6.1 獨立重跑：7/13 份 CSV 逐位元一致，其餘 6 份僅機器精度或排序差。'
@@ -2160,10 +2160,10 @@
         panel.innerHTML = `
           <div class="space-y-5">
             <div>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-m-claySoft text-m-clayDark">番外二｜跨文體與當代文本</span>
-              <h3 class="font-serif text-xl font-bold text-m-ink mt-1.5">HC3 心理問答外測與當代人類散文誤報</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-m-claySoft text-m-clayDark">番外二｜跨文體外測</span>
+              <h3 class="font-serif text-xl font-bold text-m-ink mt-1.5">HC3 心理問答外測</h3>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div class="p-4 rounded-2xl bg-m-bg border border-m-line">
                 <div class="text-xs text-m-muted">HC3 心理問答整體（334 段）</div>
                 <div class="text-2xl font-bold text-m-ink tab-nums mt-1">166 / 334 (49.7%)</div>
@@ -2174,14 +2174,9 @@
                 <div class="text-2xl font-bold text-m-clayDark tab-nums mt-1">13 / 167 (7.8%)</div>
                 <div class="text-xs text-m-muted mt-1">307/334 段皆被判為人類</div>
               </div>
-              <div class="p-4 rounded-2xl bg-m-sageSoft/50 border border-m-sage/25">
-                <div class="text-xs text-m-sageDark">當代人類文本誤報（90 段）</div>
-                <div class="text-2xl font-bold text-m-sageDark tab-nums mt-1">17 / 90 (18.9%)</div>
-                <div class="text-xs text-m-muted mt-1">張曼娟 26/30・廖玉蕙 24/30・駱以軍 23/30</div>
-              </div>
             </div>
             <div class="text-xs text-m-amber bg-m-amberSoft border border-m-amber/20 rounded-2xl px-4 py-3 leading-relaxed">
-              <strong>限制提醒：</strong>HC3 同時更換了文體、簡繁字形與資料來源，原散文分類界線無法直接套用；當代樣本僅有人類標籤，故只報告單類召回與誤報情形。
+              <strong>限制提醒：</strong>HC3 同時更換了文體、簡繁字形與資料來源，原散文分類界線無法直接套用。
             </div>
           </div>
         `;
@@ -2246,7 +2241,7 @@
     // 8. CITATION SUMMARY & RESOURCE DIRECTORY
     // =========================================================================
     function copyCitationSummary() {
-      const txt = '字裡行間的指紋（分析快照 7736f4e）：子題一逐段 188/253 (74.3%)、逐篇 78/90 (86.7%)；子題二三段版逐篇 89/90 (98.9%，僅句長基準逐段 90.4%)；子題三內測 172/180 (95.6%)、同文體外測 51/60 (85.0%，人 29/30、AI 22/30，Holm 校正後五項特徵均未達 0.05)；番外一模仿 8/30→11/30 (McNemar p=0.549)；番外二 HC3 166/334 (AI 13/167)、當代誤報 17/90。A 以 R 4.6.1 重跑複核 8 圖與 13 份 CSV 為實質一致；C 獨立驗算公開 CSV，另在 Windows 從留存正文重跑正式子題。';
+      const txt = '字裡行間的指紋（分析快照 7736f4e）：子題一逐段 188/253 (74.3%)、逐篇 78/90 (86.7%)；子題二三段版逐篇 89/90 (98.9%，僅句長基準逐段 90.4%)；子題三內測 172/180 (95.6%)、同文體外測 51/60 (85.0%，人 29/30、AI 22/30，Holm 校正後五項特徵均未達 0.05)；番外一模仿 8/30→11/30 (McNemar p=0.549)；番外二 HC3 166/334 (AI 13/167)。A 以 R 4.6.1 重跑複核 8 圖與 13 份 CSV 為實質一致；C 獨立驗算公開 CSV，另在 Windows 從留存正文重跑正式子題。';
       copyText(txt, '已複製專題數據摘要！');
     }
 
