@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth"><head><meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>字裡行間的指紋｜期末專題互動成果網站</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com/"></script>
+  <!-- D3.js v7 for interactive statistical visualizations -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <!-- Google Fonts: Inter, Noto Sans TC, Noto Serif TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600;700&amp;display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            m: {
+              bg: '#F3EFE9',         // 暖燕麥亞麻底色
+              bgAlt: '#EAE4DB',      // 柔沙次底色
+              card: '#FCFBF8',       // 宣紙白卡片
+              line: '#D8D0C5',       // 霧灰棕邊框
+              ink: '#2D3233',        // 深岩炭主文字
+              muted: '#5D6260',      // 石灰次文字
+              soft: '#878B89',       // 輕灰註解文字
+              sage: '#647A6C',       // 鼠尾草綠（人類／達標）
+              sageDark: '#43584B',
+              sageSoft: '#E4EBE4',
+              slate: '#4F6970',      // 莫蘭迪灰藍（模型／主強調）
+              slateDark: '#354346',
+              slateSoft: '#E3EAEC',
+              clay: '#9C6F63',       // 陶土粉棕（外測／番外）
+              clayDark: '#784E43',
+              claySoft: '#F1E6E2',
+              amber: '#8B6B42',      // 暖赭警告文字
+              amberSoft: '#F4ECE0',
+            }
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'system-ui', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'Georgia', 'serif'],
+            mono: ['"Consolas"', '"SFMono-Regular"', 'Menlo', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F3EFE9;
+      color: #2D3233;
+      overflow-x: hidden;
+    }
+    .morandi-shadow {
+      box-shadow: 0 8px 26px -10px rgba(45, 50, 51, 0.08), 0 2px 6px -2px rgba(45, 50, 51, 0.04);
+    }
+    .tab-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #EAE4DB; }
+    ::-webkit-scrollbar-thumb { background: #C2B9AD; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #A59A8D; }
+    .accordion-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease;
+    }
+    .accordion-panel.open {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Inter", "Noto Sans TC", system-ui, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:"Consolas", "SFMono-Regular", Menlo, monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.-bottom-24{bottom:-6rem}.-right-16{right:-4rem}.-top-20{top:-5rem}.bottom-5{bottom:1.25rem}.left-0{left:0px}.right-0{right:0px}.right-28{right:7rem}.right-5{right:1.25rem}.top-0{top:0px}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:0.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-12{margin-top:3rem}.mt-4{margin-top:1rem}.mb-2\.5{margin-bottom:0.625rem}.mt-2{margin-top:0.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1{height:0.25rem}.h-16{height:4rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-24{height:6rem}.h-3{height:0.75rem}.h-5{height:1.25rem}.h-56{height:14rem}.h-64{height:16rem}.h-72{height:18rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.h-3\.5{height:0.875rem}.h-4{height:1rem}.max-h-32{max-height:8rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-24{width:6rem}.w-3{width:0.75rem}.w-44{width:11rem}.w-56{width:14rem}.w-72{width:18rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.w-12{width:3rem}.w-14{width:3.5rem}.w-28{width:7rem}.min-w-\[420px\]{min-width:420px}.min-w-\[880px\]{min-width:880px}.min-w-0{min-width:0px}.max-w-4xl{max-width:56rem}.max-w-7xl{max-width:80rem}.max-w-\[260px\]{max-width:260px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.translate-y-3{--tw-translate-y:0.75rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-rotate-90{--tw-rotate:-90deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.cursor-default{cursor:default}.scroll-mt-20{scroll-margin-top:5rem}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-3\.5{gap:0.875rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-12 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(3rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(3rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-m-line\/60 > :not([hidden]) ~ :not([hidden]){border-color:rgb(216 208 197 / 0.6)}.divide-m-line\/50 > :not([hidden]) ~ :not([hidden]){border-color:rgb(216 208 197 / 0.5)}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.scroll-smooth{scroll-behavior:smooth}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-sm{border-radius:0.125rem}.rounded-xl{border-radius:0.75rem}.rounded-l-lg{border-top-left-radius:0.5rem;border-bottom-left-radius:0.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-l{border-left-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-m-amber\/20{border-color:rgb(139 107 66 / 0.2)}.border-m-amber\/30{border-color:rgb(139 107 66 / 0.3)}.border-m-clayDark{--tw-border-opacity:1;border-color:rgb(120 78 67 / var(--tw-border-opacity, 1))}.border-m-line{--tw-border-opacity:1;border-color:rgb(216 208 197 / var(--tw-border-opacity, 1))}.border-m-line\/30{border-color:rgb(216 208 197 / 0.3)}.border-m-line\/50{border-color:rgb(216 208 197 / 0.5)}.border-m-line\/70{border-color:rgb(216 208 197 / 0.7)}.border-m-line\/80{border-color:rgb(216 208 197 / 0.8)}.border-m-sage\/25{border-color:rgb(100 122 108 / 0.25)}.border-m-slate\/20{border-color:rgb(79 105 112 / 0.2)}.border-m-slate\/25{border-color:rgb(79 105 112 / 0.25)}.border-m-slate\/40{border-color:rgb(79 105 112 / 0.4)}.border-m-slateDark{--tw-border-opacity:1;border-color:rgb(53 67 70 / var(--tw-border-opacity, 1))}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-m-card{--tw-border-opacity:1;border-color:rgb(252 251 248 / var(--tw-border-opacity, 1))}.border-m-clay\/30{border-color:rgb(156 111 99 / 0.3)}.border-m-sage\/30{border-color:rgb(100 122 108 / 0.3)}.border-m-slate{--tw-border-opacity:1;border-color:rgb(79 105 112 / var(--tw-border-opacity, 1))}.border-l-m-amber{--tw-border-opacity:1;border-left-color:rgb(139 107 66 / var(--tw-border-opacity, 1))}.bg-\[\#B79D7B\]{--tw-bg-opacity:1;background-color:rgb(183 157 123 / var(--tw-bg-opacity, 1))}.bg-m-amberSoft{--tw-bg-opacity:1;background-color:rgb(244 236 224 / var(--tw-bg-opacity, 1))}.bg-m-bg{--tw-bg-opacity:1;background-color:rgb(243 239 233 / var(--tw-bg-opacity, 1))}.bg-m-bg\/50{background-color:rgb(243 239 233 / 0.5)}.bg-m-bg\/60{background-color:rgb(243 239 233 / 0.6)}.bg-m-bg\/80{background-color:rgb(243 239 233 / 0.8)}.bg-m-bg\/85{background-color:rgb(243 239 233 / 0.85)}.bg-m-bg\/90{background-color:rgb(243 239 233 / 0.9)}.bg-m-bgAlt{--tw-bg-opacity:1;background-color:rgb(234 228 219 / var(--tw-bg-opacity, 1))}.bg-m-bgAlt\/50{background-color:rgb(234 228 219 / 0.5)}.bg-m-bgAlt\/70{background-color:rgb(234 228 219 / 0.7)}.bg-m-card{--tw-bg-opacity:1;background-color:rgb(252 251 248 / var(--tw-bg-opacity, 1))}.bg-m-clay{--tw-bg-opacity:1;background-color:rgb(156 111 99 / var(--tw-bg-opacity, 1))}.bg-m-clayDark{--tw-bg-opacity:1;background-color:rgb(120 78 67 / var(--tw-bg-opacity, 1))}.bg-m-claySoft{--tw-bg-opacity:1;background-color:rgb(241 230 226 / var(--tw-bg-opacity, 1))}.bg-m-claySoft\/75{background-color:rgb(241 230 226 / 0.75)}.bg-m-sage{--tw-bg-opacity:1;background-color:rgb(100 122 108 / var(--tw-bg-opacity, 1))}.bg-m-sageSoft{--tw-bg-opacity:1;background-color:rgb(228 235 228 / var(--tw-bg-opacity, 1))}.bg-m-sageSoft\/70{background-color:rgb(228 235 228 / 0.7)}.bg-m-slate{--tw-bg-opacity:1;background-color:rgb(79 105 112 / var(--tw-bg-opacity, 1))}.bg-m-slateDark{--tw-bg-opacity:1;background-color:rgb(53 67 70 / var(--tw-bg-opacity, 1))}.bg-m-slateDark\/95{background-color:rgb(53 67 70 / 0.95)}.bg-m-slateSoft{--tw-bg-opacity:1;background-color:rgb(227 234 236 / var(--tw-bg-opacity, 1))}.bg-m-slateSoft\/60{background-color:rgb(227 234 236 / 0.6)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-white\/60{background-color:rgb(255 255 255 / 0.6)}.bg-\[\#A6B2B5\]{--tw-bg-opacity:1;background-color:rgb(166 178 181 / var(--tw-bg-opacity, 1))}.bg-m-claySoft\/60{background-color:rgb(241 230 226 / 0.6)}.bg-m-soft{--tw-bg-opacity:1;background-color:rgb(135 139 137 / var(--tw-bg-opacity, 1))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-m-sage{--tw-gradient-from:#647A6C var(--tw-gradient-from-position);--tw-gradient-to:rgb(100 122 108 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-m-slate{--tw-gradient-to:rgb(79 105 112 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #4F6970 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-m-clay{--tw-gradient-to:#9C6F63 var(--tw-gradient-to-position)}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-4{padding-bottom:1rem}.pl-3{padding-left:0.75rem}.pl-5{padding-left:1.25rem}.pr-3{padding-right:0.75rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.pt-5{padding-top:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:"Consolas", "SFMono-Regular", Menlo, monospace}.font-sans{font-family:"Inter", "Noto Sans TC", system-ui, sans-serif}.font-serif{font-family:"Noto Serif TC", Georgia, serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[10px\]{font-size:10px}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-normal{font-weight:400}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-\[\#4F3D26\]{--tw-text-opacity:1;color:rgb(79 61 38 / var(--tw-text-opacity, 1))}.text-\[\#ECE8E1\]{--tw-text-opacity:1;color:rgb(236 232 225 / var(--tw-text-opacity, 1))}.text-m-amber{--tw-text-opacity:1;color:rgb(139 107 66 / var(--tw-text-opacity, 1))}.text-m-card{--tw-text-opacity:1;color:rgb(252 251 248 / var(--tw-text-opacity, 1))}.text-m-clay{--tw-text-opacity:1;color:rgb(156 111 99 / var(--tw-text-opacity, 1))}.text-m-clayDark{--tw-text-opacity:1;color:rgb(120 78 67 / var(--tw-text-opacity, 1))}.text-m-ink{--tw-text-opacity:1;color:rgb(45 50 51 / var(--tw-text-opacity, 1))}.text-m-muted{--tw-text-opacity:1;color:rgb(93 98 96 / var(--tw-text-opacity, 1))}.text-m-sage{--tw-text-opacity:1;color:rgb(100 122 108 / var(--tw-text-opacity, 1))}.text-m-sageDark{--tw-text-opacity:1;color:rgb(67 88 75 / var(--tw-text-opacity, 1))}.text-m-slate{--tw-text-opacity:1;color:rgb(79 105 112 / var(--tw-text-opacity, 1))}.text-m-slateDark{--tw-text-opacity:1;color:rgb(53 67 70 / var(--tw-text-opacity, 1))}.text-m-soft{--tw-text-opacity:1;color:rgb(135 139 137 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.opacity-70{opacity:0.7}.opacity-85{opacity:0.85}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-m-slate\/25{--tw-ring-color:rgb(79 105 112 / 0.25)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-150{transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.selection\:bg-m-slate *::selection{--tw-bg-opacity:1;background-color:rgb(79 105 112 / var(--tw-bg-opacity, 1))}.selection\:text-m-card *::selection{--tw-text-opacity:1;color:rgb(252 251 248 / var(--tw-text-opacity, 1))}.selection\:bg-m-slate::selection{--tw-bg-opacity:1;background-color:rgb(79 105 112 / var(--tw-bg-opacity, 1))}.selection\:text-m-card::selection{--tw-text-opacity:1;color:rgb(252 251 248 / var(--tw-text-opacity, 1))}.placeholder\:text-m-soft::placeholder{--tw-text-opacity:1;color:rgb(135 139 137 / var(--tw-text-opacity, 1))}.hover\:scale-\[1\.03\]:hover{--tw-scale-x:1.03;--tw-scale-y:1.03;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-m-sage\/40:hover{border-color:rgb(100 122 108 / 0.4)}.hover\:border-m-slate\/50:hover{border-color:rgb(79 105 112 / 0.5)}.hover\:bg-m-bgAlt:hover{--tw-bg-opacity:1;background-color:rgb(234 228 219 / var(--tw-bg-opacity, 1))}.hover\:bg-m-claySoft\/70:hover{background-color:rgb(241 230 226 / 0.7)}.hover\:bg-m-sage:hover{--tw-bg-opacity:1;background-color:rgb(100 122 108 / var(--tw-bg-opacity, 1))}.hover\:bg-m-sageSoft:hover{--tw-bg-opacity:1;background-color:rgb(228 235 228 / var(--tw-bg-opacity, 1))}.hover\:bg-m-sageSoft\/70:hover{background-color:rgb(228 235 228 / 0.7)}.hover\:bg-m-slate:hover{--tw-bg-opacity:1;background-color:rgb(79 105 112 / var(--tw-bg-opacity, 1))}.hover\:bg-m-slateSoft:hover{--tw-bg-opacity:1;background-color:rgb(227 234 236 / var(--tw-bg-opacity, 1))}.hover\:bg-m-slateSoft\/70:hover{background-color:rgb(227 234 236 / 0.7)}.hover\:bg-white\/25:hover{background-color:rgb(255 255 255 / 0.25)}.hover\:bg-m-bg\/60:hover{background-color:rgb(243 239 233 / 0.6)}.hover\:bg-m-card:hover{--tw-bg-opacity:1;background-color:rgb(252 251 248 / var(--tw-bg-opacity, 1))}.hover\:bg-m-slateSoft\/40:hover{background-color:rgb(227 234 236 / 0.4)}.hover\:text-m-ink:hover{--tw-text-opacity:1;color:rgb(45 50 51 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-m-slate\/40:focus{--tw-ring-color:rgb(79 105 112 / 0.4)}.group:hover .group-hover\:bg-m-slate{--tw-bg-opacity:1;background-color:rgb(79 105 112 / var(--tw-bg-opacity, 1))}@media (min-width: 640px){.sm\:block{display:block}.sm\:flex{display:flex}.sm\:hidden{display:none}.sm\:h-28{height:7rem}.sm\:h-72{height:18rem}.sm\:w-28{width:7rem}.sm\:w-52{width:13rem}.sm\:w-32{width:8rem}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-10{gap:2.5rem}.sm\:space-y-16 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(4rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(4rem * var(--tw-space-y-reverse))}.sm\:p-10{padding:2.5rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:p-3{padding:0.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:text-left{text-align:left}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:flex{display:flex}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-end{align-items:flex-end}.md\:self-auto{align-self:auto}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-6{grid-column:span 6 / span 6}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-6{grid-template-columns:repeat(6, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:p-12{padding:3rem}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:text-5xl{font-size:3rem;line-height:1}.lg\:text-lg{font-size:1.125rem;line-height:1.75rem}}</style></head>
+<body class="antialiased selection:bg-m-slate selection:text-m-card">
+
+  <!-- Top Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-transparent pointer-events-none">
+    <div id="read-progress" class="h-full bg-gradient-to-r from-m-sage via-m-slate to-m-clay transition-all duration-150" style="width: 0%;"></div>
+  </div>
+
+  <!-- Floating Tooltip for Interactive Charts & Matrices -->
+  <div id="float-tooltip" class="fixed z-50 pointer-events-none opacity-0 transition-opacity duration-150 bg-m-slateDark/95 text-m-card text-xs leading-relaxed px-3 py-2 rounded-xl shadow-xl border border-white/10 max-w-[260px]"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-m-slateDark text-m-card px-4 py-3 rounded-2xl shadow-lg border border-m-line/30 flex items-center gap-2.5 text-sm">
+      <span class="w-2.5 h-2.5 rounded-full bg-m-sageSoft shrink-0"></span>
+      <span id="toast-text">已複製至剪貼簿</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-m-bg/90 backdrop-blur-md border-b border-m-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-9 h-9 rounded-xl bg-m-slateDark text-m-card flex items-center justify-center font-serif font-bold text-base shadow-sm group-hover:bg-m-slate transition-colors">
+          紋
+        </div>
+        <div class="hidden sm:block leading-tight">
+          <div class="font-serif font-bold text-sm text-m-ink">字裡行間的指紋</div>
+          <div class="text-[11px] text-m-muted">程式設計與統計軟體｜第 35 組</div>
+        </div>
+      </a>
+
+      <nav aria-label="主要導覽" class="flex items-center gap-1 overflow-x-auto py-1">
+        <a href="#design-flow" data-nav="design-flow" class="nav-link shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-m-muted hover:text-m-ink hover:bg-m-bgAlt transition-colors">研究設計</a>
+        <a href="#subquestions" data-nav="subquestions" class="nav-link shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-m-muted hover:text-m-ink hover:bg-m-bgAlt transition-colors">三個子題</a>
+        <a href="#charts-gallery" data-nav="charts-gallery" class="nav-link shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-m-muted hover:text-m-ink hover:bg-m-bgAlt transition-colors">8 項 R 結果</a>
+        <a href="#stat-explorer" data-nav="stat-explorer" class="nav-link shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-m-muted hover:text-m-ink hover:bg-m-bgAlt transition-colors">檢定與 Holm</a>
+        <a href="#bonus-section" data-nav="bonus-section" class="nav-link shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-m-muted hover:text-m-ink hover:bg-m-bgAlt transition-colors">番外與限制</a>
+        <a href="#delivery" data-nav="delivery" class="nav-link shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-m-muted hover:text-m-ink hover:bg-m-bgAlt transition-colors">重現與團隊</a>
+      </nav>
+
+      <button type="button" onclick="copyText('7736f4e', '已複製固定證據提交 SHA：7736f4e')" class="hidden md:flex shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-xl bg-m-card border border-m-line hover:bg-m-bgAlt text-xs font-mono text-m-slate transition-colors cursor-pointer" title="點擊複製固定證據提交雜湊">
+        <span class="w-2 h-2 rounded-full bg-m-sage"></span>
+        <span>分析快照 · 7736f4e</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-12 sm:space-y-16">
+
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden bg-m-card rounded-3xl border border-m-line p-6 sm:p-10 lg:p-12 morandi-shadow">
+      <div class="hidden sm:block absolute -top-20 -right-16 w-72 h-72 rounded-full bg-m-sageSoft/70 pointer-events-none"></div>
+      <div class="hidden sm:block absolute -bottom-24 right-28 w-56 h-56 rounded-full bg-m-claySoft/75 pointer-events-none"></div>
+
+      <div class="relative z-10 space-y-6">
+        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium text-m-sageDark">
+          <span class="px-3 py-1 rounded-full bg-m-sageSoft border border-m-sage/25">統計軟體應用</span>
+          <span class="text-m-soft">/</span>
+          <span class="px-3 py-1 rounded-full bg-m-slateSoft border border-m-slate/20 text-m-slateDark">期末專題成果</span>
+          <span class="px-3 py-1 rounded-full bg-m-bgAlt text-m-muted text-xs">第 35 組｜分析快照 7736f4e</span>
+        </div>
+
+        <div class="max-w-4xl space-y-3">
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-m-ink tracking-tight leading-tight">
+            字裡行間的指紋
+          </h1>
+          <p class="text-sm sm:text-base lg:text-lg text-m-muted leading-relaxed">
+            我們想幫讀者與研究者把主觀的文風印象變成可重複的比較。以 Python 擷取斷句、標點與功能詞等 33 項特徵，用分組五折比較模型，再以 R 核對圖表與配對檢定。隨機森林辨識六位作家逐篇判對 78／90，辨識三個 AI 來源逐篇判對 89／90；人機散文同文體外測判對 51／60。在 HC3 心理問答中，AI 只判對 13／167，顯示換文體需要重新驗證。單篇分類分數不能作為判定 AI 代寫的依據。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 pt-1">
+          <a href="#charts-gallery" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-m-slateDark text-m-card hover:bg-m-slate font-medium text-sm transition-colors shadow-sm">
+            <span>查看 8 項 R 結果與原圖</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="https://github.com/wewekkk/statsoft_final/tree/main" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-3 rounded-2xl bg-m-bgAlt text-m-ink border border-m-line hover:bg-m-sageSoft hover:border-m-sage/40 font-medium text-sm transition-colors">
+            <span>GitHub 主分支 (main) ↗</span>
+          </a>
+          <a href="#delivery" class="inline-flex items-center gap-1.5 px-4 py-3 rounded-2xl bg-m-card text-m-slateDark border border-m-line hover:bg-m-slateSoft font-medium text-sm transition-colors">
+            <span>書面報告（18 頁）／簡報</span>
+          </a>
+        </div>
+
+        <!-- 6 Core Verified KPIs -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-2">
+          <a href="#subquestions" onclick="selectSubQuestion('rq1')" class="group bg-m-bg/85 hover:bg-m-sageSoft/70 border border-m-line rounded-2xl p-3.5 transition-all">
+            <div class="text-[11px] font-medium text-m-muted">子題一｜六作家</div>
+            <div class="text-lg sm:text-xl font-bold text-m-sageDark tab-nums mt-1">188 / 253</div>
+            <div class="text-[11px] text-m-soft mt-0.5">逐篇 78 / 90（86.7%）</div>
+          </a>
+          <a href="#subquestions" onclick="selectSubQuestion('rq2')" class="group bg-m-bg/85 hover:bg-m-slateSoft/70 border border-m-line rounded-2xl p-3.5 transition-all">
+            <div class="text-[11px] font-medium text-m-muted">子題二｜三 AI 逐篇</div>
+            <div class="text-lg sm:text-xl font-bold text-m-slateDark tab-nums mt-1">89 / 90</div>
+            <div class="text-[11px] text-m-soft mt-0.5">三段版 98.9%</div>
+          </a>
+          <a href="#subquestions" onclick="selectSubQuestion('rq3')" class="group bg-m-bg/85 hover:bg-m-sageSoft/70 border border-m-line rounded-2xl p-3.5 transition-all">
+            <div class="text-[11px] font-medium text-m-muted">子題三｜內測中央段</div>
+            <div class="text-lg sm:text-xl font-bold text-m-sageDark tab-nums mt-1">172 / 180</div>
+            <div class="text-[11px] text-m-soft mt-0.5">人 84/90・AI 88/90</div>
+          </a>
+          <a href="#subquestions" onclick="selectSubQuestion('rq3')" class="group bg-m-bg/85 hover:bg-m-claySoft/70 border border-m-line rounded-2xl p-3.5 transition-all">
+            <div class="text-[11px] font-medium text-m-muted">子題三｜同文體外測</div>
+            <div class="text-lg sm:text-xl font-bold text-m-clayDark tab-nums mt-1">51 / 60</div>
+            <div class="text-[11px] text-m-soft mt-0.5">人 29/30・AI 22/30</div>
+          </a>
+          <a href="#bonus-section" onclick="selectBonus('imitation')" class="group bg-m-bg/85 hover:bg-m-claySoft/70 border border-m-line rounded-2xl p-3.5 transition-all">
+            <div class="text-[11px] font-medium text-m-muted">番外一｜模仿判人</div>
+            <div class="text-lg sm:text-xl font-bold text-m-clayDark tab-nums mt-1">8 → 11 / 30</div>
+            <div class="text-[11px] text-m-soft mt-0.5">McNemar p = 0.549</div>
+          </a>
+          <a href="#bonus-section" onclick="selectBonus('hc3')" class="group bg-m-bg/85 hover:bg-m-claySoft/70 border border-m-line rounded-2xl p-3.5 transition-all">
+            <div class="text-[11px] font-medium text-m-muted">番外二｜HC3／當代</div>
+            <div class="text-lg sm:text-xl font-bold text-m-clayDark tab-nums mt-1">166 / 334</div>
+            <div class="text-[11px] text-m-soft mt-0.5">當代誤報 17 / 90</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: INTERACTIVE PIPELINE -->
+    <section id="design-flow" class="scroll-mt-20 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-m-sage">01 / Research Design &amp; Pipeline</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-m-ink mt-1">研究設計流程與 33 項特徵架構</h2>
+          <p class="text-sm text-m-muted mt-1">點擊下方任一步驟卡片，檢視新增相近作家後如何「先按原作分流、再取段、擷取 33 項特徵與分組驗證」。</p>
+        </div>
+        <span class="text-xs px-3 py-1.5 rounded-full bg-m-sageSoft text-m-sageDark font-medium shrink-0 self-start md:self-auto">互動步驟說明</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5" id="pipeline-steps" role="tablist" aria-label="研究流程步驟">
+          <button type="button" onclick="selectPipelineStep(0)" role="tab" aria-selected="true" class="w-full text-left flex items-center gap-3.5 p-3.5 rounded-2xl border transition-all cursor-pointer bg-m-card border-m-slate shadow-sm ring-1 ring-m-slate/25">
+            <span class="w-9 h-9 rounded-xl bg-m-sage text-white flex items-center justify-center font-mono font-bold text-xs shrink-0">01</span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-m-ink truncate">語料擴充｜新增三位相近作家，共收 120 篇人類 ＋ 90 篇 AI</div>
+              <div class="text-[11px] text-m-soft truncate mt-0.5">出版掃描校對，平衡六作家樣本</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="selectPipelineStep(1)" role="tab" aria-selected="false" class="w-full text-left flex items-center gap-3.5 p-3.5 rounded-2xl border transition-all cursor-pointer bg-m-bg/60 border-m-line hover:bg-m-card">
+            <span class="w-9 h-9 rounded-xl bg-m-bgAlt text-m-muted flex items-center justify-center font-mono font-bold text-xs shrink-0">02</span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-m-muted truncate">原作分流｜先按原作編號分流：90 篇開發 ／ 30 篇留出</div>
+              <div class="text-[11px] text-m-soft truncate mt-0.5">每位作家 15 篇開發、5 篇留出（種子 42）</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="selectPipelineStep(2)" role="tab" aria-selected="false" class="w-full text-left flex items-center gap-3.5 p-3.5 rounded-2xl border transition-all cursor-pointer bg-m-bg/60 border-m-line hover:bg-m-card">
+            <span class="w-9 h-9 rounded-xl bg-m-bgAlt text-m-muted flex items-center justify-center font-mono font-bold text-xs shrink-0">03</span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-m-muted truncate">句界取段｜依句界切分 300～500 有效字節錄</div>
+              <div class="text-[11px] text-m-soft truncate mt-0.5">中央段為主，視段數前後各補一段</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="selectPipelineStep(3)" role="tab" aria-selected="false" class="w-full text-left flex items-center gap-3.5 p-3.5 rounded-2xl border transition-all cursor-pointer bg-m-bg/60 border-m-line hover:bg-m-card">
+            <span class="w-9 h-9 rounded-xl bg-m-bgAlt text-m-muted flex items-center justify-center font-mono font-bold text-xs shrink-0">04</span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-m-muted truncate">特徵工程｜擷取五類共 33 項計量風格特徵</div>
+              <div class="text-[11px] text-m-soft truncate mt-0.5">小節分布、句長節奏、標點、功能詞與詞彙豐富度</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="selectPipelineStep(4)" role="tab" aria-selected="false" class="w-full text-left flex items-center gap-3.5 p-3.5 rounded-2xl border transition-all cursor-pointer bg-m-bg/60 border-m-line hover:bg-m-card">
+            <span class="w-9 h-9 rounded-xl bg-m-bgAlt text-m-muted flex items-center justify-center font-mono font-bold text-xs shrink-0">05</span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-m-muted truncate">分組驗證｜關聯分組五折交叉驗證 ＋ 外測與番外檢驗</div>
+              <div class="text-[11px] text-m-soft truncate mt-0.5">RQ1 同篇同折、RQ2 同題同折、RQ3 內測 88 組</div>
+            </div>
+          </button>
+        </div>
+        <div class="lg:col-span-5 bg-m-card rounded-3xl border border-m-line p-6 morandi-shadow flex flex-col justify-between space-y-4">
+          <div id="pipeline-detail">
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold text-white bg-m-sage">STEP 01</span>
+            <span class="text-xs font-semibold text-m-muted">語料擴充</span>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-m-ink leading-snug">新增三位相近作家，共收 120 篇人類 ＋ 90 篇 AI</h3>
+          <p class="text-sm text-m-muted leading-relaxed">原三位（魯迅、朱自清、徐志摩）各補 9 篇，新增題材與文體較相近的三位（周作人、夏丏尊、郁達夫）各 20 篇，全數依出版掃描底本進行校對；AI 原批保留 P01～P30 共 30 道題 × 3 來源＝90 篇回覆。</p>
+          <div class="p-3.5 rounded-2xl bg-m-bg border border-m-line">
+            <div class="text-[11px] text-m-soft">原始語料規模</div>
+            <div class="text-base font-bold text-m-ink tab-nums mt-0.5">120 篇人類 ＋ 90 篇 AI</div>
+          </div>
+          <div class="text-xs text-m-slateDark bg-m-slateSoft/60 rounded-xl p-3 leading-relaxed">
+            <strong>核對備註：</strong>底本跨折查核：子題一（21 個可辨識掃描底本中有 14 個橫跨多折）；子題三內測（13 個橫跨多折）。跨文集泛化仍待後續驗證。
+          </div>
+        </div>
+      </div>
+          <div class="pt-4 border-t border-m-line flex items-center justify-between text-xs text-m-soft">
+            <span>防洩漏原則：同篇段落與同題組嚴格綁定同折</span>
+            <button type="button" onclick="nextPipelineStep()" class="px-3 py-1.5 rounded-xl bg-m-bgAlt hover:bg-m-slateSoft text-m-ink font-medium transition-colors cursor-pointer">
+              下一步 →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 33 Features Accordion -->
+      <div class="bg-m-card rounded-3xl border border-m-line p-5 sm:p-6 morandi-shadow">
+        <button type="button" onclick="toggleAccordion('features-acc')" class="w-full flex items-center justify-between gap-4 text-left cursor-pointer" aria-expanded="false" id="features-acc-btn">
+          <div>
+            <h3 class="font-bold text-base text-m-ink">展開檢視：五類共 33 項計量風格特徵與四個比較模型（scikit-learn 1.6.1）</h3>
+            <p class="text-xs text-m-muted mt-0.5">特徵來源：<code>src/python/features.py</code>｜邏輯斯迴歸使用折內標準化；隨機森林固定種子 42</p>
+          </div>
+          <span class="w-8 h-8 rounded-full bg-m-bgAlt flex items-center justify-center text-m-slate font-bold shrink-0 transition-transform duration-200" id="features-acc-icon">+</span>
+        </button>
+
+        <div id="features-acc" class="accordion-panel">
+          <div class="accordion-inner">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-5 mt-4 border-t border-m-line">
+              <div class="lg:col-span-7 overflow-x-auto">
+                <table class="w-full text-sm border-collapse min-w-[420px]">
+                  <thead>
+                    <tr class="border-b-2 border-m-slate/40 text-xs text-m-slateDark">
+                      <th class="text-left py-2.5 pr-3">特徵類別</th>
+                      <th class="text-right py-2.5 px-3">欄數</th>
+                      <th class="text-left py-2.5 pl-3">計算定義</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-m-line/60 text-xs sm:text-sm">
+                    <tr><td class="py-2.5 pr-3 font-medium">小節長度分布</td><td class="text-right py-2.5 px-3 tab-nums font-semibold">5</td><td class="py-2.5 pl-3 text-m-muted">1、2、3、4 字及 5 字以上小節比例</td></tr>
+                    <tr><td class="py-2.5 pr-3 font-medium">句長與節奏</td><td class="text-right py-2.5 px-3 tab-nums font-semibold">6</td><td class="py-2.5 pl-3 text-m-muted">平均小節長、平均句長、SD／IQR／偏態、相鄰小節差絕對值平均（burstiness）</td></tr>
+                    <tr><td class="py-2.5 pr-3 font-medium">標點使用</td><td class="text-right py-2.5 px-3 tab-nums font-semibold">9</td><td class="py-2.5 pl-3 text-m-muted">每百有效字逗、句、嘆、問、分、冒、頓、破折號與刪節號次數</td></tr>
+                    <tr><td class="py-2.5 pr-3 font-medium">功能詞與連接語</td><td class="text-right py-2.5 px-3 tab-nums font-semibold">11</td><td class="py-2.5 pl-3 text-m-muted">的、了、著、而、但、與、或、然而、因此、此外、總而言之</td></tr>
+                    <tr><td class="py-2.5 pr-3 font-medium">詞彙豐富度</td><td class="text-right py-2.5 px-3 tab-nums font-semibold">2</td><td class="py-2.5 pl-3 text-m-muted">Jieba 斷詞之相異詞比例（TTR）與只出現一次詞比例（Hapax）</td></tr>
+                    <tr class="bg-m-bgAlt/50"><td class="py-2.5 pr-3 font-bold">合計</td><td class="text-right py-2.5 px-3 tab-nums font-bold text-m-slateDark">33</td><td class="py-2.5 pl-3 text-m-muted">有效字含中英數字，不含標點與空白</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="lg:col-span-5 space-y-2.5 text-xs sm:text-sm">
+                <div class="p-3 rounded-2xl bg-m-bg border border-m-line"><strong class="text-m-ink">僅截距基準（0 項）</strong><p class="text-m-muted text-xs mt-0.5">每折猜訓練集多數類別，評估單靠類別比例的基準成績。</p></div>
+                <div class="p-3 rounded-2xl bg-m-bg border border-m-line"><strong class="text-m-ink">僅平均句長基準（1 項）</strong><p class="text-m-muted text-xs mt-0.5">標準化後訓練邏輯斯迴歸，檢查單一句長線索是否已足以分類。</p></div>
+                <div class="p-3 rounded-2xl bg-m-bg border border-m-line"><strong class="text-m-ink">正則化邏輯斯迴歸（33 項）</strong><p class="text-m-muted text-xs mt-0.5">折內標準化＋L2 正則化（預設 C=1.0，lbfgs 求解）。</p></div>
+                <div class="p-3 rounded-2xl bg-m-slateSoft/60 border border-m-slate/25"><strong class="text-m-slateDark">隨機森林主模型（33 項）</strong><p class="text-m-muted text-xs mt-0.5">300 棵樹、種子 42、Gini 不純度，平均各樹機率後判定。</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: THREE FORMAL SUB-QUESTIONS -->
+    <section id="subquestions" class="scroll-mt-20 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-m-slate">02 / Three Formal Sub-Questions</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-m-ink mt-1">三個正式子題成績互動比較</h2>
+          <p class="text-sm text-m-muted mt-1">切換子題標籤，檢視四個模型對比長條圖、逐類別表現、分母單位與適用範圍提醒。</p>
+        </div>
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="正式子題切換">
+          <button type="button" data-rq="rq1" onclick="selectSubQuestion('rq1')" class="rq-tab px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer bg-m-card text-m-muted border-m-line hover:bg-m-bgAlt">
+            子題一｜六位作家
+          </button>
+          <button type="button" data-rq="rq2" onclick="selectSubQuestion('rq2')" class="rq-tab px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer bg-m-slateDark text-m-card border-m-slateDark">
+            子題二｜三 AI 來源
+          </button>
+          <button type="button" data-rq="rq3" onclick="selectSubQuestion('rq3')" class="rq-tab px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer bg-m-card text-m-muted border-m-line hover:bg-m-bgAlt">
+            子題三｜人機內外測
+          </button>
+        </div>
+      </div>
+
+      <div id="rq-panel" class="bg-m-card rounded-3xl border border-m-line p-5 sm:p-8 morandi-shadow transition-all">
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-m-slateSoft text-m-slateDark">子題二｜30 道共用題、90 篇原文</span>
+              <span class="text-xs font-mono text-m-soft">results/rq2_passages/up_to_three/metrics.csv</span>
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-m-ink">三個 AI 來源辨識（一段 vs. 三段版）</h3>
+            <p class="text-sm text-m-muted leading-relaxed">三段版隨機森林逐段 259/270（95.9%）、逐篇 89/90（98.9%），僅 ChatGPT 的 P01 誤判為 Claude。</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 space-y-3.5">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-m-slate">模型準確率比較（%）</h4>
+
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-medium text-m-ink">僅截距基準（三段逐段）</span>
+                    <span class="font-mono font-bold text-m-ink tab-nums">33.3% <span class="font-sans font-normal text-m-soft">(逐篇 30/90)</span></span>
+                  </div>
+                  <div class="w-full h-3.5 rounded-full bg-m-bgAlt overflow-hidden">
+                    <div class="h-full bg-m-soft rounded-full transition-all duration-500" style="width: 33.3%"></div>
+                  </div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-medium text-m-ink">僅平均句長基準（三段逐段）</span>
+                    <span class="font-mono font-bold text-m-ink tab-nums">90.4% <span class="font-sans font-normal text-m-soft">(逐篇 87/90)</span></span>
+                  </div>
+                  <div class="w-full h-3.5 rounded-full bg-m-bgAlt overflow-hidden">
+                    <div class="h-full bg-m-clay rounded-full transition-all duration-500" style="width: 90.4%"></div>
+                  </div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-medium text-m-ink">正則化邏輯斯迴歸（三段逐段）</span>
+                    <span class="font-mono font-bold text-m-ink tab-nums">95.6% <span class="font-sans font-normal text-m-soft">(逐篇 89/90)</span></span>
+                  </div>
+                  <div class="w-full h-3.5 rounded-full bg-m-bgAlt overflow-hidden">
+                    <div class="h-full bg-m-slate rounded-full transition-all duration-500" style="width: 95.6%"></div>
+                  </div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-medium text-m-ink">隨機森林主模型（三段逐段）</span>
+                    <span class="font-mono font-bold text-m-ink tab-nums">95.9% <span class="font-sans font-normal text-m-soft">(逐篇 89/90)</span></span>
+                  </div>
+                  <div class="w-full h-3.5 rounded-full bg-m-bgAlt overflow-hidden">
+                    <div class="h-full bg-m-sage rounded-full transition-all duration-500" style="width: 95.9%"></div>
+                  </div>
+                </div>
+
+            </div>
+
+            <div class="lg:col-span-5">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-m-slate mb-2.5">一段版 vs. 三段版逐篇判對比較</h4>
+              <div class="overflow-x-auto rounded-2xl border border-m-line bg-m-bg/50">
+                <table class="w-full text-xs border-collapse">
+                  <thead>
+                    <tr class="border-b border-m-line bg-m-bgAlt/70 text-m-ink">
+                      <th class="py-2.5 px-3 text-left font-bold">模型</th><th class="py-2.5 px-3 text-right font-bold">一段版逐篇</th><th class="py-2.5 px-3 text-right font-bold">三段版逐篇</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-m-line/50">
+
+                      <tr>
+                        <td class="py-2 px-3 text-left font-medium text-m-ink">僅截距基準</td><td class="py-2 px-3 text-right tab-nums text-m-muted">30 / 90</td><td class="py-2 px-3 text-right tab-nums text-m-muted">30 / 90</td>
+                      </tr>
+
+                      <tr>
+                        <td class="py-2 px-3 text-left font-medium text-m-ink">僅平均句長基準</td><td class="py-2 px-3 text-right tab-nums text-m-muted">79 / 90</td><td class="py-2 px-3 text-right tab-nums text-m-muted">87 / 90</td>
+                      </tr>
+
+                      <tr>
+                        <td class="py-2 px-3 text-left font-medium text-m-ink">正則化邏輯斯迴歸</td><td class="py-2 px-3 text-right tab-nums text-m-muted">86 / 90</td><td class="py-2 px-3 text-right tab-nums text-m-muted">89 / 90</td>
+                      </tr>
+
+                      <tr>
+                        <td class="py-2 px-3 text-left font-medium text-m-ink">隨機森林主模型</td><td class="py-2 px-3 text-right tab-nums text-m-muted">87 / 90</td><td class="py-2 px-3 text-right tab-nums text-m-muted">89 / 90</td>
+                      </tr>
+
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-xs text-m-amber bg-m-amberSoft border border-m-amber/20 rounded-2xl px-4 py-3 leading-relaxed">
+            <strong>適用範圍與解讀提醒：</strong>解讀提醒：單用「平均句長」即達 90.4%（逐段），只用標點也達 92.6%。可能受生成批次與版本差異影響，不宜全數歸因於固有寫作節奏。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 8 R FIGURES & INTERACTIVE MATRIX GALLERY -->
+    <section id="charts-gallery" class="scroll-mt-20 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-m-sage">03 / 8 Verified R Figures</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-m-ink mt-1">8 項 R 結果互動摘要與原圖</h2>
+          <p class="text-sm text-m-muted mt-1">
+            預覽模式直接以互動 SVG／熱圖重現核對數值（滑鼠移上或點擊格子可檢視明細）；每張圖皆附分析單位、分母與 <code>results/revised_r/</code> 原檔名。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="fig-filter-bar">
+          <button type="button" data-figcat="all" onclick="filterFigures('all')" class="figcat-btn px-3.5 py-2 rounded-xl text-xs font-semibold border bg-m-slateDark text-m-card border-m-slateDark cursor-pointer">全部（8）</button>
+          <button type="button" data-figcat="dist" onclick="filterFigures('dist')" class="figcat-btn px-3.5 py-2 rounded-xl text-xs font-semibold border bg-m-card text-m-muted border-m-line hover:bg-m-bgAlt cursor-pointer">分布與 PCA（2）</button>
+          <button type="button" data-figcat="formal" onclick="filterFigures('formal')" class="figcat-btn px-3.5 py-2 rounded-xl text-xs font-semibold border bg-m-card text-m-muted border-m-line hover:bg-m-bgAlt cursor-pointer">正式子題矩陣（4）</button>
+          <button type="button" data-figcat="bonus" onclick="filterFigures('bonus')" class="figcat-btn px-3.5 py-2 rounded-xl text-xs font-semibold border bg-m-card text-m-muted border-m-line hover:bg-m-bgAlt cursor-pointer">番外篇（2）</button>
+        </div>
+      </div>
+
+      <div id="fig-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Fig 1 -->
+        <article data-figcat="dist" class="fig-card bg-m-card rounded-3xl border border-m-line p-5 morandi-shadow flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold text-m-sage uppercase tracking-wider">圖 1 · 核對摘要視覺化</span>
+              <h3 class="text-base font-bold text-m-ink mt-0.5">平均小節長度的組間中位數比較</h3>
+            </div>
+            <span class="text-[11px] px-2 py-0.5 rounded-lg bg-m-bgAlt text-m-muted shrink-0">單位：篇／題對</span>
+          </div>
+          <div id="chart-fig1" class="w-full h-56 bg-m-bg/60 rounded-2xl p-2 border border-m-line/70">
+        <div class="h-full flex flex-col justify-center gap-3 px-2 sm:px-4">
+
+              <div class="flex items-center gap-3 text-xs">
+                <span class="w-28 sm:w-32 text-right font-medium text-m-ink shrink-0">內測人類 (90篇)</span>
+                <div class="flex-1 h-5 rounded-lg bg-m-bgAlt overflow-hidden relative">
+                  <div class="h-full rounded-lg transition-all duration-500" style="width:73.9%; background:#647A6C;"></div>
+                </div>
+                <span class="w-14 font-mono font-bold text-m-ink tab-nums">8.863</span>
+              </div>
+
+              <div class="flex items-center gap-3 text-xs">
+                <span class="w-28 sm:w-32 text-right font-medium text-m-ink shrink-0">內測 AI (30題組)</span>
+                <div class="flex-1 h-5 rounded-lg bg-m-bgAlt overflow-hidden relative">
+                  <div class="h-full rounded-lg transition-all duration-500" style="width:85.8%; background:#4F6970;"></div>
+                </div>
+                <span class="w-14 font-mono font-bold text-m-ink tab-nums">10.290</span>
+              </div>
+
+              <div class="flex items-center gap-3 text-xs">
+                <span class="w-28 sm:w-32 text-right font-medium text-m-ink shrink-0">外測人類 (30篇)</span>
+                <div class="flex-1 h-5 rounded-lg bg-m-bgAlt overflow-hidden relative">
+                  <div class="h-full rounded-lg transition-all duration-500" style="width:74.3%; background:#7D9284;"></div>
+                </div>
+                <span class="w-14 font-mono font-bold text-m-ink tab-nums">8.912</span>
+              </div>
+
+              <div class="flex items-center gap-3 text-xs">
+                <span class="w-28 sm:w-32 text-right font-medium text-m-ink shrink-0">外測 AI (30篇)</span>
+                <div class="flex-1 h-5 rounded-lg bg-m-bgAlt overflow-hidden relative">
+                  <div class="h-full rounded-lg transition-all duration-500" style="width:80.0%; background:#9C6F63;"></div>
+                </div>
+                <span class="w-14 font-mono font-bold text-m-ink tab-nums">9.605</span>
+              </div>
+
+          <div class="text-[11px] text-m-soft text-center pt-1">指標：平均小節長度中位數（字／小節），軸範圍 0–12</div>
+        </div>
+      </div>
+          <div class="space-y-1.5 text-xs text-m-muted leading-relaxed">
+            <p>內測人類（90 篇）中位數 <strong class="text-m-sageDark">8.863</strong> vs. AI（30 題組）<strong class="text-m-slateDark">10.290</strong>；外測人類（30 篇）<strong class="text-m-sageDark">8.912</strong> vs. AI（30 篇）<strong class="text-m-clayDark">9.605</strong>。此圖呈現核對後的中位數與組間差異。</p>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-[11px]">
+              <a class="px-2 py-0.5 rounded bg-m-bgAlt text-m-slate font-semibold underline" href="assets/r/clause_length_distribution.png" target="_blank" rel="noopener">開啟 R 原圖：小節長度分布</a>
+              <span class="px-2 py-0.5 rounded bg-m-bgAlt text-m-muted">內測：90 篇人類、30 組 AI 提示；外測：30 對</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Fig 2 -->
+        <article data-figcat="dist" class="fig-card bg-m-card rounded-3xl border border-m-line p-5 morandi-shadow flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold text-m-slate uppercase tracking-wider">圖 2 · PCA 變異解釋量</span>
+              <h3 class="text-base font-bold text-m-ink mt-0.5">標準化 PCA（180 個開發中央段，33 項特徵）</h3>
+            </div>
+            <span class="text-[11px] px-2 py-0.5 rounded-lg bg-m-bgAlt text-m-muted shrink-0">單位：中央段</span>
+          </div>
+          <div class="w-full h-56 bg-m-bg/60 rounded-2xl p-4 border border-m-line/70 flex items-center justify-center gap-6 sm:gap-10">
+            <div class="flex flex-col items-center gap-2">
+              <div class="relative w-24 h-24 sm:w-28 sm:h-28">
+                <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="#E2DBD0" stroke-width="14"></circle>
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="#4F6970" stroke-width="14" stroke-dasharray="56.65 289.03"></circle>
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center font-serif font-bold text-xl text-m-slateDark tab-nums">19.6%</div>
+              </div>
+              <span class="text-xs font-semibold text-m-ink">PC1 變異</span>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <div class="relative w-24 h-24 sm:w-28 sm:h-28">
+                <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="#E2DBD0" stroke-width="14"></circle>
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="#9C6F63" stroke-width="14" stroke-dasharray="34.97 289.03"></circle>
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center font-serif font-bold text-xl text-m-clayDark tab-nums">12.1%</div>
+              </div>
+              <span class="text-xs font-semibold text-m-ink">PC2 變異</span>
+            </div>
+            <div class="hidden sm:flex flex-col justify-center gap-2 text-xs text-m-muted border-l border-m-line pl-5">
+              <div><strong class="text-m-ink">前兩軸合計</strong><div class="font-bold text-lg text-m-slateDark tab-nums">31.7%</div></div>
+              <div><strong class="text-m-ink">PC3–PC33</strong><div class="tab-nums">68.3%</div></div>
+            </div>
+          </div>
+          <div class="space-y-1.5 text-xs text-m-muted leading-relaxed">
+            <p>僅作探索性分布描述；原圖圓點為 AI（偏下與左側）、三角為人類。本卡精確重現已核對之解釋變異比例。</p>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-[11px]">
+              <a class="px-2 py-0.5 rounded bg-m-bgAlt text-m-slate font-semibold underline" href="assets/r/pca.png" target="_blank" rel="noopener">開啟 R 原圖：開發資料 PCA</a>
+              <span class="px-2 py-0.5 rounded bg-m-bgAlt text-m-muted">分母：180 段</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Fig 3 -->
+        <article data-figcat="formal" class="fig-card bg-m-card rounded-3xl border border-m-line p-5 morandi-shadow flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold text-m-sage uppercase tracking-wider">圖 3 · 子題一混淆摘要</span>
+              <h3 class="text-base font-bold text-m-ink mt-0.5">六位作家逐段召回率（對角線 188 / 253）</h3>
+            </div>
+            <span class="text-[11px] px-2 py-0.5 rounded-lg bg-m-sageSoft text-m-sageDark font-semibold shrink-0">74.3%</span>
+          </div>
+          <div id="chart-fig3" class="w-full bg-m-bg/60 rounded-2xl p-4 border border-m-line/70 space-y-2.5">
+          <div class="flex items-center gap-2.5 text-xs">
+            <span class="w-12 font-semibold text-m-ink shrink-0">朱自清</span>
+            <div class="flex-1 h-4 rounded-full bg-m-bgAlt overflow-hidden">
+              <div class="h-full bg-m-sage rounded-full" style="width:86.7%"></div>
+            </div>
+            <span class="w-24 text-right font-mono tab-nums text-m-ink">39/45 (86.7%)</span>
+          </div>
+
+          <div class="flex items-center gap-2.5 text-xs">
+            <span class="w-12 font-semibold text-m-ink shrink-0">夏丏尊</span>
+            <div class="flex-1 h-4 rounded-full bg-m-bgAlt overflow-hidden">
+              <div class="h-full bg-m-sage rounded-full" style="width:82.5%"></div>
+            </div>
+            <span class="w-24 text-right font-mono tab-nums text-m-ink">33/40 (82.5%)</span>
+          </div>
+
+          <div class="flex items-center gap-2.5 text-xs">
+            <span class="w-12 font-semibold text-m-ink shrink-0">郁達夫</span>
+            <div class="flex-1 h-4 rounded-full bg-m-bgAlt overflow-hidden">
+              <div class="h-full bg-m-slate rounded-full" style="width:75.0%"></div>
+            </div>
+            <span class="w-24 text-right font-mono tab-nums text-m-ink">33/44 (75.0%)</span>
+          </div>
+
+          <div class="flex items-center gap-2.5 text-xs">
+            <span class="w-12 font-semibold text-m-ink shrink-0">徐志摩</span>
+            <div class="flex-1 h-4 rounded-full bg-m-bgAlt overflow-hidden">
+              <div class="h-full bg-m-slate rounded-full" style="width:74.4%"></div>
+            </div>
+            <span class="w-24 text-right font-mono tab-nums text-m-ink">32/43 (74.4%)</span>
+          </div>
+
+          <div class="flex items-center gap-2.5 text-xs">
+            <span class="w-12 font-semibold text-m-ink shrink-0">周作人</span>
+            <div class="flex-1 h-4 rounded-full bg-m-bgAlt overflow-hidden">
+              <div class="h-full bg-m-slate rounded-full" style="width:71.8%"></div>
+            </div>
+            <span class="w-24 text-right font-mono tab-nums text-m-ink">28/39 (71.8%)</span>
+          </div>
+
+          <div class="flex items-center gap-2.5 text-xs">
+            <span class="w-12 font-semibold text-m-ink shrink-0">魯迅</span>
+            <div class="flex-1 h-4 rounded-full bg-m-bgAlt overflow-hidden">
+              <div class="h-full bg-m-clay rounded-full" style="width:54.8%"></div>
+            </div>
+            <span class="w-24 text-right font-mono tab-nums text-m-ink">23/42 (54.8%)</span>
+          </div>
+        </div>
+          <div class="space-y-1.5 text-xs text-m-muted leading-relaxed">
+            <p>逐篇平均機率後達 <strong class="text-m-sageDark">78 / 90（86.7%）</strong>。主要互判：<strong>魯迅 ↔ 周作人共 10 段</strong>（魯→周 5/42、周→魯 5/39）；魯迅單向最常判為朱自清（8/42）。</p>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-[11px]">
+              <a class="px-2 py-0.5 rounded bg-m-bgAlt text-m-slate font-semibold underline" href="assets/r/confusion_rq1.png" target="_blank" rel="noopener">開啟 R 原圖：六位作家辨識</a>
+              <span class="px-2 py-0.5 rounded bg-m-bgAlt text-m-muted">分母：253 段 ／ 90 篇</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Fig 4 -->
+        <article data-figcat="formal" class="fig-card bg-m-card rounded-3xl border border-m-line p-5 morandi-shadow flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold text-m-slate uppercase tracking-wider">圖 4 · 子題二混淆矩陣</span>
+              <h3 class="text-base font-bold text-m-ink mt-0.5">三個 AI 來源三段版逐篇矩陣（89 / 90）</h3>
+            </div>
+            <span class="text-[11px] px-2 py-0.5 rounded-lg bg-m-slateSoft text-m-slateDark font-semibold shrink-0">98.9%</span>
+          </div>
+          <div id="matrix-fig4" class="w-full bg-m-bg/60 rounded-2xl p-4 border border-m-line/70"><div class="overflow-x-auto"><table class="w-full text-center border-collapse text-xs"><thead><tr><th class="p-2 text-left text-m-muted font-medium">真實 \ 預測</th><th class="p-2 font-bold text-m-ink">ChatGPT</th><th class="p-2 font-bold text-m-ink">Claude</th><th class="p-2 font-bold text-m-ink">Gemini</th></tr></thead><tbody><tr><th class="p-2 text-left font-bold text-m-ink bg-m-bgAlt/50 rounded-l-lg">ChatGPT</th>
+            <td class="p-2.5 sm:p-3 border-2 border-m-card rounded-xl font-mono font-bold text-sm sm:text-base transition-transform hover:scale-[1.03] cursor-default" style="background:rgba(79, 105, 112, 0.7973333333333334); color:#FCFBF8;" onmousemove="showTooltip(event, '&lt;strong&gt;ChatGPT → ChatGPT&lt;/strong&gt;&lt;br/&gt;計數：29（判對）')" onmouseleave="hideTooltip()">
+              <div class="tab-nums">29</div>
+              <div class="text-[10px] font-sans font-normal opacity-85">判對</div>
+            </td>
+
+            <td class="p-2.5 sm:p-3 border-2 border-m-card rounded-xl font-mono font-bold text-sm sm:text-base transition-transform hover:scale-[1.03] cursor-default" style="background:rgba(156, 111, 99, 0.16266666666666668); color:#2D3233;" onmousemove="showTooltip(event, '&lt;strong&gt;ChatGPT → Claude&lt;/strong&gt;&lt;br/&gt;計數：1（誤判）')" onmouseleave="hideTooltip()">
+              <div class="tab-nums">1</div>
+              <div class="text-[10px] font-sans font-normal opacity-85">誤判</div>
+            </td>
+
+            <td class="p-2.5 sm:p-3 border-2 border-m-card rounded-xl font-mono font-bold text-sm sm:text-base transition-transform hover:scale-[1.03] cursor-default" style="background:rgba(156, 111, 99, 0.05); color:#2D3233;" onmousemove="showTooltip(event, '&lt;strong&gt;ChatGPT → Gemini&lt;/strong&gt;&lt;br/&gt;計數：0（—）')" onmouseleave="hideTooltip()">
+              <div class="tab-nums">0</div>
+              <div class="text-[10px] font-sans font-normal opacity-85">—</div>
+            </td>
+          </tr><tr><th class="p-2 text-left font-bold text-m-ink bg-m-bgAlt/50 rounded-l-lg">Claude</th>
+            <td class="p-2.5 sm:p-3 border-2 border-m-card rounded-xl font-mono font-bold text-sm sm:text-base transition-transform hover:scale-[1.03] cursor-default" style="background:rgba(156, 111, 99, 0.05); color:#2D3233;" onmousemove="showTooltip(event, '&lt;strong&gt;Claude → ChatGPT&lt;/strong&gt;&lt;br/&gt;計數：0（—）')" onmouseleave="hideTooltip()">
+              <div class="tab-nums">0</div>
+              <div class="text-[10px] font-sans font-normal opacity-85">—</div>
+            </td>
+
+            <td class="p-2.5 sm:p-3 border-2 border-m-card rounded-xl font-mono font-bold text-sm sm:text-base transition-transform hover:scale-[1.03] cursor-default" style="background:rgba(79, 105, 112, 0.8200000000000001); color:#FCFBF8;" onmousemove="showTooltip(event, '&lt;strong&gt;Claude → Claude&lt;/strong&gt;&lt;br/&gt;計數：30（判對）')" onmouseleave="hideTooltip()">
+              <div class="tab-nums">30</div>
+              <div class="text-[10px] font-sans font-normal opacity-85">判對</div>
+            </td>
+
+            <td class="p-2.5 sm:p-3 border-2 border-m-card rounded-xl font-mono font-bold text-sm sm:text-base transition-transform hover:scale-[1.03] cursor-default" style="background:rgba(156, 111, 99, 0.05); color:#2D3233;" onmousemove="showTooltip(event, '&lt;strong&gt;Claude → Gemini&lt;/strong&gt;&lt;br/&gt;計數：0（—）')" onmouseleave="hideTooltip()">
+              <div class="tab-nums">0</div>
+              <div class="text-[10px] font-sans font-normal opacity-85">—</div>
+            </td>
+          </tr><tr><th class="p-2 text-left font-bold text-m-ink bg-m-bgAlt/50 rounded-l-lg">Gemini</th>
+            <td class="p-2.5 sm:p-3 border-2 border-m-card rounded-xl font-mono font-bold text-sm sm:text-base transition-transform hover:scale-[1.03] cursor-default" style="background:rgba(156, 111, 99, 0.05); color:#2D3233;" onmousemove="showTooltip(event, '&lt;strong&gt;Gemini → ChatGPT&lt;/strong&gt;&lt;br/&gt;計數：0（—）')" onmouseleave="hideTooltip()">
+              <div class="tab-nums">0</div>
+              <div class="text-[10px] font-sans font-normal opacity-85">—</div>
+            </td>
+
+            <td class="p-2.5 sm:p-3 border-2 border-m-card rounded-xl font-mono font-bold text-sm sm:text-base transition-transform hover:scale-[1.03] cursor-default" style="background:rgba(156, 111, 99, 0.05); color:#2D3233;" onmousemove="showTooltip(event, '&lt;strong&gt;Gemini → Claude&lt;/strong&gt;&lt;br/&gt;計數：0（—）')" onmouseleave="hideTooltip()">
+              <div class="tab-nums">0</div>
+              <div class="text-[10px] font-sans font-normal opacity-85">—</div>
+            </td>
+
+            <td class="p-2.5 sm:p-3 border-2 border-m-card rounded-xl font-mono font-bold text-sm sm:text-base transition-transform hover:scale-[1.03] cursor-default" style="background:rgba(79, 105, 112, 0.8200000000000001); color:#FCFBF8;" onmousemove="showTooltip(event, '&lt;strong&gt;Gemini → Gemini&lt;/strong&gt;&lt;br/&gt;計數：30（判對）')" onmouseleave="hideTooltip()">
+              <div class="tab-nums">30</div>
+              <div class="text-[10px] font-sans font-normal opacity-85">判對</div>
+            </td>
+          </tr></tbody></table></div></div>
+          <div class="space-y-1.5 text-xs text-m-muted leading-relaxed">
+            <p>僅 ChatGPT 的 <strong>P01 誤判為 Claude</strong>，其餘 Claude 30/30、Gemini 30/30。對應逐段準確率為 259 / 270（95.9%）。</p>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-[11px]">
+              <a class="px-2 py-0.5 rounded bg-m-bgAlt text-m-slate font-semibold underline" href="assets/r/confusion_rq2.png" target="_blank" rel="noopener">開啟 R 原圖：三個 AI 來源辨識</a>
+              <span class="px-2 py-0.5 rounded bg-m-bgAlt text-m-muted">分母：90 篇（30 題 × 3）</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Fig 5 -->
+        <article data-figcat="formal" class="fig-card bg-m-card rounded-3xl border border-m-line p-5 morandi-shadow flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold text-m-sage uppercase tracking-wider">圖 5 · 子題三內測矩陣</span>
+              <h3 class="text-base font-bold text-m-ink mt-0.5">人類 vs. AI 內部五折交叉驗證（172 / 180）</h3>
+            </div>
+            <span class="text-[11px] px-2 py-0.5 rounded-lg bg-m-sageSoft text-m-sageDark font-semibold shrink-0">95.6%</span>
+          </div>
+          <div id="matrix-fig5" class="w-full bg-m-bg/60 rounded-2xl p-4 border border-m-line/70"><div class="overflow-x-auto"><table class="w-full text-center border-collapse text-xs"><thead><tr><th class="p-2 text-left text-m-muted font-medium">真實 \ 預測</th><th class="p-2 font-bold text-m-ink">AI</th><th class="p-2 font-bold text-m-ink">人類</th></tr></thead><tbody><tr><th class="p-2 text-left font-bold text-m-ink bg-m-bgAlt/50 rounded-l-lg">AI</th>
+            <td class="p-2.5 sm:p-3 border-2 border-m-card rounded-xl font-mono font-bold text-sm sm:text-base transition-transform hover:scale-[1.03] cursor-default" style="background:rgba(100, 122, 108, 0.8200000000000001); color:#FCFBF8;" onmousemove="showTooltip(event, '&lt;strong&gt;AI → AI&lt;/strong&gt;&lt;br/&gt;計數：88（判對）')" onmouseleave="hideTooltip()">
+              <div class="tab-nums">88</div>
+              <div class="text-[10px] font-sans font-normal opacity-85">判對</div>
+            </td>
+
+            <td class="p-2.5 sm:p-3 border-2 border-m-card rounded-xl font-mono font-bold text-sm sm:text-base transition-transform hover:scale-[1.03] cursor-default" style="background:rgba(156, 111, 99, 0.15545454545454546); color:#2D3233;" onmousemove="showTooltip(event, '&lt;strong&gt;AI → 人類&lt;/strong&gt;&lt;br/&gt;計數：2（誤判）')" onmouseleave="hideTooltip()">
+              <div class="tab-nums">2</div>
+              <div class="text-[10px] font-sans font-normal opacity-85">誤判</div>
+            </td>
+          </tr><tr><th class="p-2 text-left font-bold text-m-ink bg-m-bgAlt/50 rounded-l-lg">人類</th>
+            <td class="p-2.5 sm:p-3 border-2 border-m-card rounded-xl font-mono font-bold text-sm sm:text-base transition-transform hover:scale-[1.03] cursor-default" style="background:rgba(156, 111, 99, 0.18636363636363637); color:#2D3233;" onmousemove="showTooltip(event, '&lt;strong&gt;人類 → AI&lt;/strong&gt;&lt;br/&gt;計數：6（誤判）')" onmouseleave="hideTooltip()">
+              <div class="tab-nums">6</div>
+              <div class="text-[10px] font-sans font-normal opacity-85">誤判</div>
+            </td>
+
+            <td class="p-2.5 sm:p-3 border-2 border-m-card rounded-xl font-mono font-bold text-sm sm:text-base transition-transform hover:scale-[1.03] cursor-default" style="background:rgba(100, 122, 108, 0.7890909090909092); color:#FCFBF8;" onmousemove="showTooltip(event, '&lt;strong&gt;人類 → 人類&lt;/strong&gt;&lt;br/&gt;計數：84（判對）')" onmouseleave="hideTooltip()">
+              <div class="tab-nums">84</div>
+              <div class="text-[10px] font-sans font-normal opacity-85">判對</div>
+            </td>
+          </tr></tbody></table></div></div>
+          <div class="space-y-1.5 text-xs text-m-muted leading-relaxed">
+            <p>88 個關聯分組五折 CV（中央段）。AI 判對 88/90（漏判 2），人類判對 84/90（誤報 6）。多段版參考：503/523（96.2%）。</p>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-[11px]">
+              <a class="px-2 py-0.5 rounded bg-m-bgAlt text-m-slate font-semibold underline" href="assets/r/confusion_rq3_internal.png" target="_blank" rel="noopener">開啟 R 原圖：人機內測</a>
+              <span class="px-2 py-0.5 rounded bg-m-bgAlt text-m-muted">分母：180 段</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Fig 6 -->
+        <article data-figcat="formal" class="fig-card bg-m-card rounded-3xl border border-m-line p-5 morandi-shadow flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold text-m-clay uppercase tracking-wider">圖 6 · 子題三外測矩陣</span>
+              <h3 class="text-base font-bold text-m-ink mt-0.5">同文體 30 對留出散文外測（51 / 60）</h3>
+            </div>
+            <span class="text-[11px] px-2 py-0.5 rounded-lg bg-m-claySoft text-m-clayDark font-semibold shrink-0">85.0%</span>
+          </div>
+          <div id="matrix-fig6" class="w-full bg-m-bg/60 rounded-2xl p-4 border border-m-line/70"><div class="overflow-x-auto"><table class="w-full text-center border-collapse text-xs"><thead><tr><th class="p-2 text-left text-m-muted font-medium">真實 \ 預測</th><th class="p-2 font-bold text-m-ink">AI</th><th class="p-2 font-bold text-m-ink">人類</th></tr></thead><tbody><tr><th class="p-2 text-left font-bold text-m-ink bg-m-bgAlt/50 rounded-l-lg">AI</th>
+            <td class="p-2.5 sm:p-3 border-2 border-m-card rounded-xl font-mono font-bold text-sm sm:text-base transition-transform hover:scale-[1.03] cursor-default" style="background:rgba(100, 122, 108, 0.6558620689655172); color:#FCFBF8;" onmousemove="showTooltip(event, '&lt;strong&gt;AI → AI&lt;/strong&gt;&lt;br/&gt;計數：22（判對）')" onmouseleave="hideTooltip()">
+              <div class="tab-nums">22</div>
+              <div class="text-[10px] font-sans font-normal opacity-85">判對</div>
+            </td>
+
+            <td class="p-2.5 sm:p-3 border-2 border-m-card rounded-xl font-mono font-bold text-sm sm:text-base transition-transform hover:scale-[1.03] cursor-default" style="background:rgba(156, 111, 99, 0.3275862068965517); color:#2D3233;" onmousemove="showTooltip(event, '&lt;strong&gt;AI → 人類&lt;/strong&gt;&lt;br/&gt;計數：8（誤判）')" onmouseleave="hideTooltip()">
+              <div class="tab-nums">8</div>
+              <div class="text-[10px] font-sans font-normal opacity-85">誤判</div>
+            </td>
+          </tr><tr><th class="p-2 text-left font-bold text-m-ink bg-m-bgAlt/50 rounded-l-lg">人類</th>
+            <td class="p-2.5 sm:p-3 border-2 border-m-card rounded-xl font-mono font-bold text-sm sm:text-base transition-transform hover:scale-[1.03] cursor-default" style="background:rgba(156, 111, 99, 0.16344827586206898); color:#2D3233;" onmousemove="showTooltip(event, '&lt;strong&gt;人類 → AI&lt;/strong&gt;&lt;br/&gt;計數：1（誤判）')" onmouseleave="hideTooltip()">
+              <div class="tab-nums">1</div>
+              <div class="text-[10px] font-sans font-normal opacity-85">誤判</div>
+            </td>
+
+            <td class="p-2.5 sm:p-3 border-2 border-m-card rounded-xl font-mono font-bold text-sm sm:text-base transition-transform hover:scale-[1.03] cursor-default" style="background:rgba(100, 122, 108, 0.8200000000000001); color:#FCFBF8;" onmousemove="showTooltip(event, '&lt;strong&gt;人類 → 人類&lt;/strong&gt;&lt;br/&gt;計數：29（判對）')" onmouseleave="hideTooltip()">
+              <div class="tab-nums">29</div>
+              <div class="text-[10px] font-sans font-normal opacity-85">判對</div>
+            </td>
+          </tr></tbody></table></div></div>
+          <div class="space-y-1.5 text-xs text-m-muted leading-relaxed">
+            <p>人類僅周作人〈我們的敵人〉誤報；AI 漏判 8 篇（ChatGPT 8/10、Claude 4/10、Gemini 10/10）。題對 bootstrap 95% CI：<strong>76.7%～93.3%</strong>。</p>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-[11px]">
+              <a class="px-2 py-0.5 rounded bg-m-bgAlt text-m-slate font-semibold underline" href="assets/r/confusion_rq3_external.png" target="_blank" rel="noopener">開啟 R 原圖：同文體外測</a>
+              <span class="px-2 py-0.5 rounded bg-m-bgAlt text-m-muted">分母：60 段（30 題對）</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Fig 7 -->
+        <article data-figcat="bonus" class="fig-card bg-m-card rounded-3xl border border-m-line p-5 morandi-shadow flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold text-m-clay uppercase tracking-wider">圖 7 · 番外一轉移矩陣</span>
+              <h3 class="text-base font-bold text-m-ink mt-0.5">同題一般版 vs. 模仿指令版判定轉移</h3>
+            </div>
+            <span class="text-[11px] px-2 py-0.5 rounded-lg bg-m-claySoft text-m-clayDark font-semibold shrink-0">p = 0.549</span>
+          </div>
+          <div id="matrix-fig7" class="w-full bg-m-bg/60 rounded-2xl p-4 border border-m-line/70"><div class="overflow-x-auto"><table class="w-full text-center border-collapse text-xs"><thead><tr><th class="p-2 text-left text-m-muted font-medium">一般 \ 模仿</th><th class="p-2 font-bold text-m-ink">模仿判 AI</th><th class="p-2 font-bold text-m-ink">模仿判人</th></tr></thead><tbody><tr><th class="p-2 text-left font-bold text-m-ink bg-m-bgAlt/50 rounded-l-lg">一般判 AI</th>
+            <td class="p-2.5 sm:p-3 border-2 border-m-card rounded-xl font-mono font-bold text-sm sm:text-base transition-transform hover:scale-[1.03] cursor-default" style="background:rgba(100, 122, 108, 0.73); color:#FCFBF8;" onmousemove="showTooltip(event, '&lt;strong&gt;一般判 AI → 模仿判 AI&lt;/strong&gt;&lt;br/&gt;計數：15（皆判 AI）')" onmouseleave="hideTooltip()">
+              <div class="tab-nums">15</div>
+              <div class="text-[10px] font-sans font-normal opacity-85">皆判 AI</div>
+            </td>
+
+            <td class="p-2.5 sm:p-3 border-2 border-m-card rounded-xl font-mono font-bold text-sm sm:text-base transition-transform hover:scale-[1.03] cursor-default" style="background:rgba(156, 111, 99, 0.4366666666666667); color:#2D3233;" onmousemove="showTooltip(event, '&lt;strong&gt;一般判 AI → 模仿判人&lt;/strong&gt;&lt;br/&gt;計數：7（AI → 人）')" onmouseleave="hideTooltip()">
+              <div class="tab-nums">7</div>
+              <div class="text-[10px] font-sans font-normal opacity-85">AI → 人</div>
+            </td>
+          </tr><tr><th class="p-2 text-left font-bold text-m-ink bg-m-bgAlt/50 rounded-l-lg">一般判人</th>
+            <td class="p-2.5 sm:p-3 border-2 border-m-card rounded-xl font-mono font-bold text-sm sm:text-base transition-transform hover:scale-[1.03] cursor-default" style="background:rgba(156, 111, 99, 0.32666666666666666); color:#2D3233;" onmousemove="showTooltip(event, '&lt;strong&gt;一般判人 → 模仿判 AI&lt;/strong&gt;&lt;br/&gt;計數：4（人 → AI）')" onmouseleave="hideTooltip()">
+              <div class="tab-nums">4</div>
+              <div class="text-[10px] font-sans font-normal opacity-85">人 → AI</div>
+            </td>
+
+            <td class="p-2.5 sm:p-3 border-2 border-m-card rounded-xl font-mono font-bold text-sm sm:text-base transition-transform hover:scale-[1.03] cursor-default" style="background:rgba(100, 122, 108, 0.32666666666666666); color:#2D3233;" onmousemove="showTooltip(event, '&lt;strong&gt;一般判人 → 模仿判人&lt;/strong&gt;&lt;br/&gt;計數：4（皆判人）')" onmouseleave="hideTooltip()">
+              <div class="tab-nums">4</div>
+              <div class="text-[10px] font-sans font-normal opacity-85">皆判人</div>
+            </td>
+          </tr></tbody></table></div></div>
+          <div class="space-y-1.5 text-xs text-m-muted leading-relaxed">
+            <p>縱軸一般版、橫軸模仿版。11 對改變判定中，<strong>AI→人 7 對、人→AI 4 對</strong>，雙尾精確 McNemar <em>p</em> = 0.549（未達顯著）。</p>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-[11px]">
+              <a class="px-2 py-0.5 rounded bg-m-bgAlt text-m-slate font-semibold underline" href="assets/r/rq4_paired_transitions.png" target="_blank" rel="noopener">開啟 R 原圖：模仿指令配對轉移</a>
+              <span class="px-2 py-0.5 rounded bg-m-bgAlt text-m-muted">分母：30 題對</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Fig 8 -->
+        <article data-figcat="bonus" class="fig-card bg-m-card rounded-3xl border border-m-line p-5 morandi-shadow flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold text-m-clay uppercase tracking-wider">圖 8 · 番外二跨文體矩陣</span>
+              <h3 class="text-base font-bold text-m-ink mt-0.5">HC3 中文心理問答跨文體外測（166 / 334）</h3>
+            </div>
+            <span class="text-[11px] px-2 py-0.5 rounded-lg bg-m-claySoft text-m-clayDark font-semibold shrink-0">49.7%</span>
+          </div>
+          <div id="matrix-fig8" class="w-full bg-m-bg/60 rounded-2xl p-4 border border-m-line/70"><div class="overflow-x-auto"><table class="w-full text-center border-collapse text-xs"><thead><tr><th class="p-2 text-left text-m-muted font-medium">真實 \ 預測</th><th class="p-2 font-bold text-m-ink">AI</th><th class="p-2 font-bold text-m-ink">人類</th></tr></thead><tbody><tr><th class="p-2 text-left font-bold text-m-ink bg-m-bgAlt/50 rounded-l-lg">AI</th>
+            <td class="p-2.5 sm:p-3 border-2 border-m-card rounded-xl font-mono font-bold text-sm sm:text-base transition-transform hover:scale-[1.03] cursor-default" style="background:rgba(79, 105, 112, 0.1974025974025974); color:#2D3233;" onmousemove="showTooltip(event, '&lt;strong&gt;AI → AI&lt;/strong&gt;&lt;br/&gt;計數：13（判對）')" onmouseleave="hideTooltip()">
+              <div class="tab-nums">13</div>
+              <div class="text-[10px] font-sans font-normal opacity-85">判對</div>
+            </td>
+
+            <td class="p-2.5 sm:p-3 border-2 border-m-card rounded-xl font-mono font-bold text-sm sm:text-base transition-transform hover:scale-[1.03] cursor-default" style="background:rgba(156, 111, 99, 0.8200000000000001); color:#FCFBF8;" onmousemove="showTooltip(event, '&lt;strong&gt;AI → 人類&lt;/strong&gt;&lt;br/&gt;計數：154（誤判）')" onmouseleave="hideTooltip()">
+              <div class="tab-nums">154</div>
+              <div class="text-[10px] font-sans font-normal opacity-85">誤判</div>
+            </td>
+          </tr><tr><th class="p-2 text-left font-bold text-m-ink bg-m-bgAlt/50 rounded-l-lg">人類</th>
+            <td class="p-2.5 sm:p-3 border-2 border-m-card rounded-xl font-mono font-bold text-sm sm:text-base transition-transform hover:scale-[1.03] cursor-default" style="background:rgba(156, 111, 99, 0.20181818181818184); color:#2D3233;" onmousemove="showTooltip(event, '&lt;strong&gt;人類 → AI&lt;/strong&gt;&lt;br/&gt;計數：14（誤判）')" onmouseleave="hideTooltip()">
+              <div class="tab-nums">14</div>
+              <div class="text-[10px] font-sans font-normal opacity-85">誤判</div>
+            </td>
+
+            <td class="p-2.5 sm:p-3 border-2 border-m-card rounded-xl font-mono font-bold text-sm sm:text-base transition-transform hover:scale-[1.03] cursor-default" style="background:rgba(79, 105, 112, 0.8155844155844156); color:#FCFBF8;" onmousemove="showTooltip(event, '&lt;strong&gt;人類 → 人類&lt;/strong&gt;&lt;br/&gt;計數：153（判對）')" onmouseleave="hideTooltip()">
+              <div class="tab-nums">153</div>
+              <div class="text-[10px] font-sans font-normal opacity-85">判對</div>
+            </td>
+          </tr></tbody></table></div></div>
+          <div class="space-y-1.5 text-xs text-m-muted leading-relaxed">
+            <p>將 307 / 334 段判為人類，<strong>AI 僅判對 13 / 167（7.8%）</strong>；但 ROC-AUC 仍達 0.654，顯示原散文分類界線無法跨文體直接套用。</p>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-[11px]">
+              <a class="px-2 py-0.5 rounded bg-m-bgAlt text-m-slate font-semibold underline" href="assets/r/confusion_rq3_hc3.png" target="_blank" rel="noopener">開啟 R 原圖：HC3 心理問答外測</a>
+              <span class="px-2 py-0.5 rounded bg-m-bgAlt text-m-muted">分母：334 段（167 題對）</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: HOLM DUMBBELL + 25-ROW STAT TESTS EXPLORER -->
+    <section id="stat-explorer" class="scroll-mt-20 space-y-6">
+      <div>
+        <span class="text-xs font-bold tracking-widest uppercase text-m-slate">04 / Non-Parametric Tests &amp; Holm Correction</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-m-ink mt-1">無母數檢定探索器（25 列）與外測 Holm 校正視覺化</h2>
+        <p class="text-sm text-m-muted mt-1">
+          Holm 校正採「各子題家族獨立校正」（子題一 m=5、子題二 m=5、子題三內測 m=10、子題三外測 m=5）。資料直接對應核對後之 <code>stat_tests.csv</code>。
+        </p>
+      </div>
+
+      <div class="bg-m-card rounded-3xl border border-m-line p-5 sm:p-6 morandi-shadow space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-m-ink">關鍵圖解：同文體外測 5 項配對 Wilcoxon — 原始 <em>p</em> 值 vs. Holm 校正後 <em>p</em> 值</h3>
+            <p class="text-xs text-m-muted mt-0.5">虛線為顯著水準 α = 0.05：未校正前有 3 項落於左側，經 Holm 校正後<strong>全數跨越 0.05 線（最小 <em>p</em><sub>Holm</sub> = 0.1062）</strong>。</p>
+          </div>
+          <div class="flex items-center gap-4 text-xs shrink-0">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-m-sage inline-block"></span>原始 <em>p</em></span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-m-clay inline-block"></span>Holm 校正 <em>p</em></span>
+          </div>
+        </div>
+        <div id="holm-dumbbell" class="w-full h-64 sm:h-72 relative"><svg width="1166" height="288"><g transform="translate(138,20)"><g fill="none" font-size="10" font-family="sans-serif" text-anchor="middle"><g class="tick" opacity="1" transform="translate(0.5,0)"><line stroke="#E5DFD6" y2="230"></line><text fill="currentColor" y="233" dy="0.71em"></text></g><g class="tick" opacity="1" transform="translate(200.10000000000002,0)"><line stroke="#E5DFD6" y2="230"></line><text fill="currentColor" y="233" dy="0.71em"></text></g><g class="tick" opacity="1" transform="translate(399.70000000000005,0)"><line stroke="#E5DFD6" y2="230"></line><text fill="currentColor" y="233" dy="0.71em"></text></g><g class="tick" opacity="1" transform="translate(599.3,0)"><line stroke="#E5DFD6" y2="230"></line><text fill="currentColor" y="233" dy="0.71em"></text></g><g class="tick" opacity="1" transform="translate(798.9000000000001,0)"><line stroke="#E5DFD6" y2="230"></line><text fill="currentColor" y="233" dy="0.71em"></text></g><g class="tick" opacity="1" transform="translate(998.5,0)"><line stroke="#E5DFD6" y2="230"></line><text fill="currentColor" y="233" dy="0.71em"></text></g></g><line x1="49.900000000000006" x2="49.900000000000006" y1="0" y2="230" stroke="#8B6B42" stroke-width="1.5" stroke-dasharray="4,4"></line><text x="53.900000000000006" y="10" fill="#8B6B42" style="font-size: 11px; font-weight: 600;">α = 0.05</text><g transform="translate(0,230)" fill="none" font-size="10" font-family="sans-serif" text-anchor="middle"><g class="tick" opacity="1" transform="translate(0.5,0)"><line stroke="currentColor" y2="6"></line><text fill="#5D6260" y="9" dy="0.71em" style="font-size: 11px;">0.0</text></g><g class="tick" opacity="1" transform="translate(200.10000000000002,0)"><line stroke="currentColor" y2="6"></line><text fill="#5D6260" y="9" dy="0.71em" style="font-size: 11px;">0.2</text></g><g class="tick" opacity="1" transform="translate(399.70000000000005,0)"><line stroke="currentColor" y2="6"></line><text fill="#5D6260" y="9" dy="0.71em" style="font-size: 11px;">0.4</text></g><g class="tick" opacity="1" transform="translate(599.3,0)"><line stroke="currentColor" y2="6"></line><text fill="#5D6260" y="9" dy="0.71em" style="font-size: 11px;">0.6</text></g><g class="tick" opacity="1" transform="translate(798.9000000000001,0)"><line stroke="currentColor" y2="6"></line><text fill="#5D6260" y="9" dy="0.71em" style="font-size: 11px;">0.8</text></g><g class="tick" opacity="1" transform="translate(998.5,0)"><line stroke="currentColor" y2="6"></line><text fill="#5D6260" y="9" dy="0.71em" style="font-size: 11px;">1.0</text></g></g><g fill="none" font-size="10" font-family="sans-serif" text-anchor="end"><g class="tick" opacity="1" transform="translate(0,25.681818181818187)"><line stroke="currentColor" x2="0"></line><text fill="#2D3233" x="-3" dy="0.32em" style="font-size: 12px; font-weight: 600;">每百字標點數</text></g><g class="tick" opacity="1" transform="translate(0,71.5909090909091)"><line stroke="currentColor" x2="0"></line><text fill="#2D3233" x="-3" dy="0.32em" style="font-size: 12px; font-weight: 600;">平均小節長度</text></g><g class="tick" opacity="1" transform="translate(0,117.5)"><line stroke="currentColor" x2="0"></line><text fill="#2D3233" x="-3" dy="0.32em" style="font-size: 12px; font-weight: 600;">4 字小節比例</text></g><g class="tick" opacity="1" transform="translate(0,163.4090909090909)"><line stroke="currentColor" x2="0"></line><text fill="#2D3233" x="-3" dy="0.32em" style="font-size: 12px; font-weight: 600;">節奏起伏 (burstiness)</text></g><g class="tick" opacity="1" transform="translate(0,209.3181818181818)"><line stroke="currentColor" x2="0"></line><text fill="#2D3233" x="-3" dy="0.32em" style="font-size: 12px; font-weight: 600;">小節長度標準差</text></g></g><line x1="21.1576" x2="105.9876" y1="25.181818181818187" y2="25.181818181818187" stroke="#B8AFA3" stroke-width="3"></line><line x1="34.0318" x2="136.227" y1="71.0909090909091" y2="71.0909090909091" stroke="#B8AFA3" stroke-width="3"></line><line x1="43.712399999999995" x2="136.227" y1="117" y2="117" stroke="#B8AFA3" stroke-width="3"></line><line x1="70.1594" x2="140.3188" y1="162.9090909090909" y2="162.9090909090909" stroke="#B8AFA3" stroke-width="3"></line><line x1="965.2656" x2="965.2656" y1="208.8181818181818" y2="208.8181818181818" stroke="#B8AFA3" stroke-width="3"></line><circle cx="21.1576" cy="25.181818181818187" r="6" fill="#647A6C" stroke="#FCFBF8" stroke-width="1.5"></circle><circle cx="34.0318" cy="71.0909090909091" r="6" fill="#647A6C" stroke="#FCFBF8" stroke-width="1.5"></circle><circle cx="43.712399999999995" cy="117" r="6" fill="#647A6C" stroke="#FCFBF8" stroke-width="1.5"></circle><circle cx="70.1594" cy="162.9090909090909" r="6" fill="#647A6C" stroke="#FCFBF8" stroke-width="1.5"></circle><circle cx="965.2656" cy="208.8181818181818" r="6" fill="#647A6C" stroke="#FCFBF8" stroke-width="1.5"></circle><circle cx="105.9876" cy="25.181818181818187" r="6" fill="#9C6F63" stroke="#FCFBF8" stroke-width="1.5"></circle><circle cx="136.227" cy="71.0909090909091" r="6" fill="#9C6F63" stroke="#FCFBF8" stroke-width="1.5"></circle><circle cx="136.227" cy="117" r="6" fill="#9C6F63" stroke="#FCFBF8" stroke-width="1.5"></circle><circle cx="140.3188" cy="162.9090909090909" r="6" fill="#9C6F63" stroke="#FCFBF8" stroke-width="1.5"></circle><circle cx="965.2656" cy="208.8181818181818" r="6" fill="#9C6F63" stroke="#FCFBF8" stroke-width="1.5"></circle></g></svg></div>
+        <div class="text-xs text-m-amber bg-m-amberSoft border border-m-amber/20 rounded-2xl px-4 py-2.5">
+          <strong>解讀提醒：</strong>外測平均小節長度的「配對差中位數（<strong>+0.429</strong>）」不等於兩組中位數相減（9.605 − 8.912 = +0.693），引用時請勿混淆。
+        </div>
+      </div>
+
+      <div class="bg-m-card rounded-3xl border border-m-line p-5 sm:p-6 morandi-shadow space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5" id="stat-q-filters">
+            <button type="button" data-sq="all" onclick="setStatQFilter('all')" class="sq-btn px-3 py-1.5 rounded-xl text-xs font-semibold border bg-m-slateDark text-m-card border-m-slateDark cursor-pointer">全部 (25)</button>
+            <button type="button" data-sq="rq1" onclick="setStatQFilter('rq1')" class="sq-btn px-3 py-1.5 rounded-xl text-xs font-semibold border bg-m-bg text-m-muted border-m-line hover:bg-m-bgAlt cursor-pointer">子題一 (5)</button>
+            <button type="button" data-sq="rq2" onclick="setStatQFilter('rq2')" class="sq-btn px-3 py-1.5 rounded-xl text-xs font-semibold border bg-m-bg text-m-muted border-m-line hover:bg-m-bgAlt cursor-pointer">子題二 (5)</button>
+            <button type="button" data-sq="rq3_internal" onclick="setStatQFilter('rq3_internal')" class="sq-btn px-3 py-1.5 rounded-xl text-xs font-semibold border bg-m-bg text-m-muted border-m-line hover:bg-m-bgAlt cursor-pointer">三內測 (10)</button>
+            <button type="button" data-sq="rq3_external" onclick="setStatQFilter('rq3_external')" class="sq-btn px-3 py-1.5 rounded-xl text-xs font-semibold border bg-m-bg text-m-muted border-m-line hover:bg-m-bgAlt cursor-pointer">三外測 (5)</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="stat-sig-filter" onchange="renderStatTable()" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-m-bg border border-m-line text-m-ink focus:outline-none focus:ring-2 focus:ring-m-slate/40">
+              <option value="all">顯著性：全部結果</option>
+              <option value="sig">僅 Holm 達 0.05 (18)</option>
+              <option value="raw_only">僅未校正達標 (3)</option>
+              <option value="ns">未達 0.05 (4)</option>
+            </select>
+            <input id="stat-search" oninput="renderStatTable()" type="search" placeholder="搜尋特徵或方法..." class="px-3 py-1.5 rounded-xl text-xs bg-m-bg border border-m-line text-m-ink placeholder:text-m-soft focus:outline-none focus:ring-2 focus:ring-m-slate/40 w-44 sm:w-52">
+          </div>
+        </div>
+
+        <div class="text-xs text-m-muted flex items-center justify-between">
+          <span>顯示 <strong id="stat-count" class="text-m-ink tab-nums">25</strong> / 25 列</span>
+          <span class="sm:hidden">← 左右滑動表格 →</span>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-m-line bg-white">
+          <table class="w-full border-collapse text-xs sm:text-sm min-w-[880px]">
+            <thead>
+              <tr class="bg-m-bgAlt text-m-ink text-[11px] sm:text-xs">
+                <th class="text-left p-2.5 font-bold">#</th>
+                <th class="text-left p-2.5 font-bold">子題</th>
+                <th class="text-left p-2.5 font-bold">特徵名稱</th>
+                <th class="text-left p-2.5 font-bold">檢定與單位</th>
+                <th class="text-right p-2.5 font-bold">統計量</th>
+                <th class="text-right p-2.5 font-bold">人／AI 中位數</th>
+                <th class="text-right p-2.5 font-bold">配對差</th>
+                <th class="text-right p-2.5 font-bold">原始 <em>p</em></th>
+                <th class="text-right p-2.5 font-bold">Holm <em>p</em></th>
+                <th class="text-center p-2.5 font-bold">結論</th>
+              </tr>
+            </thead>
+            <tbody id="stat-tbody" class="divide-y divide-m-line/60">
+        <tr class="hover:bg-m-bg/60">
+          <td class="p-2.5 text-m-soft tab-nums">1</td>
+          <td class="p-2.5 font-medium text-m-ink whitespace-nowrap">子題一</td>
+          <td class="p-2.5 text-m-ink">平均小節長度</td>
+          <td class="p-2.5 text-m-muted text-xs">Kruskal–Wallis<div class="text-[10px] text-m-soft">90 篇原作</div></td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">35.784</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">1.05e-6</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs font-semibold">5.25e-6</td>
+          <td class="p-2.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-sageSoft text-m-sageDark">達 0.05</span></td>
+        </tr>
+
+        <tr class="hover:bg-m-bg/60">
+          <td class="p-2.5 text-m-soft tab-nums">2</td>
+          <td class="p-2.5 font-medium text-m-ink whitespace-nowrap">子題二</td>
+          <td class="p-2.5 text-m-ink">平均小節長度</td>
+          <td class="p-2.5 text-m-muted text-xs">Friedman<div class="text-[10px] text-m-soft">30 題配對</div></td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">60.000</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">9.36e-14</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs font-semibold">4.68e-13</td>
+          <td class="p-2.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-sageSoft text-m-sageDark">達 0.05</span></td>
+        </tr>
+
+        <tr class="hover:bg-m-bg/60">
+          <td class="p-2.5 text-m-soft tab-nums">3</td>
+          <td class="p-2.5 font-medium text-m-ink whitespace-nowrap">三內測</td>
+          <td class="p-2.5 text-m-ink">平均小節長度</td>
+          <td class="p-2.5 text-m-muted text-xs">Wilcoxon 秩和<div class="text-[10px] text-m-soft">人90 vs AI30</div></td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">510.000</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">8.863 / 10.290</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">3.62e-7</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs font-semibold">3.62e-6</td>
+          <td class="p-2.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-sageSoft text-m-sageDark">達 0.05</span></td>
+        </tr>
+
+        <tr class="hover:bg-m-bg/60">
+          <td class="p-2.5 text-m-soft tab-nums">4</td>
+          <td class="p-2.5 font-medium text-m-ink whitespace-nowrap">三內測</td>
+          <td class="p-2.5 text-m-ink">平均小節長度</td>
+          <td class="p-2.5 text-m-muted text-xs">KS 置換 (9999)<div class="text-[10px] text-m-soft">人90 vs AI30</div></td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">0.544</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">8.863 / 10.290</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">1.00e-4</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs font-semibold">9.00e-4</td>
+          <td class="p-2.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-sageSoft text-m-sageDark">達 0.05</span></td>
+        </tr>
+
+        <tr class="hover:bg-m-bg/60">
+          <td class="p-2.5 text-m-soft tab-nums">5</td>
+          <td class="p-2.5 font-medium text-m-ink whitespace-nowrap">三外測</td>
+          <td class="p-2.5 text-m-ink">平均小節長度</td>
+          <td class="p-2.5 text-m-muted text-xs">配對 Wilcoxon<div class="text-[10px] text-m-soft">30 對作品</div></td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">336.000</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">8.912 / 9.605</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">+0.429</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">0.0341</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs font-semibold">0.1365</td>
+          <td class="p-2.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-amberSoft text-m-amber">僅未校正達標</span></td>
+        </tr>
+
+        <tr class="hover:bg-m-bg/60">
+          <td class="p-2.5 text-m-soft tab-nums">6</td>
+          <td class="p-2.5 font-medium text-m-ink whitespace-nowrap">子題一</td>
+          <td class="p-2.5 text-m-ink">小節長度標準差</td>
+          <td class="p-2.5 text-m-muted text-xs">Kruskal–Wallis<div class="text-[10px] text-m-soft">90 篇原作</div></td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">32.840</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">4.05e-6</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs font-semibold">1.21e-5</td>
+          <td class="p-2.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-sageSoft text-m-sageDark">達 0.05</span></td>
+        </tr>
+
+        <tr class="hover:bg-m-bg/60">
+          <td class="p-2.5 text-m-soft tab-nums">7</td>
+          <td class="p-2.5 font-medium text-m-ink whitespace-nowrap">子題二</td>
+          <td class="p-2.5 text-m-ink">小節長度標準差</td>
+          <td class="p-2.5 text-m-muted text-xs">Friedman<div class="text-[10px] text-m-soft">30 題配對</div></td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">51.667</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">6.04e-12</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs font-semibold">1.81e-11</td>
+          <td class="p-2.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-sageSoft text-m-sageDark">達 0.05</span></td>
+        </tr>
+
+        <tr class="hover:bg-m-bg/60">
+          <td class="p-2.5 text-m-soft tab-nums">8</td>
+          <td class="p-2.5 font-medium text-m-ink whitespace-nowrap">三內測</td>
+          <td class="p-2.5 text-m-ink">小節長度標準差</td>
+          <td class="p-2.5 text-m-muted text-xs">Wilcoxon 秩和<div class="text-[10px] text-m-soft">人90 vs AI30</div></td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">1367.000</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">4.251 / 4.161</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">0.9203</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs font-semibold">0.9203</td>
+          <td class="p-2.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-bgAlt text-m-muted">未達 0.05</span></td>
+        </tr>
+
+        <tr class="hover:bg-m-bg/60">
+          <td class="p-2.5 text-m-soft tab-nums">9</td>
+          <td class="p-2.5 font-medium text-m-ink whitespace-nowrap">三內測</td>
+          <td class="p-2.5 text-m-ink">小節長度標準差</td>
+          <td class="p-2.5 text-m-muted text-xs">KS 置換 (9999)<div class="text-[10px] text-m-soft">人90 vs AI30</div></td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">0.244</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">4.251 / 4.161</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">0.1233</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs font-semibold">0.2466</td>
+          <td class="p-2.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-bgAlt text-m-muted">未達 0.05</span></td>
+        </tr>
+
+        <tr class="hover:bg-m-bg/60">
+          <td class="p-2.5 text-m-soft tab-nums">10</td>
+          <td class="p-2.5 font-medium text-m-ink whitespace-nowrap">三外測</td>
+          <td class="p-2.5 text-m-ink">小節長度標準差</td>
+          <td class="p-2.5 text-m-muted text-xs">配對 Wilcoxon<div class="text-[10px] text-m-soft">30 對作品</div></td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">235.000</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">4.332 / 4.316</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">-0.017</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">0.9672</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs font-semibold">0.9672</td>
+          <td class="p-2.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-bgAlt text-m-muted">未達 0.05</span></td>
+        </tr>
+
+        <tr class="hover:bg-m-bg/60">
+          <td class="p-2.5 text-m-soft tab-nums">11</td>
+          <td class="p-2.5 font-medium text-m-ink whitespace-nowrap">子題一</td>
+          <td class="p-2.5 text-m-ink">4 字小節比例</td>
+          <td class="p-2.5 text-m-muted text-xs">Kruskal–Wallis<div class="text-[10px] text-m-soft">90 篇原作</div></td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">15.937</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">0.0070</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs font-semibold">0.0070</td>
+          <td class="p-2.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-sageSoft text-m-sageDark">達 0.05</span></td>
+        </tr>
+
+        <tr class="hover:bg-m-bg/60">
+          <td class="p-2.5 text-m-soft tab-nums">12</td>
+          <td class="p-2.5 font-medium text-m-ink whitespace-nowrap">子題二</td>
+          <td class="p-2.5 text-m-ink">4 字小節比例</td>
+          <td class="p-2.5 text-m-muted text-xs">Friedman<div class="text-[10px] text-m-soft">30 題配對</div></td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">48.800</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">2.53e-11</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs font-semibold">5.06e-11</td>
+          <td class="p-2.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-sageSoft text-m-sageDark">達 0.05</span></td>
+        </tr>
+
+        <tr class="hover:bg-m-bg/60">
+          <td class="p-2.5 text-m-soft tab-nums">13</td>
+          <td class="p-2.5 font-medium text-m-ink whitespace-nowrap">三內測</td>
+          <td class="p-2.5 text-m-ink">4 字小節比例</td>
+          <td class="p-2.5 text-m-muted text-xs">Wilcoxon 秩和<div class="text-[10px] text-m-soft">人90 vs AI30</div></td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">1880.000</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">0.090 / 0.057</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">0.0013</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs font-semibold">0.0053</td>
+          <td class="p-2.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-sageSoft text-m-sageDark">達 0.05</span></td>
+        </tr>
+
+        <tr class="hover:bg-m-bg/60">
+          <td class="p-2.5 text-m-soft tab-nums">14</td>
+          <td class="p-2.5 font-medium text-m-ink whitespace-nowrap">三內測</td>
+          <td class="p-2.5 text-m-ink">4 字小節比例</td>
+          <td class="p-2.5 text-m-muted text-xs">KS 置換 (9999)<div class="text-[10px] text-m-soft">人90 vs AI30</div></td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">0.456</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">0.090 / 0.057</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">2.00e-4</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs font-semibold">0.0012</td>
+          <td class="p-2.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-sageSoft text-m-sageDark">達 0.05</span></td>
+        </tr>
+
+        <tr class="hover:bg-m-bg/60">
+          <td class="p-2.5 text-m-soft tab-nums">15</td>
+          <td class="p-2.5 font-medium text-m-ink whitespace-nowrap">三外測</td>
+          <td class="p-2.5 text-m-ink">4 字小節比例</td>
+          <td class="p-2.5 text-m-muted text-xs">配對 Wilcoxon<div class="text-[10px] text-m-soft">30 對作品</div></td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">134.000</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">0.086 / 0.053</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">-0.030</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">0.0438</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs font-semibold">0.1365</td>
+          <td class="p-2.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-amberSoft text-m-amber">僅未校正達標</span></td>
+        </tr>
+
+        <tr class="hover:bg-m-bg/60">
+          <td class="p-2.5 text-m-soft tab-nums">16</td>
+          <td class="p-2.5 font-medium text-m-ink whitespace-nowrap">子題一</td>
+          <td class="p-2.5 text-m-ink">節奏起伏 (burstiness)</td>
+          <td class="p-2.5 text-m-muted text-xs">Kruskal–Wallis<div class="text-[10px] text-m-soft">90 篇原作</div></td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">26.376</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">7.54e-5</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs font-semibold">1.51e-4</td>
+          <td class="p-2.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-sageSoft text-m-sageDark">達 0.05</span></td>
+        </tr>
+
+        <tr class="hover:bg-m-bg/60">
+          <td class="p-2.5 text-m-soft tab-nums">17</td>
+          <td class="p-2.5 font-medium text-m-ink whitespace-nowrap">子題二</td>
+          <td class="p-2.5 text-m-ink">節奏起伏 (burstiness)</td>
+          <td class="p-2.5 text-m-muted text-xs">Friedman<div class="text-[10px] text-m-soft">30 題配對</div></td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">48.067</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">3.65e-11</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs font-semibold">5.06e-11</td>
+          <td class="p-2.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-sageSoft text-m-sageDark">達 0.05</span></td>
+        </tr>
+
+        <tr class="hover:bg-m-bg/60">
+          <td class="p-2.5 text-m-soft tab-nums">18</td>
+          <td class="p-2.5 font-medium text-m-ink whitespace-nowrap">三內測</td>
+          <td class="p-2.5 text-m-ink">節奏起伏 (burstiness)</td>
+          <td class="p-2.5 text-m-muted text-xs">Wilcoxon 秩和<div class="text-[10px] text-m-soft">人90 vs AI30</div></td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">849.000</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">4.218 / 4.927</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">0.0024</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs font-semibold">0.0073</td>
+          <td class="p-2.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-sageSoft text-m-sageDark">達 0.05</span></td>
+        </tr>
+
+        <tr class="hover:bg-m-bg/60">
+          <td class="p-2.5 text-m-soft tab-nums">19</td>
+          <td class="p-2.5 font-medium text-m-ink whitespace-nowrap">三內測</td>
+          <td class="p-2.5 text-m-ink">節奏起伏 (burstiness)</td>
+          <td class="p-2.5 text-m-muted text-xs">KS 置換 (9999)<div class="text-[10px] text-m-soft">人90 vs AI30</div></td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">0.422</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">4.218 / 4.927</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">4.00e-4</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs font-semibold">0.0020</td>
+          <td class="p-2.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-sageSoft text-m-sageDark">達 0.05</span></td>
+        </tr>
+
+        <tr class="hover:bg-m-bg/60">
+          <td class="p-2.5 text-m-soft tab-nums">20</td>
+          <td class="p-2.5 font-medium text-m-ink whitespace-nowrap">三外測</td>
+          <td class="p-2.5 text-m-ink">節奏起伏 (burstiness)</td>
+          <td class="p-2.5 text-m-muted text-xs">配對 Wilcoxon<div class="text-[10px] text-m-soft">30 對作品</div></td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">321.000</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">4.506 / 5.025</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">+0.351</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">0.0703</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs font-semibold">0.1406</td>
+          <td class="p-2.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-bgAlt text-m-muted">未達 0.05</span></td>
+        </tr>
+
+        <tr class="hover:bg-m-bg/60">
+          <td class="p-2.5 text-m-soft tab-nums">21</td>
+          <td class="p-2.5 font-medium text-m-ink whitespace-nowrap">子題一</td>
+          <td class="p-2.5 text-m-ink">每百字標點數</td>
+          <td class="p-2.5 text-m-muted text-xs">Kruskal–Wallis<div class="text-[10px] text-m-soft">90 篇原作</div></td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">35.059</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">1.46e-6</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs font-semibold">5.86e-6</td>
+          <td class="p-2.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-sageSoft text-m-sageDark">達 0.05</span></td>
+        </tr>
+
+        <tr class="hover:bg-m-bg/60">
+          <td class="p-2.5 text-m-soft tab-nums">22</td>
+          <td class="p-2.5 font-medium text-m-ink whitespace-nowrap">子題二</td>
+          <td class="p-2.5 text-m-ink">每百字標點數</td>
+          <td class="p-2.5 text-m-muted text-xs">Friedman<div class="text-[10px] text-m-soft">30 題配對</div></td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">60.000</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">9.36e-14</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs font-semibold">4.68e-13</td>
+          <td class="p-2.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-sageSoft text-m-sageDark">達 0.05</span></td>
+        </tr>
+
+        <tr class="hover:bg-m-bg/60">
+          <td class="p-2.5 text-m-soft tab-nums">23</td>
+          <td class="p-2.5 font-medium text-m-ink whitespace-nowrap">三內測</td>
+          <td class="p-2.5 text-m-ink">每百字標點數</td>
+          <td class="p-2.5 text-m-muted text-xs">Wilcoxon 秩和<div class="text-[10px] text-m-soft">人90 vs AI30</div></td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">1982.000</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">11.324 / 10.116</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">1.30e-4</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs font-semibold">9.07e-4</td>
+          <td class="p-2.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-sageSoft text-m-sageDark">達 0.05</span></td>
+        </tr>
+
+        <tr class="hover:bg-m-bg/60">
+          <td class="p-2.5 text-m-soft tab-nums">24</td>
+          <td class="p-2.5 font-medium text-m-ink whitespace-nowrap">三內測</td>
+          <td class="p-2.5 text-m-ink">每百字標點數</td>
+          <td class="p-2.5 text-m-muted text-xs">KS 置換 (9999)<div class="text-[10px] text-m-soft">人90 vs AI30</div></td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">0.500</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">11.324 / 10.116</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">—</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">1.00e-4</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs font-semibold">9.00e-4</td>
+          <td class="p-2.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-sageSoft text-m-sageDark">達 0.05</span></td>
+        </tr>
+
+        <tr class="hover:bg-m-bg/60">
+          <td class="p-2.5 text-m-soft tab-nums">25</td>
+          <td class="p-2.5 font-medium text-m-ink whitespace-nowrap">三外測</td>
+          <td class="p-2.5 text-m-ink">每百字標點數</td>
+          <td class="p-2.5 text-m-muted text-xs">配對 Wilcoxon<div class="text-[10px] text-m-soft">30 對作品</div></td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">120.000</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">11.269 / 10.427</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">-0.888</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">0.0212</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs font-semibold">0.1062</td>
+          <td class="p-2.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-amberSoft text-m-amber">僅未校正達標</span></td>
+        </tr>
+      </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: BONUS EXTENSIONS -->
+    <section id="bonus-section" class="scroll-mt-20 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-m-clay">05 / Extensions &amp; Limitations</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-m-ink mt-1">番外篇探索與研究結果限制</h2>
+          <p class="text-sm text-m-muted mt-1">皆沿用子題三開發階段選定的隨機森林（中央段 172 / 180），測試提示條件與跨文體情境如何改變結果。</p>
+        </div>
+
+        <div class="flex gap-2" role="tablist" aria-label="番外篇切換">
+          <button type="button" data-bonus="imitation" onclick="selectBonus('imitation')" class="bonus-tab px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border cursor-pointer bg-m-clayDark text-m-card border-m-clayDark">
+            番外一｜模仿指令
+          </button>
+          <button type="button" data-bonus="hc3" onclick="selectBonus('hc3')" class="bonus-tab px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border cursor-pointer bg-m-card text-m-muted border-m-line hover:bg-m-bgAlt">
+            番外二｜HC3 與當代文本
+          </button>
+        </div>
+      </div>
+
+      <div id="bonus-panel" class="bg-m-card rounded-3xl border border-m-line p-5 sm:p-8 morandi-shadow">
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-m-claySoft text-m-clayDark">番外一｜30 對同題 AI 文本</span>
+                <h3 class="font-serif text-xl font-bold text-m-ink mt-1.5">加入作家模仿指令後，AI 散文更容易判成人類嗎？</h3>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="currentImitMode='orig';selectBonus('imitation')" class="px-3 py-1.5 rounded-xl text-xs font-medium border cursor-pointer bg-m-clayDark text-white border-m-clayDark">原始中央段</button>
+                <button type="button" onclick="currentImitMode='fixed300';selectBonus('imitation')" class="px-3 py-1.5 rounded-xl text-xs font-medium border cursor-pointer bg-m-bg text-m-muted border-m-line">固定 300 字</button>
+                <button type="button" onclick="currentImitMode='sent300';selectBonus('imitation')" class="px-3 py-1.5 rounded-xl text-xs font-medium border cursor-pointer bg-m-bg text-m-muted border-m-line">近 300 字句界</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-5 rounded-2xl bg-m-bg border border-m-line text-center">
+                <div class="text-xs font-bold text-m-slate">一般版 AI 判成人類</div>
+                <div class="font-serif text-3xl font-bold text-m-slateDark tab-nums mt-2">8 / 30 (26.7%)</div>
+              </div>
+              <div class="p-5 rounded-2xl bg-m-claySoft/60 border border-m-clay/30 text-center">
+                <div class="text-xs font-bold text-m-clayDark">模仿指令版 AI 判成人類</div>
+                <div class="font-serif text-3xl font-bold text-m-clayDark tab-nums mt-2">11 / 30 (36.7%)</div>
+              </div>
+            </div>
+            <div class="text-xs text-m-muted bg-m-bg rounded-2xl p-4 border border-m-line leading-relaxed">
+              <strong>原始中央段（300–500 字）說明：</strong>AI→人 7 對、人→AI 4 對，雙尾精確 McNemar p = 0.549；bootstrap 95% 區間為 −13.3% 至 +30.0%。
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: MINI LIVE STYLOMETRIC RHYTHM SANDBOX -->
+    <section id="sandbox" class="scroll-mt-20 bg-m-card rounded-3xl border border-m-line p-5 sm:p-7 morandi-shadow space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-m-line pb-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold tracking-widest uppercase text-m-slate">Interactive Tool</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-m-amberSoft text-m-amber border border-m-amber/20">展示輔助｜網頁採簡化斷句規則</span>
+          </div>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-m-ink mt-1">即時中文斷句節奏拆解工具（對照新版中位數）</h2>
+          <p class="text-xs text-m-muted mt-1">
+            註：本工具為前端簡化示範（例如小數點 <code>3.14</code> 會被切開，正式程式 <code>src/python/features.py</code> 會保留）。預設示例與書面報告一致：「<strong>天亮了，我推開窗。</strong>」。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="loadSandbox('demo')" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-m-slateDark text-white border border-m-slateDark hover:bg-m-slate transition-colors cursor-pointer">短句示範：天亮了，我推開窗。</button>
+          <button type="button" onclick="loadSandbox('short')" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-m-sageSoft text-m-sageDark border border-m-sage/25 hover:bg-m-sage hover:text-white transition-colors cursor-pointer">範例 A：短促敘事</button>
+          <button type="button" onclick="loadSandbox('long')" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-m-slateSoft text-m-slateDark border border-m-slate/25 hover:bg-m-slate hover:text-white transition-colors cursor-pointer">範例 B：綿長解析</button>
+          <button type="button" onclick="loadSandbox('clear')" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-m-bgAlt text-m-muted border border-m-line hover:text-m-ink transition-colors cursor-pointer">清空</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 space-y-3">
+          <textarea id="sb-input" rows="4" class="w-full rounded-2xl bg-m-bg/80 border border-m-line p-4 text-sm text-m-ink leading-relaxed focus:outline-none focus:ring-2 focus:ring-m-slate/40" placeholder="貼上任一段中文散文，即時體驗標點小節切分與 5 項基礎節奏指標計算..."></textarea>
+          <div class="bg-m-bg/50 rounded-2xl p-3.5 border border-m-line/80">
+            <div class="flex items-center justify-between text-xs text-m-muted mb-2">
+              <span>小節切分預覽（共 <strong id="sb-clause-n" class="text-m-ink">2</strong> 節）</span>
+              <span>有效字：<strong id="sb-char-n" class="text-m-ink">7</strong> 字</span>
+            </div>
+            <div id="sb-pills" class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto"><span class="px-2 py-1 rounded-lg text-xs border bg-white text-m-ink border-m-line">天亮了 <span class="font-mono text-[10px] opacity-70">[3]</span></span><span class="px-2 py-1 rounded-lg text-xs border bg-m-sageSoft text-m-sageDark border-m-sage/30">我推開窗 <span class="font-mono text-[10px] opacity-70">[4]</span></span></div>
+          </div>
+        </div>
+        <div class="lg:col-span-5 space-y-2.5" id="sb-metrics">
+        <div class="flex items-center justify-between p-3 rounded-2xl bg-m-bg border border-m-line">
+          <div>
+            <div class="text-xs font-bold text-m-ink">平均小節長度</div>
+            <div class="text-[11px] text-m-soft">內測中位數：人 8.86 ／ AI 10.29</div>
+          </div>
+          <div class="font-mono font-bold text-sm text-m-slateDark tab-nums">3.50 字</div>
+        </div>
+
+        <div class="flex items-center justify-between p-3 rounded-2xl bg-m-bg border border-m-line">
+          <div>
+            <div class="text-xs font-bold text-m-ink">每百字標點數</div>
+            <div class="text-[11px] text-m-soft">內測中位數：人 11.32 ／ AI 10.12</div>
+          </div>
+          <div class="font-mono font-bold text-sm text-m-slateDark tab-nums">28.57</div>
+        </div>
+
+        <div class="flex items-center justify-between p-3 rounded-2xl bg-m-bg border border-m-line">
+          <div>
+            <div class="text-xs font-bold text-m-ink">4 字小節比例</div>
+            <div class="text-[11px] text-m-soft">內測中位數：人 9.0% ／ AI 5.7%</div>
+          </div>
+          <div class="font-mono font-bold text-sm text-m-slateDark tab-nums">50.0%</div>
+        </div>
+
+        <div class="flex items-center justify-between p-3 rounded-2xl bg-m-bg border border-m-line">
+          <div>
+            <div class="text-xs font-bold text-m-ink">節奏起伏 (Burstiness)</div>
+            <div class="text-[11px] text-m-soft">內測中位數：人 4.22 ／ AI 4.93</div>
+          </div>
+          <div class="font-mono font-bold text-sm text-m-slateDark tab-nums">1.00</div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: REPRODUCIBILITY, MVP WARNING, 13-CSV AUDIT & TEAM -->
+    <section id="delivery" class="scroll-mt-20 space-y-6">
+      <div>
+        <span class="text-xs font-bold tracking-widest uppercase text-m-slate">06 / Reproducibility &amp; Team</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-m-ink mt-1">重現驗證、版本說明與研究團隊</h2>
+        <p class="text-sm text-m-muted mt-1">R 統計複核、Python 獨立重跑及各成員的交付成果。</p>
+      </div>
+
+      <!-- MVP Warning -->
+      <div class="bg-m-amberSoft border border-m-amber/30 border-l-4 border-l-m-amber rounded-2xl p-4 sm:p-5 text-sm text-[#4F3D26]">
+        <div class="font-bold flex items-center gap-2">
+          <span>交付版本與分析快照</span>
+        </div>
+        <p class="mt-1 text-xs sm:text-sm leading-relaxed">
+          本頁附的<strong>書面報告共 18 頁，正文 12 頁</strong>，與交件 ZIP 同為 <a href="https://github.com/wewekkk/statsoft_final/tree/final-v1.1" target="_blank" rel="noopener" class="underline">final-v1.1</a>（<code class="break-all">b15cb64e5e803af1450ec67b8cfcd0bf01da3aca</code>）。分析固定快照為 <code>7736f4e</code>。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: 13-CSV Verification -->
+        <div class="lg:col-span-6 bg-m-card rounded-3xl border border-m-line p-5 sm:p-6 morandi-shadow space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-m-ink">R 複核署名與 13 份 CSV 比對總覽</h3>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-m-sageSoft text-m-sageDark font-semibold">實質一致・通過</span>
+          </div>
+
+          <div class="space-y-2">
+            <div class="w-full h-5 rounded-full overflow-hidden flex border border-m-line/50">
+              <div class="h-full bg-m-sage" style="width: 53.85%" title="逐位元一致：7/13"></div>
+              <div class="h-full bg-m-slate" style="width: 23.08%" title="浮點尾數誤差：3/13"></div>
+              <div class="h-full bg-[#B79D7B]" style="width: 15.38%" title="中文排序差異：2/13"></div>
+              <div class="h-full bg-m-clay" style="width: 7.69%" title="檢定表 3 列尾數差：1/13"></div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] text-m-muted">
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-m-sage shrink-0"></span><span>逐位元一致 <strong>7/13</strong></span></div>
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-m-slate shrink-0"></span><span>浮點尾數 <strong>3/13</strong></span></div>
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#B79D7B] shrink-0"></span><span>排序差異 <strong>2/13</strong></span></div>
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-m-clay shrink-0"></span><span>尾數微差 <strong>1/13</strong></span></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs pt-1">
+            <div class="p-3 rounded-2xl bg-m-bg border border-m-line"><span class="text-m-soft block">複核日期與證據提交</span><strong class="text-m-ink">2026-12-20｜R 分析快照 7736f4e</strong></div>
+            <div class="p-3 rounded-2xl bg-m-bg border border-m-line"><span class="text-m-soft block">環境與字型</span><strong class="text-m-ink">R 4.6.1｜ragg 1.6.0｜正黑體</strong></div>
+          </div>
+
+          <div class="bg-m-slateDark text-[#ECE8E1] rounded-2xl p-3.5 text-xs font-mono flex items-center justify-between gap-2">
+            <span class="truncate">Rscript --vanilla src/R/revised_stats_and_plots.R results/a_review_r "Microsoft JhengHei"</span>
+            <button type="button" onclick="copyText('Rscript --vanilla src/R/revised_stats_and_plots.R results/a_review_r &quot;Microsoft JhengHei&quot;', '已複製 R 重跑指令')" class="shrink-0 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white font-sans text-[11px] cursor-pointer">複製</button>
+          </div>
+        </div>
+
+        <!-- Right: Research Team -->
+        <div class="lg:col-span-6 bg-m-card rounded-3xl border border-m-line p-5 sm:p-6 morandi-shadow flex flex-col justify-between gap-4">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-m-ink">研究團隊與協作分工</h3>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-m-slateSoft text-m-slateDark font-semibold">雙語言可重現管線</span>
+            </div>
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-2xl bg-m-bg border border-m-line">
+                <div class="flex items-center justify-between gap-2">
+                  <strong class="text-m-ink">潘奕豪（A）</strong>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-m-sageSoft text-m-sageDark font-semibold">R 統計複核與互動網站</span>
+                </div>
+                <p class="text-xs text-m-muted mt-1 leading-relaxed">製作成果網站，並獨立複核柯之涵的新版 R 輸出（8 張圖、13 份 CSV）及 Holm 校正。</p>
+                <a href="https://github.com/wewekkk/statsoft_final/blob/final-v1.1/docs/verification/a_r.md" target="_blank" rel="noopener" class="inline-block mt-1.5 text-[11px] font-semibold text-m-sageDark hover:underline">查看 A 的 R 複核紀錄 (a_r.md) ↗</a>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-m-bg border border-m-line">
+                <div class="flex items-center justify-between gap-2">
+                  <strong class="text-m-ink">柯之涵（B）</strong>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-m-slateSoft text-m-slateDark font-semibold">資料工程與 Python 建模</span>
+                </div>
+                <p class="text-xs text-m-muted mt-1 leading-relaxed">負責語料與 Python 建模，撰寫書面報告（18 頁，正文 12 頁）。Python 結果由李育丞獨立驗收。</p>
+                <a href="https://github.com/wewekkk/statsoft_final/blob/final-v1.1/docs/CORPUS_LEAKAGE_GUARD_CASES.md" target="_blank" rel="noopener" class="inline-block mt-1.5 text-[11px] font-semibold text-m-slateDark hover:underline">查看防洩漏 skill 通過與故意跨折測試案例 ↗</a>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-m-bg border border-m-line">
+                <div class="flex items-center justify-between gap-2">
+                  <strong class="text-m-ink">李育丞（C）</strong>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-m-claySoft text-m-clayDark font-semibold">Python 獨立重跑與成果展示</span>
+                </div>
+                <p class="text-xs text-m-muted mt-1 leading-relaxed">先用 Base R 驗算公開 CSV 並重繪 10 張圖，後續在 Windows 從留存正文重跑 Python。人機內測 172／180、同文體外測 51／60，均與固定快照一致。負責簡報與成果展示。</p>
+                <a href="https://github.com/wewekkk/statsoft_final/blob/final-v1.1/docs/verification/verify_log_c.md" target="_blank" rel="noopener" class="inline-block mt-1.5 text-[11px] font-semibold text-m-clayDark hover:underline">查看 C 的 CSV 驗算 ↗</a>
+                <a href="https://github.com/wewekkk/statsoft_final/blob/e310c836f91081ecbef6469d714c65a2656ffcd1/docs/verification/c_python_replay.md" target="_blank" rel="noopener" class="block mt-1.5 text-[11px] font-semibold text-m-clayDark hover:underline">查看 C 的 Windows 正文重跑 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-m-line flex flex-wrap items-center justify-between gap-2 text-xs">
+            <a href="https://github.com/wewekkk/statsoft_final/tree/main" target="_blank" rel="noopener" class="text-m-slate font-semibold hover:underline">
+              前往 GitHub 主分支 (main) ↗
+            </a>
+            <button type="button" onclick="copyCitationSummary()" class="px-3.5 py-1.5 rounded-xl bg-m-sageSoft text-m-sageDark font-semibold hover:bg-m-sage hover:text-white transition-colors cursor-pointer">
+              一鍵複製專題數據摘要
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resource Directory -->
+      <div class="bg-m-card rounded-3xl border border-m-line p-5 sm:p-6 morandi-shadow space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="text-base font-bold text-m-ink">專案正式檔案與固定提交證據連結</h3>
+          <span class="text-xs text-m-muted">收錄正式報告、資料來源、團隊決策及程式重現證據</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-m-bg border border-m-line space-y-2">
+            <h4 class="font-bold text-m-sageDark text-sm">驗收紀錄與說明文件</h4>
+            <ul class="space-y-1.5" id="dir-docs">
+              <li><a href="https://github.com/wewekkk/statsoft_final/blob/e310c836f91081ecbef6469d714c65a2656ffcd1/README_final.md" target="_blank" rel="noopener" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>分析與重跑說明</span><span class="shrink-0 text-[10px] text-m-slate">開啟 ↗</span></a></li>
+              <li><a href="https://github.com/wewekkk/statsoft_final/blob/e310c836f91081ecbef6469d714c65a2656ffcd1/docs/verification/a_r.md" target="_blank" rel="noopener" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>A 的 R 獨立複核</span><span class="shrink-0 text-[10px] text-m-slate">開啟 ↗</span></a></li>
+              <li><a href="https://github.com/wewekkk/statsoft_final/blob/e310c836f91081ecbef6469d714c65a2656ffcd1/docs/verification/c_python_replay.md" target="_blank" rel="noopener" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>C 的 Windows 正文重跑</span><span class="shrink-0 text-[10px] text-m-slate">開啟 ↗</span></a></li>
+              <li><a href="https://github.com/wewekkk/statsoft_final/blob/e310c836f91081ecbef6469d714c65a2656ffcd1/docs/verification/c_python_replay_log_excerpt.txt" target="_blank" rel="noopener" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>C 的重跑日誌節錄</span><span class="shrink-0 text-[10px] text-m-slate">開啟 ↗</span></a></li>
+              <li><a href="https://github.com/wewekkk/statsoft_final/blob/e310c836f91081ecbef6469d714c65a2656ffcd1/docs/MEETING_LOG.md" target="_blank" rel="noopener" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>會議紀錄、決議與分工</span><span class="shrink-0 text-[10px] text-m-slate">開啟 ↗</span></a></li>
+              <li><a href="https://github.com/wewekkk/statsoft_final/blob/e310c836f91081ecbef6469d714c65a2656ffcd1/docs/APPENDIX_B_AI_COLLABORATION.md" target="_blank" rel="noopener" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>AI 揭露、人工決策與修正證據</span><span class="shrink-0 text-[10px] text-m-slate">開啟 ↗</span></a></li>
+              <li><a href="https://github.com/wewekkk/statsoft_final/blob/e310c836f91081ecbef6469d714c65a2656ffcd1/.agents/skills/corpus-leakage-guard/SKILL.md" target="_blank" rel="noopener" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>防洩漏技能文件</span><span class="shrink-0 text-[10px] text-m-slate">開啟 ↗</span></a></li>
+              <li><a href="https://github.com/wewekkk/statsoft_final/blob/e310c836f91081ecbef6469d714c65a2656ffcd1/docs/CORPUS_LEAKAGE_GUARD_CASES.md" target="_blank" rel="noopener" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>防洩漏正常與跨折測試</span><span class="shrink-0 text-[10px] text-m-slate">開啟 ↗</span></a></li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-m-bg border border-m-line space-y-2">
+            <h4 class="font-bold text-m-slateDark text-sm">程式、資料與引用</h4>
+            <ul class="space-y-1.5" id="dir-r">
+              <li><a href="https://github.com/wewekkk/statsoft_final/tree/main" target="_blank" rel="noopener" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>GitHub 主分支</span><span class="shrink-0 text-[10px] text-m-slate">開啟 ↗</span></a></li>
+              <li><a href="https://github.com/wewekkk/statsoft_final/blob/e310c836f91081ecbef6469d714c65a2656ffcd1/docs/DATA_DICTIONARY.md" target="_blank" rel="noopener" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>正式資料字典與語料來源</span><span class="shrink-0 text-[10px] text-m-slate">開啟 ↗</span></a></li>
+              <li><a href="https://github.com/wewekkk/statsoft_final/blob/e310c836f91081ecbef6469d714c65a2656ffcd1/src/python/features.py" target="_blank" rel="noopener" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>Python 特徵程式</span><span class="shrink-0 text-[10px] text-m-slate">開啟 ↗</span></a></li>
+              <li><a href="https://github.com/wewekkk/statsoft_final/blob/e310c836f91081ecbef6469d714c65a2656ffcd1/src/R/revised_stats_and_plots.R" target="_blank" rel="noopener" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>R 統計與圖表腳本</span><span class="shrink-0 text-[10px] text-m-slate">開啟 ↗</span></a></li>
+              <li><a href="https://github.com/wewekkk/statsoft_final/blob/e310c836f91081ecbef6469d714c65a2656ffcd1/results/revised_r/stat_tests.csv" target="_blank" rel="noopener" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>無母數檢定結果</span><span class="shrink-0 text-[10px] text-m-slate">開啟 ↗</span></a></li>
+              <li><a href="https://huggingface.co/datasets/Hello-SimpleAI/HC3-Chinese" target="_blank" rel="noopener" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>HC3 發布者資料卡及授權標示</span><span class="shrink-0 text-[10px] text-m-slate">開啟 ↗</span></a></li>
+              <li><a href="repro/115-1_StatSoft_G35_Final_v1.1.zip" target="_blank" rel="noopener" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>交件版 final-v1.1 同版 ZIP</span><span class="shrink-0 text-[10px] text-m-slate">開啟 ↗</span></a></li>
+              <li><a href="repro/115-1_StatSoft_G35_Final_v1.1_SHA.txt" target="_blank" rel="noopener" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>交件提交 SHA 與 ZIP 校驗碼</span><span class="shrink-0 text-[10px] text-m-slate">開啟 ↗</span></a></li>
+              <li><a class="inline-block px-2.5 py-1.5 underline text-m-slateDark" href="G35_manifest.csv">交件檔案清單（CSV）</a></li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-m-bg border border-m-line space-y-2">
+            <h4 class="font-bold text-m-clayDark text-sm">書面報告、簡報與授權</h4>
+            <ul class="space-y-1.5" id="dir-data">
+              <li><a href="report/G35_Report.pdf" target="_blank" rel="noopener" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>書面報告 PDF（18 頁，正文 12 頁）</span><span class="shrink-0 text-[10px] text-m-slate">開啟 ↗</span></a></li>
+              <li><a href="report/G35_Report.docx" target="_blank" rel="noopener" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>書面報告 Word（可編輯）</span><span class="shrink-0 text-[10px] text-m-slate">開啟 ↗</span></a></li>
+              <li><a href="https://docs.google.com/presentation/d/126gcbS3qSVyBiglPPHSNwhW3Nkzwa3_U/present" target="_blank" rel="noopener" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>展示簡報（Google Slides 觀看）</span><span class="shrink-0 text-[10px] text-m-slate">開啟 ↗</span></a></li>
+              <li><a href="slides/G35_Slides_Detailed.pdf" target="_blank" rel="noopener" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>詳細版簡報 PDF（16 頁）</span><span class="shrink-0 text-[10px] text-m-slate">開啟 ↗</span></a></li>
+              <li><a href="docs/G35_Publication_Consent_Blank.pdf" target="_blank" rel="noopener" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>作品公開確認與授權表</span><span class="shrink-0 text-[10px] text-m-slate">空白表 PDF ↗</span></a></li>
+              <li class="px-2.5 text-[11px] text-m-muted">簽署表由組員依課程指示提供教授查閱。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-m-line bg-m-bgAlt/70 py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-m-muted text-center sm:text-left">
+      <div>
+        <strong class="text-m-ink">字裡行間的指紋</strong>｜程式設計與統計軟體｜第 35 組成果網站 · <a href="https://github.com/wewekkk/statsoft_final/tree/main" target="_blank" rel="noopener" class="underline hover:text-m-ink">main</a> · 證據提交 <code class="font-mono">7736f4e</code>
+      </div>
+      <div>
+        Python 3.9 與 R 4.6.1｜早期散文、生成散文、HC3 問答及當代散文試測
+      </div>
+    </div>
+  </footer>
+
+  <!-- COMPLETE JAVASCRIPT LOGIC -->
+  <script>
+    // =========================================================================
+    // 0. UTILITY: TOAST, CLIPBOARD, TOOLTIP, ACCORDION
+    // =========================================================================
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+      }, 2400);
+    }
+
+    function copyText(text, label = '已複製至剪貼簿') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(label);
+      } catch (e) {
+        showToast('請手動複製內容');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showTooltip(event, html) {
+      const tip = document.getElementById('float-tooltip');
+      tip.innerHTML = html;
+      tip.classList.remove('opacity-0');
+      const pad = 14;
+      const x = Math.min(window.innerWidth - 270, event.clientX + pad);
+      const y = Math.max(10, event.clientY - 16);
+      tip.style.left = x + 'px';
+      tip.style.top = y + 'px';
+    }
+    function hideTooltip() {
+      document.getElementById('float-tooltip').classList.add('opacity-0');
+    }
+
+    function toggleAccordion(id) {
+      const panel = document.getElementById(id);
+      const icon = document.getElementById(id + '-icon');
+      const btn = document.getElementById(id + '-btn');
+      const isOpen = panel.classList.toggle('open');
+      icon.style.transform = isOpen ? 'rotate(45deg)' : 'rotate(0deg)';
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    // =========================================================================
+    // 1. INTERACTIVE 5-STEP RESEARCH PIPELINE
+    // =========================================================================
+    const PIPELINE_STEPS = [
+      {
+        num: '01',
+        tag: '語料擴充',
+        title: '新增三位相近作家，共收 120 篇人類 ＋ 90 篇 AI',
+        short: '出版掃描校對，平衡六作家樣本',
+        color: 'bg-m-sage',
+        detail: '原三位（魯迅、朱自清、徐志摩）各補 9 篇，新增題材與文體較相近的三位（周作人、夏丏尊、郁達夫）各 20 篇，全數依出版掃描底本進行校對；AI 原批保留 P01～P30 共 30 道題 × 3 來源＝90 篇回覆。',
+        metricLabel: '原始語料規模',
+        metricVal: '120 篇人類 ＋ 90 篇 AI',
+        note: '底本跨折查核：子題一（21 個可辨識掃描底本中有 14 個橫跨多折）；子題三內測（13 個橫跨多折）。跨文集泛化仍待後續驗證。'
+      },
+      {
+        num: '02',
+        tag: '原作分流',
+        title: '先按原作編號分流：90 篇開發 ／ 30 篇留出',
+        short: '每位作家 15 篇開發、5 篇留出（種子 42）',
+        color: 'bg-m-slate',
+        detail: '切段之前先以整篇原作作為單位進行分流。每位作家固定 15 篇進入開發集（供子題一與子題三內測），另外 5 篇完全保留作為最終同文體外測集（供子題三配對外測），杜絕同篇作品洩漏。',
+        metricLabel: '分流比例',
+        metricVal: '開發 90 篇 ／ 留出 30 篇',
+        note: '外測 30 篇留出作中，有 24 篇與開發集共用掃描底本。'
+      },
+      {
+        num: '03',
+        tag: '句界取段',
+        title: '依句界切分 300～500 有效字節錄',
+        short: '中央段為主，視段數前後各補一段',
+        color: 'bg-m-clay',
+        detail: '有效字計算中英數字，不含標點與空白。子題一開發共切出 253 段（301～493 字，中位數 370）；子題二三段版共 270 段（302～478 字）。另針對番外一與外測補做固定 300 字與近 300 字句界敏感度測試。',
+        metricLabel: '切段數量',
+        metricVal: 'RQ1: 253 段 ／ RQ2: 270 段',
+        note: '番外一近 300 字句界版下，一般與模仿兩組判定轉為完全持平（皆 8/30）。'
+      },
+      {
+        num: '04',
+        tag: '特徵工程',
+        title: '擷取五類共 33 項計量風格特徵',
+        short: '小節分布、句長節奏、標點、功能詞與詞彙豐富度',
+        color: 'bg-m-sage',
+        detail: '完全捨棄內容關鍵字與專有名詞，僅保留微觀形式指標：小節長度分布（5）、句長與節奏含 burstiness（6）、標點每百字頻率（9）、高頻功能詞與連接語（11）、Jieba TTR 與 Hapax（2）。',
+        metricLabel: '特徵維度',
+        metricVal: '33 項純形式指標',
+        note: '所有標準化程序皆封裝於訓練折內，防止測試集統計量洩漏。'
+      },
+      {
+        num: '05',
+        tag: '分組驗證',
+        title: '關聯分組五折交叉驗證 ＋ 外測與番外檢驗',
+        short: 'RQ1 同篇同折、RQ2 同題同折、RQ3 內測 88 組',
+        color: 'bg-m-slate',
+        detail: '使用固定隨機種子 42 執行五折交叉驗證，比較基準模型與隨機森林；最後接續 30 對同文體留出散文外測、模仿指令轉移分析，以及 HC3 心理問答與當代人類散文試測。',
+        metricLabel: '複核一致度',
+        metricVal: '8 張 PNG ／ 13 份 CSV 通過',
+        note: 'R 4.6.1 獨立重跑：7/13 份 CSV 逐位元一致，其餘 6 份僅機器精度或排序差。'
+      }
+    ];
+    let currentStep = 0;
+
+    function selectPipelineStep(idx) {
+      currentStep = idx;
+      renderPipeline();
+    }
+    function nextPipelineStep() {
+      currentStep = (currentStep + 1) % PIPELINE_STEPS.length;
+      renderPipeline();
+    }
+    function renderPipeline() {
+      const listEl = document.getElementById('pipeline-steps');
+      const detailEl = document.getElementById('pipeline-detail');
+      if (!listEl || !detailEl) return;
+
+      listEl.innerHTML = PIPELINE_STEPS.map((s, i) => {
+        const active = i === currentStep;
+        return `
+          <button type="button" onclick="selectPipelineStep(${i})" role="tab" aria-selected="${active}" class="w-full text-left flex items-center gap-3.5 p-3.5 rounded-2xl border transition-all cursor-pointer ${active ? 'bg-m-card border-m-slate shadow-sm ring-1 ring-m-slate/25' : 'bg-m-bg/60 border-m-line hover:bg-m-card'}">
+            <span class="w-9 h-9 rounded-xl ${active ? s.color + ' text-white' : 'bg-m-bgAlt text-m-muted'} flex items-center justify-center font-mono font-bold text-xs shrink-0">${s.num}</span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold ${active ? 'text-m-ink' : 'text-m-muted'} truncate">${s.tag}｜${s.title}</div>
+              <div class="text-[11px] text-m-soft truncate mt-0.5">${s.short}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const cur = PIPELINE_STEPS[currentStep];
+      detailEl.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold text-white ${cur.color}">STEP ${cur.num}</span>
+            <span class="text-xs font-semibold text-m-muted">${cur.tag}</span>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-m-ink leading-snug">${cur.title}</h3>
+          <p class="text-sm text-m-muted leading-relaxed">${cur.detail}</p>
+          <div class="p-3.5 rounded-2xl bg-m-bg border border-m-line">
+            <div class="text-[11px] text-m-soft">${cur.metricLabel}</div>
+            <div class="text-base font-bold text-m-ink tab-nums mt-0.5">${cur.metricVal}</div>
+          </div>
+          <div class="text-xs text-m-slateDark bg-m-slateSoft/60 rounded-xl p-3 leading-relaxed">
+            <strong>核對備註：</strong>${cur.note}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 2. THREE FORMAL SUB-QUESTIONS PANEL
+    // =========================================================================
+    const RQ_DATA = {
+      rq1: {
+        badge: '子題一｜90 篇開發作、253 段',
+        badgeCls: 'bg-m-sageSoft text-m-sageDark',
+        title: '六位既定作家辨識（五折分組 CV，同篇同折）',
+        summary: '隨機森林逐段達 188/253（74.3%），逐篇平均機率後達 78/90（86.7%）。五折逐段範圍 69.4%～77.6%。',
+        models: [
+          { name: '僅截距基準（0 項）', val: 13.0, extra: '逐篇 11/90 (12.2%)', cls: 'bg-m-soft' },
+          { name: '僅平均句長基準（1 項）', val: 32.0, extra: '逐篇 27/90 (30.0%)', cls: 'bg-[#A6B2B5]' },
+          { name: '正則化邏輯斯迴歸（33 項）', val: 70.8, extra: '逐篇 74/90 (82.2%)', cls: 'bg-m-slate' },
+          { name: '隨機森林主模型（33 項）', val: 74.3, extra: '逐篇 78/90 (86.7%)', cls: 'bg-m-sage' }
+        ],
+        tableTitle: '逐作家隨機森林表現（單位：段 ／ 篇）',
+        tableCols: ['作家', '逐段判對（召回率）', '逐篇判對'],
+        tableRows: [
+          ['朱自清', '39 / 45（86.7%）', '15 / 15'],
+          ['夏丏尊', '33 / 40（82.5%）', '13 / 15'],
+          ['郁達夫', '33 / 44（75.0%）', '13 / 15'],
+          ['徐志摩', '32 / 43（74.4%）', '14 / 15'],
+          ['周作人', '28 / 39（71.8%）', '13 / 15'],
+          ['魯迅', '23 / 42（54.8%）', '10 / 15']
+        ],
+        note: '主要互判：魯迅與周作人互判共 10 段（魯→周 5/42、周→魯 5/39）；魯迅單向最常判為朱自清（8/42）。限六位既定作家與各 15 篇開發作。',
+        source: 'results/rq1_six_authors/per_author.csv'
+      },
+      rq2: {
+        badge: '子題二｜30 道共用題、90 篇原文',
+        badgeCls: 'bg-m-slateSoft text-m-slateDark',
+        title: '三個 AI 來源辨識（一段 vs. 三段版）',
+        summary: '三段版隨機森林逐段 259/270（95.9%）、逐篇 89/90（98.9%），僅 ChatGPT 的 P01 誤判為 Claude。',
+        models: [
+          { name: '僅截距基準（三段逐段）', val: 33.3, extra: '逐篇 30/90', cls: 'bg-m-soft' },
+          { name: '僅平均句長基準（三段逐段）', val: 90.4, extra: '逐篇 87/90', cls: 'bg-m-clay' },
+          { name: '正則化邏輯斯迴歸（三段逐段）', val: 95.6, extra: '逐篇 89/90', cls: 'bg-m-slate' },
+          { name: '隨機森林主模型（三段逐段）', val: 95.9, extra: '逐篇 89/90', cls: 'bg-m-sage' }
+        ],
+        tableTitle: '一段版 vs. 三段版逐篇判對比較',
+        tableCols: ['模型', '一段版逐篇', '三段版逐篇'],
+        tableRows: [
+          ['僅截距基準', '30 / 90', '30 / 90'],
+          ['僅平均句長基準', '79 / 90', '87 / 90'],
+          ['正則化邏輯斯迴歸', '86 / 90', '89 / 90'],
+          ['隨機森林主模型', '87 / 90', '89 / 90']
+        ],
+        note: '解讀提醒：單用「平均句長」即達 90.4%（逐段），只用標點也達 92.6%。可能受生成批次與版本差異影響，不宜全數歸因於固有寫作節奏。',
+        source: 'results/rq2_passages/up_to_three/metrics.csv'
+      },
+      rq3: {
+        badge: '子題三｜內測 180 段 ／ 同文體外測 60 段',
+        badgeCls: 'bg-m-claySoft text-m-clayDark',
+        title: '人類 vs. AI 散文（內測與 30 對留出外測）',
+        summary: '中央段內測 172/180（95.6%），同文體 30 對外測 51/60（85.0%），外測下降 10.6 個百分點且錯誤集中於 AI 漏判。',
+        models: [
+          { name: '外測：僅截距基準（60 段）', val: 50.0, extra: '人 0/30・AI 30/30', cls: 'bg-m-soft' },
+          { name: '外測：僅平均句長基準（60 段）', val: 51.7, extra: '人 13/30・AI 18/30', cls: 'bg-[#A6B2B5]' },
+          { name: '外測：隨機森林主模型（60 段）', val: 85.0, extra: '人 29/30・AI 22/30', cls: 'bg-m-clay' },
+          { name: '外測：正則化邏輯斯迴歸（60 段）', val: 86.7, extra: '人 30/30・AI 22/30', cls: 'bg-m-slate' }
+        ],
+        tableTitle: '內測 vs. 外測關鍵指標對照',
+        tableCols: ['評估集', '整體準確率', '人類 ／ AI 召回'],
+        tableRows: [
+          ['中央段內測（180 段）', '172 / 180（95.6%）', '人 84/90・AI 88/90'],
+          ['多段版內測（523 段）', '503 / 523（96.2%）', '參考值'],
+          ['同文體外測（60 段）', '51 / 60（85.0%）', '人 29/30・AI 22/30'],
+          ['等長固定 300 字外測', '53 / 60（88.3%）', 'AI 23/30'],
+          ['近 300 字句界外測', '52 / 60（86.7%）', 'AI 22/30']
+        ],
+        note: '外測 95% bootstrap 區間為 76.7%～93.3%；AI 端 ChatGPT 8/10、Claude 4/10、Gemini 10/10。人類僅周作人〈我們的敵人〉誤報。',
+        source: 'results/rq3_external/metrics.csv'
+      }
+    };
+
+    function selectSubQuestion(key) {
+      document.querySelectorAll('.rq-tab').forEach(btn => {
+        const active = btn.dataset.rq === key;
+        btn.className = `rq-tab px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${active ? 'bg-m-slateDark text-m-card border-m-slateDark' : 'bg-m-card text-m-muted border-m-line hover:bg-m-bgAlt'}`;
+      });
+      const d = RQ_DATA[key];
+      const panel = document.getElementById('rq-panel');
+      if (!panel || !d) return;
+
+      panel.innerHTML = `
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold ${d.badgeCls}">${d.badge}</span>
+              <span class="text-xs font-mono text-m-soft">${d.source}</span>
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-m-ink">${d.title}</h3>
+            <p class="text-sm text-m-muted leading-relaxed">${d.summary}</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 space-y-3.5">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-m-slate">模型準確率比較（%）</h4>
+              ${d.models.map(m => `
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-medium text-m-ink">${m.name}</span>
+                    <span class="font-mono font-bold text-m-ink tab-nums">${m.val.toFixed(1)}% <span class="font-sans font-normal text-m-soft">(${m.extra})</span></span>
+                  </div>
+                  <div class="w-full h-3.5 rounded-full bg-m-bgAlt overflow-hidden">
+                    <div class="h-full ${m.cls} rounded-full transition-all duration-500" style="width: ${m.val}%"></div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="lg:col-span-5">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-m-slate mb-2.5">${d.tableTitle}</h4>
+              <div class="overflow-x-auto rounded-2xl border border-m-line bg-m-bg/50">
+                <table class="w-full text-xs border-collapse">
+                  <thead>
+                    <tr class="border-b border-m-line bg-m-bgAlt/70 text-m-ink">
+                      ${d.tableCols.map((c, i) => `<th class="py-2.5 px-3 ${i === 0 ? 'text-left' : 'text-right'} font-bold">${c}</th>`).join('')}
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-m-line/50">
+                    ${d.tableRows.map(r => `
+                      <tr>
+                        ${r.map((cell, i) => `<td class="py-2 px-3 ${i === 0 ? 'text-left font-medium text-m-ink' : 'text-right tab-nums text-m-muted'}">${cell}</td>`).join('')}
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-xs text-m-amber bg-m-amberSoft border border-m-amber/20 rounded-2xl px-4 py-3 leading-relaxed">
+            <strong>適用範圍與解讀提醒：</strong>${d.note}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 3. FIGURE FILTER & CHARTS (FIG 1, 3, 4-8)
+    // =========================================================================
+    function filterFigures(cat) {
+      document.querySelectorAll('.figcat-btn').forEach(btn => {
+        const active = btn.dataset.figcat === cat;
+        btn.className = `figcat-btn px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer ${active ? 'bg-m-slateDark text-m-card border-m-slateDark' : 'bg-m-card text-m-muted border-m-line hover:bg-m-bgAlt'}`;
+      });
+      document.querySelectorAll('.fig-card').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.figcat === cat) ? '' : 'none';
+      });
+    }
+
+    function renderFig1Chart() {
+      const el = document.getElementById('chart-fig1');
+      if (!el) return;
+      const groups = [
+        { label: '內測人類 (90篇)', val: 8.863, color: '#647A6C' },
+        { label: '內測 AI (30題組)', val: 10.290, color: '#4F6970' },
+        { label: '外測人類 (30篇)', val: 8.912, color: '#7D9284' },
+        { label: '外測 AI (30篇)', val: 9.605, color: '#9C6F63' }
+      ];
+      el.innerHTML = `
+        <div class="h-full flex flex-col justify-center gap-3 px-2 sm:px-4">
+          ${groups.map(g => {
+            const pct = (g.val / 12) * 100;
+            return `
+              <div class="flex items-center gap-3 text-xs">
+                <span class="w-28 sm:w-32 text-right font-medium text-m-ink shrink-0">${g.label}</span>
+                <div class="flex-1 h-5 rounded-lg bg-m-bgAlt overflow-hidden relative">
+                  <div class="h-full rounded-lg transition-all duration-500" style="width:${pct.toFixed(1)}%; background:${g.color};"></div>
+                </div>
+                <span class="w-14 font-mono font-bold text-m-ink tab-nums">${g.val.toFixed(3)}</span>
+              </div>
+            `;
+          }).join('')}
+          <div class="text-[11px] text-m-soft text-center pt-1">指標：平均小節長度中位數（字／小節），軸範圍 0–12</div>
+        </div>
+      `;
+    }
+
+    function renderFig3Bars() {
+      const el = document.getElementById('chart-fig3');
+      if (!el) return;
+      const rows = [
+        { name: '朱自清', hit: 39, total: 45, paper: '15/15' },
+        { name: '夏丏尊', hit: 33, total: 40, paper: '13/15' },
+        { name: '郁達夫', hit: 33, total: 44, paper: '13/15' },
+        { name: '徐志摩', hit: 32, total: 43, paper: '14/15' },
+        { name: '周作人', hit: 28, total: 39, paper: '13/15' },
+        { name: '魯迅', hit: 23, total: 42, paper: '10/15' }
+      ];
+      el.innerHTML = rows.map(r => {
+        const pct = (r.hit / r.total) * 100;
+        const barColor = pct >= 80 ? 'bg-m-sage' : (pct >= 70 ? 'bg-m-slate' : 'bg-m-clay');
+        return `
+          <div class="flex items-center gap-2.5 text-xs">
+            <span class="w-12 font-semibold text-m-ink shrink-0">${r.name}</span>
+            <div class="flex-1 h-4 rounded-full bg-m-bgAlt overflow-hidden">
+              <div class="h-full ${barColor} rounded-full" style="width:${pct.toFixed(1)}%"></div>
+            </div>
+            <span class="w-24 text-right font-mono tab-nums text-m-ink">${r.hit}/${r.total} (${pct.toFixed(1)}%)</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buildInteractiveMatrix(containerId, colLabels, rowLabels, data, opts = {}) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      const maxVal = Math.max(...data.flat(), 1);
+      const corner = opts.cornerLabel || '真實 \\ 預測';
+      let html = `<div class="overflow-x-auto"><table class="w-full text-center border-collapse text-xs">`;
+      html += `<thead><tr><th class="p-2 text-left text-m-muted font-medium">${corner}</th>`;
+      colLabels.forEach(c => { html += `<th class="p-2 font-bold text-m-ink">${c}</th>`; });
+      html += `</tr></thead><tbody>`;
+      data.forEach((row, r) => {
+        html += `<tr><th class="p-2 text-left font-bold text-m-ink bg-m-bgAlt/50 rounded-l-lg">${rowLabels[r]}</th>`;
+        row.forEach((val, c) => {
+          const isDiag = r === c;
+          const intensity = val / maxVal;
+          let bg, textClr = '#2D3233';
+          if (opts.isTransition) {
+            bg = isDiag ? `rgba(100, 122, 108, ${0.18 + intensity * 0.55})` : `rgba(156, 111, 99, ${0.18 + intensity * 0.55})`;
+            if (intensity > 0.65) textClr = '#FCFBF8';
+          } else {
+            const rgb = isDiag ? (opts.diagRgb || '79, 105, 112') : (opts.offRgb || '156, 111, 99');
+            const alpha = val === 0 ? 0.05 : (0.14 + intensity * 0.68);
+            bg = `rgba(${rgb}, ${alpha})`;
+            if (alpha > 0.52) textClr = '#FCFBF8';
+          }
+          const subLabel = opts.cellLabels ? opts.cellLabels[r][c] : (isDiag ? '判對' : (val === 0 ? '—' : '誤判'));
+          const tipHtml = `<strong>${rowLabels[r]} → ${colLabels[c]}</strong><br/>計數：${val}（${subLabel}）`;
+          html += `
+            <td class="p-2.5 sm:p-3 border-2 border-m-card rounded-xl font-mono font-bold text-sm sm:text-base transition-transform hover:scale-[1.03] cursor-default"
+                style="background:${bg}; color:${textClr};"
+                onmousemove="showTooltip(event, '${tipHtml.replace(/'/g, "\\'")}')"
+                onmouseleave="hideTooltip()">
+              <div class="tab-nums">${val}</div>
+              <div class="text-[10px] font-sans font-normal opacity-85">${subLabel}</div>
+            </td>
+          `;
+        });
+        html += `</tr>`;
+      });
+      html += `</tbody></table></div>`;
+      el.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 4. D3 HOLM DUMBBELL CHART (EXTERNAL 5 PAIRED WILCOXON)
+    // =========================================================================
+    const EXTERNAL_HOLM_DATA = [
+      { label: '每百字標點數', raw: 0.0212, holm: 0.1062 },
+      { label: '平均小節長度', raw: 0.0341, holm: 0.1365 },
+      { label: '4 字小節比例', raw: 0.0438, holm: 0.1365 },
+      { label: '節奏起伏 (burstiness)', raw: 0.0703, holm: 0.1406 },
+      { label: '小節長度標準差', raw: 0.9672, holm: 0.9672 }
+    ];
+
+    function drawHolmDumbbell() {
+      const container = document.getElementById('holm-dumbbell');
+      if (!container || typeof d3 === 'undefined') return;
+      container.innerHTML = '';
+
+      const width = container.clientWidth || 640;
+      const height = container.clientHeight || 260;
+      const margin = { top: 20, right: 30, bottom: 38, left: 138 };
+      const innerW = Math.max(160, width - margin.left - margin.right);
+      const innerH = Math.max(140, height - margin.top - margin.bottom);
+
+      const svg = d3.select(container).append('svg').attr('width', width).attr('height', height);
+      const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);
+
+      const x = d3.scaleLinear().domain([0, 1]).range([0, innerW]);
+      const y = d3.scalePoint().domain(EXTERNAL_HOLM_DATA.map(d => d.label)).range([16, innerH - 12]).padding(0.2);
+
+      // Grid lines
+      g.append('g')
+        .call(d3.axisBottom(x).ticks(5).tickSize(innerH).tickFormat(''))
+        .selectAll('line').attr('stroke', '#E5DFD6');
+      g.selectAll('.domain').remove();
+
+      // Alpha = 0.05 line
+      g.append('line')
+        .attr('x1', x(0.05)).attr('x2', x(0.05))
+        .attr('y1', 0).attr('y2', innerH)
+        .attr('stroke', '#8B6B42').attr('stroke-width', 1.5).attr('stroke-dasharray', '4,4');
+
+      g.append('text')
+        .attr('x', x(0.05) + 4).attr('y', 10)
+        .attr('fill', '#8B6B42').style('font-size', '11px').style('font-weight', '600')
+        .text('α = 0.05');
+
+      // Axes
+      g.append('g').attr('transform', `translate(0,${innerH})`).call(d3.axisBottom(x).ticks(5))
+        .selectAll('text').attr('fill', '#5D6260').style('font-size', '11px');
+      g.append('g').call(d3.axisLeft(y).tickSize(0))
+        .selectAll('text').attr('fill', '#2D3233').style('font-size', '12px').style('font-weight', '600');
+      g.selectAll('.domain').remove();
+
+      // Connecting lines
+      g.selectAll('.link-line')
+        .data(EXTERNAL_HOLM_DATA)
+        .enter().append('line')
+        .attr('x1', d => x(d.raw)).attr('x2', d => x(d.holm))
+        .attr('y1', d => y(d.label)).attr('y2', d => y(d.label))
+        .attr('stroke', '#B8AFA3').attr('stroke-width', 3);
+
+      // Raw p circles
+      g.selectAll('.dot-raw')
+        .data(EXTERNAL_HOLM_DATA)
+        .enter().append('circle')
+        .attr('cx', d => x(d.raw)).attr('cy', d => y(d.label)).attr('r', 6)
+        .attr('fill', '#647A6C').attr('stroke', '#FCFBF8').attr('stroke-width', 1.5)
+        .on('mousemove', (e, d) => showTooltip(e, `<strong>${d.label}</strong><br/>原始 p = <b>${d.raw.toFixed(4)}</b><br/>Holm p = <b>${d.holm.toFixed(4)}</b>`))
+        .on('mouseleave', hideTooltip);
+
+      // Holm p circles
+      g.selectAll('.dot-holm')
+        .data(EXTERNAL_HOLM_DATA)
+        .enter().append('circle')
+        .attr('cx', d => x(d.holm)).attr('cy', d => y(d.label)).attr('r', 6)
+        .attr('fill', '#9C6F63').attr('stroke', '#FCFBF8').attr('stroke-width', 1.5)
+        .on('mousemove', (e, d) => showTooltip(e, `<strong>${d.label}</strong><br/>原始 p = <b>${d.raw.toFixed(4)}</b><br/>Holm p = <b>${d.holm.toFixed(4)}</b>`))
+        .on('mouseleave', hideTooltip);
+    }
+
+    // =========================================================================
+    // 5. 25-ROW STAT TESTS TABLE
+    // =========================================================================
+    const STAT_ROWS = [
+      { id: 1, q: 'rq1', qLabel: '子題一', feat: '平均小節長度', method: 'Kruskal–Wallis', unit: '90 篇原作', stat: '35.784', med: '—', diff: '—', raw: '1.05e-6', holm: '5.25e-6', sig: 'sig' },
+      { id: 2, q: 'rq2', qLabel: '子題二', feat: '平均小節長度', method: 'Friedman', unit: '30 題配對', stat: '60.000', med: '—', diff: '—', raw: '9.36e-14', holm: '4.68e-13', sig: 'sig' },
+      { id: 3, q: 'rq3_internal', qLabel: '三內測', feat: '平均小節長度', method: 'Wilcoxon 秩和', unit: '人90 vs AI30', stat: '510.000', med: '8.863 / 10.290', diff: '—', raw: '3.62e-7', holm: '3.62e-6', sig: 'sig' },
+      { id: 4, q: 'rq3_internal', qLabel: '三內測', feat: '平均小節長度', method: 'KS 置換 (9999)', unit: '人90 vs AI30', stat: '0.544', med: '8.863 / 10.290', diff: '—', raw: '1.00e-4', holm: '9.00e-4', sig: 'sig' },
+      { id: 5, q: 'rq3_external', qLabel: '三外測', feat: '平均小節長度', method: '配對 Wilcoxon', unit: '30 對作品', stat: '336.000', med: '8.912 / 9.605', diff: '+0.429', raw: '0.0341', holm: '0.1365', sig: 'raw_only' },
+      { id: 6, q: 'rq1', qLabel: '子題一', feat: '小節長度標準差', method: 'Kruskal–Wallis', unit: '90 篇原作', stat: '32.840', med: '—', diff: '—', raw: '4.05e-6', holm: '1.21e-5', sig: 'sig' },
+      { id: 7, q: 'rq2', qLabel: '子題二', feat: '小節長度標準差', method: 'Friedman', unit: '30 題配對', stat: '51.667', med: '—', diff: '—', raw: '6.04e-12', holm: '1.81e-11', sig: 'sig' },
+      { id: 8, q: 'rq3_internal', qLabel: '三內測', feat: '小節長度標準差', method: 'Wilcoxon 秩和', unit: '人90 vs AI30', stat: '1367.000', med: '4.251 / 4.161', diff: '—', raw: '0.9203', holm: '0.9203', sig: 'ns' },
+      { id: 9, q: 'rq3_internal', qLabel: '三內測', feat: '小節長度標準差', method: 'KS 置換 (9999)', unit: '人90 vs AI30', stat: '0.244', med: '4.251 / 4.161', diff: '—', raw: '0.1233', holm: '0.2466', sig: 'ns' },
+      { id: 10, q: 'rq3_external', qLabel: '三外測', feat: '小節長度標準差', method: '配對 Wilcoxon', unit: '30 對作品', stat: '235.000', med: '4.332 / 4.316', diff: '-0.017', raw: '0.9672', holm: '0.9672', sig: 'ns' },
+      { id: 11, q: 'rq1', qLabel: '子題一', feat: '4 字小節比例', method: 'Kruskal–Wallis', unit: '90 篇原作', stat: '15.937', med: '—', diff: '—', raw: '0.0070', holm: '0.0070', sig: 'sig' },
+      { id: 12, q: 'rq2', qLabel: '子題二', feat: '4 字小節比例', method: 'Friedman', unit: '30 題配對', stat: '48.800', med: '—', diff: '—', raw: '2.53e-11', holm: '5.06e-11', sig: 'sig' },
+      { id: 13, q: 'rq3_internal', qLabel: '三內測', feat: '4 字小節比例', method: 'Wilcoxon 秩和', unit: '人90 vs AI30', stat: '1880.000', med: '0.090 / 0.057', diff: '—', raw: '0.0013', holm: '0.0053', sig: 'sig' },
+      { id: 14, q: 'rq3_internal', qLabel: '三內測', feat: '4 字小節比例', method: 'KS 置換 (9999)', unit: '人90 vs AI30', stat: '0.456', med: '0.090 / 0.057', diff: '—', raw: '2.00e-4', holm: '0.0012', sig: 'sig' },
+      { id: 15, q: 'rq3_external', qLabel: '三外測', feat: '4 字小節比例', method: '配對 Wilcoxon', unit: '30 對作品', stat: '134.000', med: '0.086 / 0.053', diff: '-0.030', raw: '0.0438', holm: '0.1365', sig: 'raw_only' },
+      { id: 16, q: 'rq1', qLabel: '子題一', feat: '節奏起伏 (burstiness)', method: 'Kruskal–Wallis', unit: '90 篇原作', stat: '26.376', med: '—', diff: '—', raw: '7.54e-5', holm: '1.51e-4', sig: 'sig' },
+      { id: 17, q: 'rq2', qLabel: '子題二', feat: '節奏起伏 (burstiness)', method: 'Friedman', unit: '30 題配對', stat: '48.067', med: '—', diff: '—', raw: '3.65e-11', holm: '5.06e-11', sig: 'sig' },
+      { id: 18, q: 'rq3_internal', qLabel: '三內測', feat: '節奏起伏 (burstiness)', method: 'Wilcoxon 秩和', unit: '人90 vs AI30', stat: '849.000', med: '4.218 / 4.927', diff: '—', raw: '0.0024', holm: '0.0073', sig: 'sig' },
+      { id: 19, q: 'rq3_internal', qLabel: '三內測', feat: '節奏起伏 (burstiness)', method: 'KS 置換 (9999)', unit: '人90 vs AI30', stat: '0.422', med: '4.218 / 4.927', diff: '—', raw: '4.00e-4', holm: '0.0020', sig: 'sig' },
+      { id: 20, q: 'rq3_external', qLabel: '三外測', feat: '節奏起伏 (burstiness)', method: '配對 Wilcoxon', unit: '30 對作品', stat: '321.000', med: '4.506 / 5.025', diff: '+0.351', raw: '0.0703', holm: '0.1406', sig: 'ns' },
+      { id: 21, q: 'rq1', qLabel: '子題一', feat: '每百字標點數', method: 'Kruskal–Wallis', unit: '90 篇原作', stat: '35.059', med: '—', diff: '—', raw: '1.46e-6', holm: '5.86e-6', sig: 'sig' },
+      { id: 22, q: 'rq2', qLabel: '子題二', feat: '每百字標點數', method: 'Friedman', unit: '30 題配對', stat: '60.000', med: '—', diff: '—', raw: '9.36e-14', holm: '4.68e-13', sig: 'sig' },
+      { id: 23, q: 'rq3_internal', qLabel: '三內測', feat: '每百字標點數', method: 'Wilcoxon 秩和', unit: '人90 vs AI30', stat: '1982.000', med: '11.324 / 10.116', diff: '—', raw: '1.30e-4', holm: '9.07e-4', sig: 'sig' },
+      { id: 24, q: 'rq3_internal', qLabel: '三內測', feat: '每百字標點數', method: 'KS 置換 (9999)', unit: '人90 vs AI30', stat: '0.500', med: '11.324 / 10.116', diff: '—', raw: '1.00e-4', holm: '9.00e-4', sig: 'sig' },
+      { id: 25, q: 'rq3_external', qLabel: '三外測', feat: '每百字標點數', method: '配對 Wilcoxon', unit: '30 對作品', stat: '120.000', med: '11.269 / 10.427', diff: '-0.888', raw: '0.0212', holm: '0.1062', sig: 'raw_only' }
+    ];
+    let currentStatQ = 'all';
+
+    function setStatQFilter(q) {
+      currentStatQ = q;
+      document.querySelectorAll('.sq-btn').forEach(btn => {
+        const active = btn.dataset.sq === q;
+        btn.className = `sq-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer ${active ? 'bg-m-slateDark text-m-card border-m-slateDark' : 'bg-m-bg text-m-muted border-m-line hover:bg-m-bgAlt'}`;
+      });
+      renderStatTable();
+    }
+
+    function renderStatTable() {
+      const sigFilter = document.getElementById('stat-sig-filter').value;
+      const query = (document.getElementById('stat-search').value || '').trim().toLowerCase();
+      const filtered = STAT_ROWS.filter(r => {
+        if (currentStatQ !== 'all' && r.q !== currentStatQ) return false;
+        if (sigFilter !== 'all' && r.sig !== sigFilter) return false;
+        if (query && !(r.feat + ' ' + r.method + ' ' + r.qLabel).toLowerCase().includes(query)) return false;
+        return true;
+      });
+      document.getElementById('stat-count').textContent = filtered.length;
+      const badgeMap = {
+        sig: '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-sageSoft text-m-sageDark">達 0.05</span>',
+        raw_only: '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-amberSoft text-m-amber">僅未校正達標</span>',
+        ns: '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-m-bgAlt text-m-muted">未達 0.05</span>'
+      };
+      document.getElementById('stat-tbody').innerHTML = filtered.map(r => `
+        <tr class="hover:bg-m-bg/60">
+          <td class="p-2.5 text-m-soft tab-nums">${r.id}</td>
+          <td class="p-2.5 font-medium text-m-ink whitespace-nowrap">${r.qLabel}</td>
+          <td class="p-2.5 text-m-ink">${r.feat}</td>
+          <td class="p-2.5 text-m-muted text-xs">${r.method}<div class="text-[10px] text-m-soft">${r.unit}</div></td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">${r.stat}</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">${r.med}</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">${r.diff}</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs">${r.raw}</td>
+          <td class="p-2.5 text-right font-mono tab-nums text-xs font-semibold">${r.holm}</td>
+          <td class="p-2.5 text-center whitespace-nowrap">${badgeMap[r.sig]}</td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 6. BONUS SECTION (WITH SENSITIVITY SWITCHER)
+    // =========================================================================
+    let currentImitMode = 'orig';
+    const IMIT_MODES = {
+      orig: { label: '原始中央段（300–500 字）', gen: '8 / 30 (26.7%)', imit: '11 / 30 (36.7%)', note: 'AI→人 7 對、人→AI 4 對，雙尾精確 McNemar p = 0.549；bootstrap 95% 區間為 −13.3% 至 +30.0%。' },
+      fixed300: { label: '固定 300 字截段', gen: '7 / 30 (23.3%)', imit: '10 / 30 (33.3%)', note: '截段長度固定為 300 字時，差異方向相近但幅度仍不足以達顯著。' },
+      sent300: { label: '近 300 字句界版', gen: '8 / 30 (26.7%)', imit: '8 / 30 (26.7%)', note: '切於最接近 300 字之句界時，4 對轉人、4 對轉 AI，兩組完全持平。' }
+    };
+
+    function selectBonus(key) {
+      document.querySelectorAll('.bonus-tab').forEach(btn => {
+        const active = btn.dataset.bonus === key;
+        btn.className = `bonus-tab px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border cursor-pointer ${active ? 'bg-m-clayDark text-m-card border-m-clayDark' : 'bg-m-card text-m-muted border-m-line hover:bg-m-bgAlt'}`;
+      });
+      const panel = document.getElementById('bonus-panel');
+      if (key === 'imitation') {
+        const m = IMIT_MODES[currentImitMode];
+        panel.innerHTML = `
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-m-claySoft text-m-clayDark">番外一｜30 對同題 AI 文本</span>
+                <h3 class="font-serif text-xl font-bold text-m-ink mt-1.5">加入作家模仿指令後，AI 散文更容易判成人類嗎？</h3>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="currentImitMode='orig';selectBonus('imitation')" class="px-3 py-1.5 rounded-xl text-xs font-medium border cursor-pointer ${currentImitMode==='orig'?'bg-m-clayDark text-white border-m-clayDark':'bg-m-bg text-m-muted border-m-line'}">原始中央段</button>
+                <button type="button" onclick="currentImitMode='fixed300';selectBonus('imitation')" class="px-3 py-1.5 rounded-xl text-xs font-medium border cursor-pointer ${currentImitMode==='fixed300'?'bg-m-clayDark text-white border-m-clayDark':'bg-m-bg text-m-muted border-m-line'}">固定 300 字</button>
+                <button type="button" onclick="currentImitMode='sent300';selectBonus('imitation')" class="px-3 py-1.5 rounded-xl text-xs font-medium border cursor-pointer ${currentImitMode==='sent300'?'bg-m-clayDark text-white border-m-clayDark':'bg-m-bg text-m-muted border-m-line'}">近 300 字句界</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-5 rounded-2xl bg-m-bg border border-m-line text-center">
+                <div class="text-xs font-bold text-m-slate">一般版 AI 判成人類</div>
+                <div class="font-serif text-3xl font-bold text-m-slateDark tab-nums mt-2">${m.gen}</div>
+              </div>
+              <div class="p-5 rounded-2xl bg-m-claySoft/60 border border-m-clay/30 text-center">
+                <div class="text-xs font-bold text-m-clayDark">模仿指令版 AI 判成人類</div>
+                <div class="font-serif text-3xl font-bold text-m-clayDark tab-nums mt-2">${m.imit}</div>
+              </div>
+            </div>
+            <div class="text-xs text-m-muted bg-m-bg rounded-2xl p-4 border border-m-line leading-relaxed">
+              <strong>${m.label}說明：</strong>${m.note}
+            </div>
+          </div>
+        `;
+      } else {
+        panel.innerHTML = `
+          <div class="space-y-5">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-m-claySoft text-m-clayDark">番外二｜跨文體與當代文本</span>
+              <h3 class="font-serif text-xl font-bold text-m-ink mt-1.5">HC3 心理問答外測與當代人類散文誤報</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-m-bg border border-m-line">
+                <div class="text-xs text-m-muted">HC3 心理問答整體（334 段）</div>
+                <div class="text-2xl font-bold text-m-ink tab-nums mt-1">166 / 334 (49.7%)</div>
+                <div class="text-xs text-m-soft mt-1">ROC-AUC 仍達 0.654</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-m-claySoft/50 border border-m-clay/25">
+                <div class="text-xs text-m-clayDark">HC3 AI 召回率（167 段）</div>
+                <div class="text-2xl font-bold text-m-clayDark tab-nums mt-1">13 / 167 (7.8%)</div>
+                <div class="text-xs text-m-muted mt-1">307/334 段皆被判為人類</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-m-sageSoft/50 border border-m-sage/25">
+                <div class="text-xs text-m-sageDark">當代人類文本誤報（90 段）</div>
+                <div class="text-2xl font-bold text-m-sageDark tab-nums mt-1">17 / 90 (18.9%)</div>
+                <div class="text-xs text-m-muted mt-1">張曼娟 26/30・廖玉蕙 24/30・駱以軍 23/30</div>
+              </div>
+            </div>
+            <div class="text-xs text-m-amber bg-m-amberSoft border border-m-amber/20 rounded-2xl px-4 py-3 leading-relaxed">
+              <strong>限制提醒：</strong>HC3 同時更換了文體、簡繁字形與資料來源，原散文分類界線無法直接套用；當代樣本僅有人類標籤，故只報告單類召回與誤報情形。
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 7. MINI LIVE STYLOMETRIC RHYTHM SANDBOX
+    // =========================================================================
+    const SANDBOX_SAMPLES = {
+      demo: '天亮了，我推開窗。',
+      short: '我家門前有兩棵樹，一棵是棗樹，還有一棵也是棗樹。夜空奇怪而高，我生平沒有見過這樣奇怪而高的天空。他彷彿要離開人間而去，使人們仰面不再看見。',
+      long: '在當代數位資訊高度流動的時代背景下，人們在日常生活中接收並處理大量碎片化訊息的同時，往往容易忽略語言結構背後所蘊含的深層思維脈絡。',
+      clear: ''
+    };
+    function loadSandbox(k) {
+      document.getElementById('sb-input').value = SANDBOX_SAMPLES[k] || '';
+      updateSandbox();
+    }
+    function updateSandbox() {
+      const txt = (document.getElementById('sb-input').value || '').trim();
+      const countValid = s => (s.match(/[\u4e00-\u9fff\u3400-\u4dbfA-Za-z0-9]/g) || []).length;
+      const validChars = countValid(txt);
+      const rawClauses = txt ? txt.split(/(?:——+|……+|[，。？！；：、,.?!;:])+/g) : [];
+      const clauses = rawClauses.map(c => ({ t: c.trim(), l: countValid(c) })).filter(c => c.l > 0);
+      const n = clauses.length;
+
+      document.getElementById('sb-clause-n').textContent = n;
+      document.getElementById('sb-char-n').textContent = validChars;
+      document.getElementById('sb-pills').innerHTML = n === 0
+        ? '<span class="text-xs text-m-soft">請輸入含有中文與標點的文字...</span>'
+        : clauses.map(c => `<span class="px-2 py-1 rounded-lg text-xs border ${c.l===4?'bg-m-sageSoft text-m-sageDark border-m-sage/30':'bg-white text-m-ink border-m-line'}">${escapeHtml(c.t)} <span class="font-mono text-[10px] opacity-70">[${c.l}]</span></span>`).join('');
+
+      let meanLen = 0, burst = 0, prop4 = 0, punct100 = 0;
+      if (n > 0 && validChars > 0) {
+        meanLen = clauses.reduce((a, b) => a + b.l, 0) / n;
+        prop4 = clauses.filter(c => c.l === 4).length / n;
+        for (let i = 1; i < n; i++) burst += Math.abs(clauses[i].l - clauses[i - 1].l);
+        burst = n > 1 ? burst / (n - 1) : 0;
+        const pCount = (txt.match(/(?:——+|……+|[，。？！；：、,.?!;:])/g) || []).length;
+        punct100 = (pCount / validChars) * 100;
+      }
+
+      const items = [
+        { k: '平均小節長度', v: meanLen.toFixed(2) + ' 字', ref: '內測中位數：人 8.86 ／ AI 10.29' },
+        { k: '每百字標點數', v: punct100.toFixed(2), ref: '內測中位數：人 11.32 ／ AI 10.12' },
+        { k: '4 字小節比例', v: (prop4 * 100).toFixed(1) + '%', ref: '內測中位數：人 9.0% ／ AI 5.7%' },
+        { k: '節奏起伏 (Burstiness)', v: burst.toFixed(2), ref: '內測中位數：人 4.22 ／ AI 4.93' }
+      ];
+      document.getElementById('sb-metrics').innerHTML = items.map(it => `
+        <div class="flex items-center justify-between p-3 rounded-2xl bg-m-bg border border-m-line">
+          <div>
+            <div class="text-xs font-bold text-m-ink">${it.k}</div>
+            <div class="text-[11px] text-m-soft">${it.ref}</div>
+          </div>
+          <div class="font-mono font-bold text-sm text-m-slateDark tab-nums">${it.v}</div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 8. CITATION SUMMARY & RESOURCE DIRECTORY
+    // =========================================================================
+    function copyCitationSummary() {
+      const txt = '字裡行間的指紋（分析快照 7736f4e）：子題一逐段 188/253 (74.3%)、逐篇 78/90 (86.7%)；子題二三段版逐篇 89/90 (98.9%，僅句長基準逐段 90.4%)；子題三內測 172/180 (95.6%)、同文體外測 51/60 (85.0%，人 29/30、AI 22/30，Holm 校正後五項特徵均未達 0.05)；番外一模仿 8/30→11/30 (McNemar p=0.549)；番外二 HC3 166/334 (AI 13/167)、當代誤報 17/90。A 以 R 4.6.1 重跑複核 8 圖與 13 份 CSV 為實質一致；C 獨立驗算公開 CSV，另在 Windows 從留存正文重跑正式子題。';
+      copyText(txt, '已複製專題數據摘要！');
+    }
+
+    // =========================================================================
+    // 9. SCROLL PROGRESS & INIT
+    // =========================================================================
+    function handleScroll() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      const bar = document.getElementById('read-progress');
+      if (bar) bar.style.width = pct + '%';
+
+      const sections = ['design-flow', 'subquestions', 'charts-gallery', 'stat-explorer', 'bonus-section', 'delivery'];
+      let current = '';
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 140) current = id;
+      }
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const isActive = link.dataset.nav === current;
+        link.classList.toggle('bg-m-slateSoft', isActive);
+        link.classList.toggle('text-m-slateDark', isActive);
+        link.classList.toggle('font-semibold', isActive);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPipeline();
+      selectSubQuestion('rq1');
+      renderFig1Chart();
+      renderFig3Bars();
+      buildInteractiveMatrix('matrix-fig4', ['ChatGPT', 'Claude', 'Gemini'], ['ChatGPT', 'Claude', 'Gemini'], [
+        [29, 1, 0],
+        [0, 30, 0],
+        [0, 0, 30]
+      ], { diagRgb: '79, 105, 112', offRgb: '156, 111, 99' });
+      buildInteractiveMatrix('matrix-fig5', ['AI', '人類'], ['AI', '人類'], [
+        [88, 2],
+        [6, 84]
+      ], { diagRgb: '100, 122, 108', offRgb: '156, 111, 99' });
+      buildInteractiveMatrix('matrix-fig6', ['AI', '人類'], ['AI', '人類'], [
+        [22, 8],
+        [1, 29]
+      ], { diagRgb: '100, 122, 108', offRgb: '156, 111, 99' });
+      buildInteractiveMatrix('matrix-fig7', ['模仿判 AI', '模仿判人'], ['一般判 AI', '一般判人'], [
+        [15, 7],
+        [4, 4]
+      ], {
+        isTransition: true,
+        cornerLabel: '一般 \\ 模仿',
+        cellLabels: [['皆判 AI', 'AI → 人'], ['人 → AI', '皆判人']]
+      });
+      buildInteractiveMatrix('matrix-fig8', ['AI', '人類'], ['AI', '人類'], [
+        [13, 154],
+        [14, 153]
+      ], { diagRgb: '79, 105, 112', offRgb: '156, 111, 99' });
+
+      drawHolmDumbbell();
+      renderStatTable();
+      selectBonus('imitation');
+      loadSandbox('demo');
+      document.getElementById('sb-input').addEventListener('input', updateSandbox);
+      handleScroll();
+    });
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    let resizeDebounce;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeDebounce);
+      resizeDebounce = setTimeout(drawHolmDumbbell, 160);
+    });
+  </script>
+
+</body></html>

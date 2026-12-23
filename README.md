@@ -34,8 +34,10 @@
 
 2026 年 12 月 20 日，A 在 Windows 重跑新版 R 腳本，複核 8 張圖及 13 份 CSV。C 先驗算公開結果表，12 月 23 日另交從留存正文重跑的 Windows 指標。人機內測 172／180、同文體外測 51／60 與固定快照一致，兩組多分類逐段的判對數各差 2 筆。[A 的 R 複核](docs/verification/a_r.md) · [C 的 CSV 驗收](docs/verification/verify_log_c.md) · [C 的正文重跑及六份指標](docs/verification/c_python_replay.md)
 
-[成果網站](https://gemini.google.com/share/b0607d8bb761b6724e1ed7de243ae514?skid=7466335d-a232-4276-b9b6-ca18114ef71e) · [詳細版簡報](output/pdf/字裡行間的指紋_期末簡報_C.pdf) · [簡略版簡報](https://docs.google.com/presentation/d/126gcbS3qSVyBiglPPHSNwhW3Nkzwa3_U/edit)
+[成果網站檔案（G35）](G35/) · [Gemini 成果展示](https://gemini.google.com/share/b0607d8bb761b6724e1ed7de243ae514?skid=7466335d-a232-4276-b9b6-ca18114ef71e) · [詳細版簡報](output/pdf/字裡行間的指紋_期末簡報_C.pdf) · [簡略版簡報](https://docs.google.com/presentation/d/126gcbS3qSVyBiglPPHSNwhW3Nkzwa3_U/present)
 
 分析及本機驗收的固定提交為 [029ca35](https://github.com/wewekkk/statsoft_final/tree/029ca3551b32c736d6520aceaddf766fe4d72866) 與 [7e1752e](https://github.com/wewekkk/statsoft_final/tree/7e1752e4ed81103f328772f2deece4d95c1e5d3c)。
 
 [歷史分析及原型](https://github.com/wewekkk/statsoft_final/tree/archive/legacy-analysis) · [整理前的主分支](https://github.com/wewekkk/statsoft_final/tree/archive/legacy-main) · [第 13 週試跑](https://github.com/wewekkk/statsoft_final/tree/week13-python)
+
+交件快照 [final-v1.1](https://github.com/wewekkk/statsoft_final/tree/final-v1.1)（`b15cb64e5e803af1450ec67b8cfcd0bf01da3aca`）。[同版 ZIP](G35/repro/115-1_StatSoft_G35_Final_v1.1.zip) · [SHA 校驗檔](G35/repro/115-1_StatSoft_G35_Final_v1.1_SHA.txt) · [交件清單](G35/G35_manifest.csv)

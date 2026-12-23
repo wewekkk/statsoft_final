@@ -1,0 +1,4 @@
+Git tag: final-v1.1
+Commit SHA: b15cb64e5e803af1450ec67b8cfcd0bf01da3aca
+ZIP: 115-1_StatSoft_G35_Final_v1.1.zip
+ZIP SHA-256: c6a8ea3eed3d1ed277f453aed3f1345245cb2e9fed5e9bc10eeea3f762faa5f4
