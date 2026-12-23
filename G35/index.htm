@@ -144,10 +144,41 @@
           <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-m-ink tracking-tight leading-tight">
             字裡行間的指紋
           </h1>
-          <p class="text-sm sm:text-base lg:text-lg text-m-muted leading-relaxed">
-            我們想幫讀者與研究者把主觀的文風印象變成可重複的比較。以 Python 擷取斷句、標點與功能詞等 33 項特徵，用分組五折比較模型，再以 R 核對圖表與配對檢定。隨機森林辨識六位作家逐篇判對 78／90，辨識三個 AI 來源逐篇判對 89／90；人機散文同文體外測判對 51／60。在 HC3 心理問答中，AI 只判對 13／167，顯示換文體需要重新驗證。單篇分類分數不能作為判定 AI 代寫的依據。
+          <p class="text-base sm:text-lg font-semibold text-m-slateDark leading-relaxed">
+            從斷句、標點和用詞辨識中文散文的作者與 AI 來源
+          </p>
+          <p class="text-sm sm:text-base text-m-muted leading-relaxed">
+            讀散文時，我們可能會說「這段很像某位作家」或「這篇讀起來像 AI 寫的」。不同讀者對同一段文字卻可能有不同判斷，也難說清楚是哪些地方讓人有這種感覺。
+          </p>
+          <p class="text-sm sm:text-base text-m-muted leading-relaxed">
+            因此，我們把句長、標點和常用詞量化成 33 項特徵，先比較已知來源的散文，再用模型沒看過的題目或作品檢查這些線索還有沒有用。研究分成三個子題。
           </p>
         </div>
+
+        <ol aria-label="三個研究子題" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <li class="rounded-2xl border border-m-line bg-m-bg/70 p-4">
+            <a href="#subquestions" onclick="selectSubQuestion('rq1')" class="block hover:underline">
+              <strong class="text-m-ink">一、能辨識六位作家嗎？</strong>
+              <span class="block mt-1.5 text-m-muted leading-relaxed">測試模型能不能從沒看過的作品辨識作者。</span>
+            </a>
+          </li>
+          <li class="rounded-2xl border border-m-line bg-m-bg/70 p-4">
+            <a href="#subquestions" onclick="selectSubQuestion('rq2')" class="block hover:underline">
+              <strong class="text-m-ink">二、同題作文能辨識 AI 來源嗎？</strong>
+              <span class="block mt-1.5 text-m-muted leading-relaxed">讓 ChatGPT、Claude、Gemini 回答相同題目，再比較三者的文字特徵。</span>
+            </a>
+          </li>
+          <li class="rounded-2xl border border-m-line bg-m-bg/70 p-4">
+            <a href="#subquestions" onclick="selectSubQuestion('rq3')" class="block hover:underline">
+              <strong class="text-m-ink">三、能分辨人類與 AI 散文嗎？</strong>
+              <span class="block mt-1.5 text-m-muted leading-relaxed">先做內部驗證，再用完全留出的同文體散文做外測。</span>
+            </a>
+          </li>
+        </ol>
+
+        <p class="max-w-4xl text-sm text-m-muted leading-relaxed">
+          同文體外測判對 <strong class="text-m-ink">51／60 段</strong>，換成 HC3 心理問答便有大量 AI 漏判。分類能力須在新資料上重新驗證，單篇分數不足以判定有沒有 AI 代寫。
+        </p>
 
         <div class="flex flex-wrap gap-2.5 pt-1">
           <a href="#charts-gallery" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-m-slateDark text-m-card hover:bg-m-slate font-medium text-sm transition-colors shadow-sm">
@@ -1519,7 +1550,7 @@
             <h4 class="font-bold text-m-clayDark text-sm">書面報告、簡報、影片與授權</h4>
             <ul class="space-y-1.5" id="dir-data">
               <li><a href="report/G35_Report.pdf" target="_blank" rel="noopener" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>書面報告 PDF（18 頁，正文 12 頁）</span><span class="shrink-0 text-[10px] text-m-slate">開啟 ↗</span></a></li>
-              <li><a href="report/G35_Report.docx" target="_blank" rel="noopener" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>書面報告 Word（可編輯）</span><span class="shrink-0 text-[10px] text-m-slate">開啟 ↗</span></a></li>
+              <li><a href="report/G35_Report.docx" target="_blank" rel="noopener" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>書面報告 Word（前一修訂版，可編輯）</span><span class="shrink-0 text-[10px] text-m-slate">開啟 ↗</span></a></li>
               <li><a href="https://docs.google.com/presentation/d/126gcbS3qSVyBiglPPHSNwhW3Nkzwa3_U/present" target="_blank" rel="noopener" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>展示簡報（Google Slides 觀看）</span><span class="shrink-0 text-[10px] text-m-slate">開啟 ↗</span></a></li>
               <li><a href="slides/G35_Slides_Detailed.pdf" target="_blank" rel="noopener" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>詳細版簡報 PDF（16 頁）</span><span class="shrink-0 text-[10px] text-m-slate">開啟 ↗</span></a></li>
               <li><a href="#presentation-video" class="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-m-line hover:bg-m-slateSoft focus-visible:outline"><span>成果影片（本機備份）</span><span class="shrink-0 text-[10px] text-m-slate">播放</span></a></li>
