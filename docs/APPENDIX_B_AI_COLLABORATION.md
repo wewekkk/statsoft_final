@@ -17,9 +17,19 @@
 - **測試與實際例外。** 初版 180 段、63 組正常通過。新版 180 段、88 組正常通過，移動 `prompt/P10` 的暫存副本一筆後，程式回報跨第 1、2 折並傳回失敗。故意改折的資料只用於反例測試。[初版及新版輸入、預期與輸出](CORPUS_LEAKAGE_GUARD_CASES.md)
 - **逐項核對。** 〈南京〉的掃描頁碼從 125～126 修正為 116～117，採納依據是掃描頁能覆蓋完整節錄。修改後比對分流、特徵及預測。該次完整提示原文未留存。[校對與重跑紀錄](RQ1_REPLAY_AND_REVIEW.md)
 
+## 防洩漏案例的原始輸出索引
+
+| 查核步驟 | 改了什麼與判準 | 可比對的原始證據 |
+| --- | --- | --- |
+| 查初版 | 在既定分折中，同一原作的所有節錄須留在同一折。把〈巴黎的麟爪〉的一段移折，檢查器應指出該作品。 | [初版檢查器](https://github.com/wewekkk/statsoft_final/blob/33a3f71/.agents/skills/corpus-leakage-guard/scripts/check_folds.py)、[正常輸出](https://github.com/wewekkk/statsoft_final/blob/33a3f71/results/corpus_leakage_guard/normal.json)、[跨折輸出](https://github.com/wewekkk/statsoft_final/blob/33a3f71/results/corpus_leakage_guard/split_group.json) |
+| 審查並改版 | 題材可由原作傳到參照提示及其回覆。組員採用連結群組，使原作與提示的關聯能在同一檢查條件下驗證。 | [提示與原作的連結表](https://github.com/wewekkk/statsoft_final/blob/7e1752e/results/rq3_internal/prompt_work_links.csv)、[新版驗收紀錄](https://github.com/wewekkk/statsoft_final/blob/7e1752e/docs/CORPUS_LEAKAGE_GUARD_CASES.md) |
+| 比對同一新版輸入的正常與反例 | 正式資料為 180 段、88 組、五折。反例只在副本把〈為了忘卻的記念〉中央段的隨機森林折號由 1 改為 2。預期正常檔通過，副本應回報 `prompt/P10` 跨第 1、2 折。 | [正常輸出](https://github.com/wewekkk/statsoft_final/blob/7e1752e/results/corpus_leakage_guard/revised_rq3_normal.json)的 `passed=true`；[反例輸出](https://github.com/wewekkk/statsoft_final/blob/7e1752e/results/corpus_leakage_guard/revised_rq3_split_group.json)的 `passed=false` 並列出跨折群組。 |
+
+現存證據保存的是需求摘要、程式提交與實際輸出。原始對話提示未有逐字紀錄。
+
 ## 歷次分析紀錄
 
-## 工作流程
+### 工作流程
 
 1. 組員指出問題、決定研究範圍並提出可查驗要求，例如以掃描本為校對依據、保存逐段留出標籤，以及限制外測結論的適用範圍。
 2. Codex 整理資料、實作查核或修訂文字。核對分別使用出版底本、正式輸出、逐折分組與故意失敗案例。
