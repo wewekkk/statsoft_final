@@ -1,0 +1,32 @@
+C Python 正文重跑｜終端日誌節錄
+由 2026-12-23 的原始 PowerShell transcript 擷取。原檔另存於組內，已省略主機名稱、帳號及本機路徑。
+原檔 SHA-256: ed59357c256514ea98fafd2cd434b2a1321e17d7033ef475b7c784f824f25c1d
+
+Start time: 20261223224449
+End time: 20261223224519
+Windows 10 Home 22H2           19045        6466
+=== git rev-parse HEAD ===
+7736f4e3b48e967b1ad07e1d8070a945b6a81968
+=== python --version ===
+Python 3.9.25
+=== pip show scikit-learn ===
+Version: 1.6.1
+
+=== [1/5] python -m unittest discover -s tests ===
+Ran 2 tests in 0.282s
+OK
+EXIT_CODE=0
+
+=== [2/5] python src/python/evaluate_rq1_six_authors.py ===
+EXIT_CODE=0
+
+=== [3/5] python src/python/evaluate_rq2_passages.py ===
+EXIT_CODE=0
+
+=== [4/5] python src/python/evaluate_rq3_internal.py ===
+EXIT_CODE=0
+
+=== [5/5] python src/python/evaluate_rq3_external.py ===
+EXIT_CODE=0
+
+原始輸出含 jieba／pkg_resources 相依套件棄用警告。上述五項逐一確認結束碼均為 0。
